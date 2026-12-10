@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Kokoh Masyarakat",
+    "description": "Seri turnamen: daftar turnamen, ikuti hasil dan klasemen."
+  },
+  "nav": {
+    "home": "Beranda",
+    "tournaments": "Turnamen",
+    "leaderboard": "Klasemen",
+    "about": "Tentang",
+    "login": "Masuk",
+    "register": "Daftar",
+    "logout": "Keluar",
+    "profile": "Profil saya",
+    "myTournaments": "Turnamen saya",
+    "settings": "Pengaturan",
+    "admin": "Admin",
+    "language": "Bahasa",
+    "menu": "Menu"
+  },
+  "footer": {
+    "rules": "Peraturan umum",
+    "privacy": "Privasi",
+    "terms": "Ketentuan"
+  },
+  "home": {
+    "heroTitle": "Seri turnamen Kokoh Masyarakat",
+    "heroBody": "Daftar turnamen, bertanding, dan naik di klasemen seri.",
+    "ctaRegister": "Buat akun",
+    "ctaBrowse": "Lihat turnamen",
+    "nextTournament": "Turnamen berikutnya",
+    "openRegistrations": "Pendaftaran dibuka",
+    "leaderboardTop": "10 besar klasemen",
+    "latestResults": "Hasil terbaru",
+    "emptyNext": "Belum ada turnamen terjadwal. Cek lagi nanti.",
+    "emptyOpen": "Belum ada turnamen yang membuka pendaftaran.",
+    "emptyLeaderboard": "Klasemen muncul setelah hasil pertama diumumkan.",
+    "emptyResults": "Belum ada hasil."
+  },
+  "verifyBanner": {
+    "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",
+    "resend": "Kirim ulang tautan",
+    "sent": "Tautan terkirim. Cek kotak masuk kamu."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Kata sandi",
+    "name": "Nama lengkap",
+    "nameHint": "Hanya penyelenggara yang melihat ini.",
+    "displayName": "Nama tampilan",
+    "displayNameHint": "Tampil untuk umum. 3 sampai 30 karakter: huruf, angka, _ dan .",
+    "confirmPassword": "Ulangi kata sandi",
+    "passwordHint": "Minimal 8 karakter.",
+    "or": "atau",
+    "google": "Lanjut dengan Google",
+    "login": {
+      "title": "Masuk",
+      "submit": "Masuk",
+      "forgot": "Lupa kata sandi?",
+      "noAccount": "Belum punya akun?",
+      "register": "Daftar"
+    },
+    "register": {
+      "title": "Buat akun",
+      "submit": "Daftar",
+      "haveAccount": "Sudah punya akun?",
+      "login": "Masuk",
+      "doneTitle": "Cek email kamu",
+      "doneBody": "Kami mengirim tautan konfirmasi ke {email}. Kamu sudah bisa melihat-lihat; konfirmasi email untuk ikut turnamen."
+    },
+    "verify": {
+      "title": "Konfirmasi email",
+      "success": "Email kamu sudah terkonfirmasi. Sekarang kamu bisa ikut turnamen.",
+      "failed": "Tautan ini tidak valid atau sudah kedaluwarsa. Masuk dan kirim tautan baru.",
+      "continue": "Lanjut"
+    },
+    "forgot": {
+      "title": "Lupa kata sandi",
+      "body": "Masukkan email kamu dan kami kirim tautan untuk membuat kata sandi baru.",
+      "submit": "Kirim tautan",
+      "sent": "Kalau ada akun dengan email itu, tautannya sedang dikirim. Berlaku 1 jam."
+    },
+    "reset": {
+      "title": "Buat kata sandi baru",
+      "submit": "Simpan kata sandi",
+      "done": "Kata sandi diganti. Masuk dengan kata sandi baru.",
+      "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru."
+    },
+    "errors": {
+      "required": "Wajib diisi.",
+      "email": "Masukkan alamat email yang valid.",
+      "password": "Gunakan minimal 8 karakter.",
+      "mismatch": "Kata sandi tidak sama.",
+      "displayName": "3 sampai 30 karakter: hanya huruf, angka, _ dan .",
+      "displayNameTaken": "Nama tampilan itu sudah dipakai.",
+      "emailTaken": "Sudah ada akun dengan email ini.",
+      "invalidCredentials": "Email atau kata sandi salah.",
+      "banned": "Akun ini ditangguhkan. Hubungi penyelenggara.",
+      "rateLimited": "Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.",
+      "captcha": "Selesaikan pemeriksaan keamanan lalu coba lagi.",
+      "phone": "Masukkan nomor telepon yang valid, misalnya 0812 3456 7890.",
+      "wrongPassword": "Kata sandi saat ini salah.",
+      "generic": "Terjadi kesalahan. Coba lagi."
+    }
+  },
+  "me": {
+    "profileTitle": "Profil saya",
+    "publicPage": "Lihat halaman publik saya",
+    "phone": "Telepon (WhatsApp)",
+    "phoneHint": "Pribadi. Hanya penyelenggara yang memakainya untuk menghubungi kamu.",
+    "city": "Kota",
+    "save": "Simpan",
+    "saved": "Tersimpan.",
+    "avatar": "Foto profil",
+    "avatarHint": "JPEG, PNG atau WebP, maksimal 2 MB.",
+    "avatarUpload": "Unggah foto",
+    "avatarUploading": "Mengunggah...",
+    "avatarErrors": {
+      "FILE_TOO_LARGE": "Ukuran file lebih dari 2 MB.",
+      "NOT_AN_IMAGE": "Gunakan gambar JPEG, PNG atau WebP.",
+      "generic": "Gagal mengunggah. Coba lagi."
+    },
+    "tournamentsTitle": "Turnamen saya",
+    "tournamentsEmpty": "Kamu belum ikut turnamen apa pun.",
+    "browse": "Lihat turnamen",
+    "settingsTitle": "Pengaturan",
+    "changePassword": "Ganti kata sandi",
+    "currentPassword": "Kata sandi saat ini",
+    "newPassword": "Kata sandi baru",
+    "passwordChanged": "Kata sandi diganti.",
+    "changeEmail": "Ganti email",
+    "newEmail": "Email baru",
+    "emailChangeSent": "Kami mengirim tautan konfirmasi ke email baru kamu. Perubahan berlaku setelah kamu mengekliknya.",
+    "deleteTitle": "Hapus akun",
+    "deleteBody": "Data pribadi kamu dihapus dan nama kamu menjadi \"Mantan pemain\". Hasil pertandingan kamu tetap ada di klasemen. Tindakan ini tidak bisa dibatalkan.",
+    "deleteConfirmLabel": "Ketik HAPUS untuk konfirmasi",
+    "deleteSubmit": "Hapus akun saya"
+  },
+  "admin": {
+    "title": "Admin",
+    "phase1": "Alat admin untuk seri, turnamen, pendaftaran dan hasil hadir di tahap berikutnya."
+  },
+  "pages": {
+    "aboutTitle": "Tentang",
+    "aboutBody": "Kokoh Masyarakat menyelenggarakan seri turnamen. Penyelenggara akan menambahkan cerita tentang komunitas di sini.",
+    "rulesTitle": "Peraturan umum",
+    "rulesBody": "Peraturan umum untuk setiap turnamen dalam seri. Setiap halaman turnamen mencantumkan format dan peraturannya sendiri. Penyelenggara akan menambahkan teks lengkapnya di sini.",
+    "privacyTitle": "Kebijakan privasi",
+    "privacyBody": "Teks sementara. Penyelenggara akan menggantinya dengan kebijakan privasi lengkap. Kami menyimpan nama, email, nama tampilan, serta telepon dan kota (opsional) untuk menjalankan turnamen. Email dan telepon kamu tidak pernah ditampilkan untuk umum.",
+    "termsTitle": "Ketentuan penggunaan",
+    "termsBody": "Teks sementara. Penyelenggara akan menggantinya dengan ketentuan penggunaan lengkap."
+  },
+  "errors": {
+    "notFoundTitle": "Halaman tidak ditemukan",
+    "notFoundBody": "Halaman yang kamu cari tidak ada atau sudah dipindah.",
+    "errorTitle": "Terjadi kesalahan",
+    "errorBody": "Coba lagi. Kalau terus terjadi, beri tahu penyelenggara.",
+    "retry": "Coba lagi",
+    "home": "Kembali ke beranda"
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Kokoh Masyarakat",
+    "description": "Tournament series: sign up for events, follow results and the leaderboard."
+  },
+  "nav": {
+    "home": "Home",
+    "tournaments": "Tournaments",
+    "leaderboard": "Leaderboard",
+    "about": "About",
+    "login": "Log in",
+    "register": "Sign up",
+    "logout": "Log out",
+    "profile": "My profile",
+    "myTournaments": "My tournaments",
+    "settings": "Settings",
+    "admin": "Admin",
+    "language": "Language",
+    "menu": "Menu"
+  },
+  "footer": {
+    "rules": "General rules",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "home": {
+    "heroTitle": "Kokoh Masyarakat tournament series",
+    "heroBody": "Sign up for tournaments, play, and climb the series leaderboard.",
+    "ctaRegister": "Create an account",
+    "ctaBrowse": "See tournaments",
+    "nextTournament": "Next tournament",
+    "openRegistrations": "Open for registration",
+    "leaderboardTop": "Leaderboard top 10",
+    "latestResults": "Latest results",
+    "emptyNext": "No tournament scheduled yet. Check back soon.",
+    "emptyOpen": "No tournament is open for registration right now.",
+    "emptyLeaderboard": "The leaderboard appears after the first results are published.",
+    "emptyResults": "No results yet."
+  },
+  "verifyBanner": {
+    "text": "Confirm your email to join tournaments. We sent a link to {email}.",
+    "resend": "Send the link again",
+    "sent": "Link sent. Check your inbox."
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Full name",
+    "nameHint": "Only the organizer sees this.",
+    "displayName": "Display name",
+    "displayNameHint": "Shown publicly. 3 to 30 characters: letters, numbers, _ and .",
+    "confirmPassword": "Confirm password",
+    "passwordHint": "At least 8 characters.",
+    "or": "or",
+    "google": "Continue with Google",
+    "login": {
+      "title": "Log in",
+      "submit": "Log in",
+      "forgot": "Forgot password?",
+      "noAccount": "No account yet?",
+      "register": "Sign up"
+    },
+    "register": {
+      "title": "Create an account",
+      "submit": "Sign up",
+      "haveAccount": "Already have an account?",
+      "login": "Log in",
+      "doneTitle": "Check your email",
+      "doneBody": "We sent a confirmation link to {email}. You can browse now; confirm your email to join tournaments."
+    },
+    "verify": {
+      "title": "Email confirmation",
+      "success": "Your email is confirmed. You can now join tournaments.",
+      "failed": "This link is invalid or has expired. Log in and send a new one.",
+      "continue": "Continue"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "body": "Enter your email and we will send you a link to set a new password.",
+      "submit": "Send link",
+      "sent": "If an account exists for that email, a link is on its way. It is valid for 1 hour."
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password",
+      "done": "Password changed. Log in with your new password.",
+      "invalid": "This link is invalid or has expired. Ask for a new one."
+    },
+    "errors": {
+      "required": "This field is required.",
+      "email": "Enter a valid email address.",
+      "password": "Use at least 8 characters.",
+      "mismatch": "The passwords do not match.",
+      "displayName": "3 to 30 characters: letters, numbers, _ and . only.",
+      "displayNameTaken": "That display name is taken.",
+      "emailTaken": "An account with this email already exists.",
+      "invalidCredentials": "Wrong email or password.",
+      "banned": "This account is suspended. Contact the organizer.",
+      "rateLimited": "Too many attempts. Wait a minute and try again.",
+      "captcha": "Complete the security check and try again.",
+      "phone": "Enter a valid phone number, for example 0812 3456 7890.",
+      "wrongPassword": "Your current password is wrong.",
+      "generic": "Something went wrong. Try again."
+    }
+  },
+  "me": {
+    "profileTitle": "My profile",
+    "publicPage": "View my public page",
+    "phone": "Phone (WhatsApp)",
+    "phoneHint": "Private. Only the organizer uses it to contact you.",
+    "city": "City",
+    "save": "Save",
+    "saved": "Saved.",
+    "avatar": "Profile photo",
+    "avatarHint": "JPEG, PNG or WebP, up to 2 MB.",
+    "avatarUpload": "Upload photo",
+    "avatarUploading": "Uploading...",
+    "avatarErrors": {
+      "FILE_TOO_LARGE": "The file is larger than 2 MB.",
+      "NOT_AN_IMAGE": "Use a JPEG, PNG or WebP image.",
+      "generic": "Upload failed. Try again."
+    },
+    "tournamentsTitle": "My tournaments",
+    "tournamentsEmpty": "You have not joined any tournament yet.",
+    "browse": "See tournaments",
+    "settingsTitle": "Settings",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "passwordChanged": "Password changed.",
+    "changeEmail": "Change email",
+    "newEmail": "New email",
+    "emailChangeSent": "We sent a confirmation link to your new email. The change happens when you click it.",
+    "deleteTitle": "Delete account",
+    "deleteBody": "Your personal details are removed and your name becomes \"Former player\". Your past results stay on the leaderboards. This cannot be undone.",
+    "deleteConfirmLabel": "Type DELETE to confirm",
+    "deleteSubmit": "Delete my account"
+  },
+  "admin": {
+    "title": "Admin",
+    "phase1": "The admin tools for series, tournaments, entries and results arrive in the next phases."
+  },
+  "pages": {
+    "aboutTitle": "About",
+    "aboutBody": "Kokoh Masyarakat runs a series of tournaments. The organizer will add more about the community here.",
+    "rulesTitle": "General rules",
+    "rulesBody": "General rules for every tournament in the series. Each tournament page lists its own format and rules. The organizer will add the full text here.",
+    "privacyTitle": "Privacy policy",
+    "privacyBody": "Placeholder text. The organizer will replace it with the full privacy policy. We store your name, email, display name and optional phone and city to run tournaments. Your email and phone are never shown publicly.",
+    "termsTitle": "Terms of use",
+    "termsBody": "Placeholder text. The organizer will replace it with the full terms of use."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "The page you are looking for does not exist or was moved.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "Please try again. If it keeps happening, tell the organizer.",
+    "retry": "Try again",
+    "home": "Back to home"
+  }
+}

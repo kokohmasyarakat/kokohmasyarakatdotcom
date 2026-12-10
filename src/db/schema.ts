@@ -1,0 +1,333 @@
+import { sql } from "drizzle-orm";
+import {
+  check,
+  index,
+  integer,
+  real,
+  sqliteTable,
+  text,
+  uniqueIndex,
+} from "drizzle-orm/sqlite-core";
+
+// Conventions (see BRIEF section 4):
+// - ids are text UUIDs, timestamps are integer Unix milliseconds (UTC), booleans are integers,
+//   JSON is text validated with Zod, enums are text with a CHECK constraint.
+// - users/sessions/accounts/verifications are the Better Auth tables (plural names,
+//   `usePlural: true` in the adapter), extended with the brief's user fields.
+
+const id = () =>
+  text("id")
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID());
+const createdAt = () =>
+  integer("created_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date());
+const updatedAt = () =>
+  integer("updated_at", { mode: "timestamp_ms" })
+    .notNull()
+    .$defaultFn(() => new Date())
+    .$onUpdateFn(() => new Date());
+
+const inList = (column: string, values: readonly string[]) =>
+  sql.raw(`${column} in (${values.map((v) => `'${v}'`).join(", ")})`);
+
+export const USER_ROLES = ["player", "admin"] as const;
+export type UserRole = (typeof USER_ROLES)[number];
+
+export const users = sqliteTable(
+  "users",
+  {
+    id: id(),
+    name: text("name").notNull(),
+    email: text("email").notNull().unique(),
+    emailVerified: integer("email_verified", { mode: "boolean" }).notNull().default(false),
+    image: text("image"),
+    displayName: text("display_name").notNull(),
+    phone: text("phone"),
+    city: text("city"),
+    role: text("role").$type<UserRole>().notNull().default("player"),
+    banned: integer("banned", { mode: "boolean" }).notNull().default(false),
+    banReason: text("ban_reason"),
+    banExpires: integer("ban_expires", { mode: "timestamp_ms" }),
+    deletedAt: integer("deleted_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("users_display_name_lower_idx").on(sql`lower(${t.displayName})`),
+    index("users_role_idx").on(t.role),
+    check("users_role_check", inList("role", USER_ROLES)),
+  ],
+);
+
+export const sessions = sqliteTable(
+  "sessions",
+  {
+    id: id(),
+    token: text("token").notNull().unique(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    ipAddress: text("ip_address"),
+    userAgent: text("user_agent"),
+    impersonatedBy: text("impersonated_by"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("sessions_user_id_idx").on(t.userId)],
+);
+
+export const accounts = sqliteTable(
+  "accounts",
+  {
+    id: id(),
+    accountId: text("account_id").notNull(),
+    providerId: text("provider_id").notNull(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    accessToken: text("access_token"),
+    refreshToken: text("refresh_token"),
+    idToken: text("id_token"),
+    accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp_ms" }),
+    refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp_ms" }),
+    scope: text("scope"),
+    password: text("password"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("accounts_user_id_idx").on(t.userId)],
+);
+
+export const verifications = sqliteTable(
+  "verifications",
+  {
+    id: id(),
+    identifier: text("identifier").notNull(),
+    value: text("value").notNull(),
+    expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("verifications_identifier_idx").on(t.identifier)],
+);
+
+// ---------------------------------------------------------------------------
+// Tournament domain (tables created in phase 1, features arrive in phases 2 to 4)
+// ---------------------------------------------------------------------------
+
+export const SERIES_STATUSES = ["draft", "active", "completed", "archived"] as const;
+export const COUNTING_RULES = ["all", "best_n"] as const;
+export const TIEBREAKERS = [
+  "most_wins",
+  "best_single_finish",
+  "most_events_played",
+  "earliest_registration",
+] as const;
+export type Tiebreaker = (typeof TIEBREAKERS)[number];
+export type PointsTableRow = { place: number; points: number };
+
+export const series = sqliteTable(
+  "series",
+  {
+    id: id(),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    description: text("description"),
+    seasonYear: integer("season_year"),
+    status: text("status").$type<(typeof SERIES_STATUSES)[number]>().notNull().default("draft"),
+    pointsTable: text("points_table", { mode: "json" }).$type<PointsTableRow[]>().notNull(),
+    participationPoints: integer("participation_points").notNull().default(0),
+    countingRule: text("counting_rule")
+      .$type<(typeof COUNTING_RULES)[number]>()
+      .notNull()
+      .default("all"),
+    bestNCount: integer("best_n_count"),
+    tiebreakers: text("tiebreakers", { mode: "json" })
+      .$type<Tiebreaker[]>()
+      .notNull()
+      .$defaultFn(() => [...TIEBREAKERS]),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("series_status_idx").on(t.status),
+    check("series_status_check", inList("status", SERIES_STATUSES)),
+    check("series_counting_rule_check", inList("counting_rule", COUNTING_RULES)),
+    check(
+      "series_best_n_check",
+      sql`(counting_rule = 'all') or (best_n_count is not null and best_n_count > 0)`,
+    ),
+  ],
+);
+
+export const TOURNAMENT_STATUSES = [
+  "draft",
+  "published",
+  "registration_open",
+  "registration_closed",
+  "in_progress",
+  "completed",
+  "cancelled",
+] as const;
+
+export const tournaments = sqliteTable(
+  "tournaments",
+  {
+    id: id(),
+    seriesId: text("series_id").references(() => series.id, { onDelete: "set null" }),
+    name: text("name").notNull(),
+    slug: text("slug").notNull().unique(),
+    description: text("description"),
+    startsAt: integer("starts_at", { mode: "timestamp_ms" }).notNull(),
+    endsAt: integer("ends_at", { mode: "timestamp_ms" }),
+    isOnline: integer("is_online", { mode: "boolean" }).notNull().default(false),
+    venueName: text("venue_name"),
+    venueAddress: text("venue_address"),
+    venueMapUrl: text("venue_map_url"),
+    format: text("format"),
+    rules: text("rules"),
+    capacity: integer("capacity"),
+    waitlistEnabled: integer("waitlist_enabled", { mode: "boolean" }).notNull().default(true),
+    registrationOpensAt: integer("registration_opens_at", { mode: "timestamp_ms" }),
+    registrationClosesAt: integer("registration_closes_at", { mode: "timestamp_ms" }),
+    requiresApproval: integer("requires_approval", { mode: "boolean" }).notNull().default(false),
+    entryFeeAmount: integer("entry_fee_amount"),
+    entryFeeNotes: text("entry_fee_notes"),
+    pointsMultiplier: integer("points_multiplier").notNull().default(100),
+    status: text("status")
+      .$type<(typeof TOURNAMENT_STATUSES)[number]>()
+      .notNull()
+      .default("draft"),
+    resultsPublishedAt: integer("results_published_at", { mode: "timestamp_ms" }),
+    reminderSentAt: integer("reminder_sent_at", { mode: "timestamp_ms" }),
+    coverImageUrl: text("cover_image_url"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("tournaments_series_id_idx").on(t.seriesId),
+    index("tournaments_status_idx").on(t.status),
+    index("tournaments_starts_at_idx").on(t.startsAt),
+    check("tournaments_status_check", inList("status", TOURNAMENT_STATUSES)),
+    check("tournaments_capacity_check", sql`capacity is null or capacity > 0`),
+    check("tournaments_multiplier_check", sql`points_multiplier > 0`),
+    check("tournaments_fee_check", sql`entry_fee_amount is null or entry_fee_amount >= 0`),
+  ],
+);
+
+export const REGISTRATION_STATUSES = [
+  "pending",
+  "confirmed",
+  "waitlisted",
+  "withdrawn",
+  "rejected",
+  "no_show",
+] as const;
+export const PAYMENT_STATUSES = ["not_required", "unpaid", "paid", "refunded"] as const;
+
+export const registrations = sqliteTable(
+  "registrations",
+  {
+    id: id(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournaments.id, { onDelete: "cascade" }),
+    // Users are anonymised, never deleted, so entries survive account deletion.
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    status: text("status").$type<(typeof REGISTRATION_STATUSES)[number]>().notNull(),
+    waitlistPosition: integer("waitlist_position"),
+    paymentStatus: text("payment_status")
+      .$type<(typeof PAYMENT_STATUSES)[number]>()
+      .notNull()
+      .default("not_required"),
+    seed: integer("seed"),
+    playerNote: text("player_note"),
+    adminNote: text("admin_note"),
+    checkedInAt: integer("checked_in_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("registrations_tournament_user_idx").on(t.tournamentId, t.userId),
+    index("registrations_user_id_idx").on(t.userId),
+    index("registrations_status_idx").on(t.tournamentId, t.status),
+    check("registrations_status_check", inList("status", REGISTRATION_STATUSES)),
+    check("registrations_payment_check", inList("payment_status", PAYMENT_STATUSES)),
+  ],
+);
+
+export const results = sqliteTable(
+  "results",
+  {
+    id: id(),
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournaments.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    place: integer("place").notNull(),
+    wins: integer("wins"),
+    losses: integer("losses"),
+    draws: integer("draws"),
+    score: real("score"),
+    pointsAwarded: integer("points_awarded"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    uniqueIndex("results_tournament_user_idx").on(t.tournamentId, t.userId),
+    index("results_user_id_idx").on(t.userId),
+    check("results_place_check", sql`place > 0`),
+  ],
+);
+
+export const auditLog = sqliteTable(
+  "audit_log",
+  {
+    id: id(),
+    actorUserId: text("actor_user_id").references(() => users.id, { onDelete: "set null" }),
+    action: text("action").notNull(),
+    entityType: text("entity_type").notNull(),
+    entityId: text("entity_id").notNull(),
+    before: text("before", { mode: "json" }),
+    after: text("after", { mode: "json" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("audit_log_actor_idx").on(t.actorUserId),
+    index("audit_log_entity_idx").on(t.entityType, t.entityId),
+    index("audit_log_created_at_idx").on(t.createdAt),
+  ],
+);
+
+// Development and test only: emails captured when EMAIL_PROVIDER=log, so e2e tests can
+// read verification links. Never written in preview or production.
+export const devEmailOutbox = sqliteTable("dev_email_outbox", {
+  id: id(),
+  to: text("to").notNull(),
+  subject: text("subject").notNull(),
+  html: text("html").notNull(),
+  text: text("text").notNull(),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export const schema = {
+  users,
+  sessions,
+  accounts,
+  verifications,
+  series,
+  tournaments,
+  registrations,
+  results,
+  auditLog,
+  devEmailOutbox,
+};

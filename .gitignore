@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+out/
+coverage/
+test-results/
+playwright-report/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.env*
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+scripts/.seed.sql

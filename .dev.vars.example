@@ -1,0 +1,18 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# In preview and production set each one with: wrangler secret put <NAME> --env <preview|production>
+
+# Any long random string: openssl rand -base64 32
+AUTH_SECRET=
+
+# Google OAuth (optional locally; the Google button is hidden when these are empty)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# Cloudflare's public Turnstile TEST secret, always passes. Use the real secret in preview/production.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+
+# Only when EMAIL_PROVIDER=resend
+RESEND_API_KEY=
+
+# Used once by the seed script to create the first admin
+ADMIN_INITIAL_PASSWORD=
