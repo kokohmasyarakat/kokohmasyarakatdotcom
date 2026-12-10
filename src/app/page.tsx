@@ -1,43 +1,90 @@
+import { CalendarDays, MapPin } from "lucide-react";
 import Link from "next/link";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { SpotsText, TournamentCard } from "@/components/tournaments/tournament-card";
+import { StatusBadge } from "@/components/tournaments/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
+import { formatDate, formatDateTime, type Locale } from "@/lib/format";
+import { latestResultTournaments, listPublicTournaments, podium } from "@/lib/queries";
 import { getSession } from "@/lib/session";
 
-// Phase 1: the sections show their empty states. Phases 2 to 4 fill them from the database.
+// The leaderboard card fills in phase 4.
 export default async function HomePage() {
   const t = await getTranslations("home");
-  const session = await getSession();
+  const tt = await getTranslations("tournament");
+  const locale = (await getLocale()) as Locale;
+  const [session, upcoming, open, latest] = await Promise.all([
+    getSession(),
+    listPublicTournaments({ filter: "upcoming", limit: 1 }),
+    listPublicTournaments({ filter: "open", limit: 4 }),
+    latestResultTournaments(3),
+  ]);
+  const next = upcoming[0];
+  const podiums = await Promise.all(latest.map((l) => podium(l.id)));
 
   return (
     <div className="space-y-8">
       <section className="rounded-[var(--radius-card)] bg-foreground px-6 py-10 text-white sm:px-10 sm:py-14">
         <h1 className="max-w-xl text-3xl font-bold leading-tight sm:text-4xl">{t("heroTitle")}</h1>
         <p className="mt-3 max-w-xl text-stone-300">{t("heroBody")}</p>
-        {!session && (
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/register" className={buttonVariants()}>{t("ctaRegister")}</Link>
-          </div>
-        )}
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/tournaments" className={buttonVariants({ variant: session ? "primary" : "outline", className: session ? "" : "border-white/30 bg-transparent text-white hover:bg-white/10" })}>{t("ctaBrowse")}</Link>
+          {!session && <Link href="/register" className={buttonVariants()}>{t("ctaRegister")}</Link>}
+        </div>
       </section>
+
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardTitle className="mb-4">{t("nextTournament")}</CardTitle>
-          <EmptyState>{t("emptyNext")}</EmptyState>
-        </Card>
-        <Card>
-          <CardTitle className="mb-4">{t("openRegistrations")}</CardTitle>
-          <EmptyState>{t("emptyOpen")}</EmptyState>
-        </Card>
-        <Card>
-          <CardTitle className="mb-4">{t("leaderboardTop")}</CardTitle>
-          <EmptyState>{t("emptyLeaderboard")}</EmptyState>
+          {next ? (
+            <div className="space-y-3">
+              <StatusBadge status={next.status} />
+              <h3 className="text-xl font-bold"><Link href={`/tournaments/${next.slug}`} className="hover:underline">{next.name}</Link></h3>
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><CalendarDays aria-hidden className="size-4" />{formatDateTime(next.startsAt, locale)}</p>
+              <p className="flex items-center gap-2 text-sm text-muted-foreground"><MapPin aria-hidden className="size-4" />{next.isOnline ? tt("online") : (next.venueName ?? tt("venueTba"))}</p>
+              <p className="text-sm"><SpotsText confirmed={next.confirmed} capacity={next.capacity} /></p>
+            </div>
+          ) : (
+            <EmptyState>{t("emptyNext")}</EmptyState>
+          )}
         </Card>
         <Card>
           <CardTitle className="mb-4">{t("latestResults")}</CardTitle>
-          <EmptyState>{t("emptyResults")}</EmptyState>
+          {latest.length === 0 ? (
+            <EmptyState>{t("emptyResults")}</EmptyState>
+          ) : (
+            <ul className="divide-y divide-border">
+              {latest.map((l, i) => (
+                <li key={l.id} className="py-3 first:pt-0">
+                  <Link href={`/tournaments/${l.slug}`} className="font-semibold hover:underline">{l.name}</Link>
+                  <p className="text-xs text-muted-foreground">{formatDate(l.startsAt, locale)}</p>
+                  <p className="mt-1 text-sm">{(podiums[i] ?? []).map((p) => `${p.place}. ${p.displayName}`).join("  ·  ")}</p>
+                </li>
+              ))}
+            </ul>
+          )}
         </Card>
       </div>
+
+      <section className="space-y-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-semibold">{t("openRegistrations")}</h2>
+          <Link href="/tournaments" className="text-sm font-medium text-brand hover:underline">{t("seeAll")}</Link>
+        </div>
+        {open.length === 0 ? (
+          <EmptyState>{t("emptyOpen")}</EmptyState>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {open.map((item) => <TournamentCard key={item.id} item={item} />)}
+          </div>
+        )}
+      </section>
+
+      <Card>
+        <CardTitle className="mb-4">{t("leaderboardTop")}</CardTitle>
+        <EmptyState>{t("emptyLeaderboard")}</EmptyState>
+      </Card>
     </div>
   );
 }

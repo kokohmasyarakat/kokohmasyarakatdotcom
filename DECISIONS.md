@@ -59,3 +59,38 @@ Each entry says what changed, and why.
 
 13. **Seed data includes results computed with the brief's formula.** Phase 4 moves the
     calculation into `src/lib/leaderboard.ts` and should recompute seeded results through it.
+
+## Phase 2
+
+14. **Tournament status changes follow a fixed table** (`src/lib/domain/tournament-status.ts`).
+    Draft, Announced (`published`), Registration open, Registration closed, In progress,
+    Completed, with Cancelled possible from any status before Completed. Completed can go back
+    to In progress so results can be corrected; Cancelled can only go back to Draft. The update
+    is conditional on the status that was read, so two admins cannot both change it at once.
+
+15. **Organizer-triggered emails are bilingual.** Players' language choice is a browser cookie,
+    not stored on the account, so emails the organizer triggers (cancellation now, more in
+    phase 3) carry Bahasa Indonesia first and English below. Storing a language per user is a
+    small later change if wanted.
+
+16. **The points table is edited as text** ("1 = 100", "5-8 = 35"), parsed into one row per
+    place, and shown back grouped. The public series page explains it in plain words.
+
+17. **Markdown is rendered with `react-markdown`**, raw HTML skipped and images not allowed,
+    links open in a new tab with `nofollow`. Descriptions and rules are written only by admins,
+    but they are still treated as untrusted.
+
+18. **Link preview images use the tournament cover** when one is uploaded. A generated image
+    per tournament (Next.js `ImageResponse`) would add a large WebAssembly renderer to the
+    Worker bundle, so it is left out for now.
+
+19. **Draft tournaments and series return 404 to the public** but render for admins, so the
+    organizer can preview a page before announcing it. They are marked `noindex` and left out of
+    the sitemap, which is built per request from D1.
+
+20. **The audit log also records series and tournament changes** (create, edit, status, cover,
+    duplicate), not only entries and results. Each record is written in the same `db.batch()`
+    as the change.
+
+21. **The tournament page shows a "registration opens here soon" note** while registration is
+    open. Phase 3 replaces it with the Join button and confirmation step.

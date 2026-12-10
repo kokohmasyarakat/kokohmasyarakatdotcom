@@ -18,6 +18,7 @@ export async function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="hidden gap-1 sm:flex">
           <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("home")}</Link>
+          <Link href="/tournaments" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("tournaments")}</Link>
           <Link href="/about" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("about")}</Link>
         </nav>
         <LocaleSwitch />
@@ -51,6 +52,11 @@ export async function SiteHeader() {
           </div>
         )}
       </div>
+      <nav aria-label="Main" className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 pb-2 sm:hidden">
+        <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("home")}</Link>
+        <Link href="/tournaments" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("tournaments")}</Link>
+        <Link href="/about" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("about")}</Link>
+      </nav>
     </header>
   );
 }

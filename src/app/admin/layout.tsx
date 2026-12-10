@@ -1,0 +1,16 @@
+import { getTranslations } from "next-intl/server";
+import type { ReactNode } from "react";
+import { AdminNav } from "@/components/admin/admin-nav";
+import { requireAdmin } from "@/lib/session";
+
+// The role check runs here for every admin page, and again inside every admin action and route.
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  await requireAdmin();
+  const t = await getTranslations("admin.nav");
+  return (
+    <div className="space-y-6">
+      <AdminNav labels={{ dashboard: t("dashboard"), series: t("series"), tournaments: t("tournaments") }} />
+      {children}
+    </div>
+  );
+}

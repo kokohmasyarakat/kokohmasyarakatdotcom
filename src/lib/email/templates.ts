@@ -59,3 +59,19 @@ function build(kind: keyof typeof copy, locale: Locale, to: string, url: string)
 
 export const verifyEmailMessage = (locale: Locale, to: string, url: string) => build("verify", locale, to, url);
 export const resetPasswordMessage = (locale: Locale, to: string, url: string) => build("reset", locale, to, url);
+
+/**
+ * Sent to every entrant when the organizer cancels a tournament. We do not store each player's
+ * language, so organizer-triggered emails carry Bahasa Indonesia first and English below.
+ */
+export function tournamentCancelledMessage(to: string, t: { name: string; when: { id: string; en: string }; url: string }): EmailMessage {
+  const id = [`Turnamen ${t.name} (${t.when.id}) dibatalkan oleh penyelenggara.`, "Kalau kamu sudah membayar biaya pendaftaran, penyelenggara akan menghubungi kamu soal pengembalian dana."];
+  const en = [`The organizer has cancelled ${t.name} (${t.when.en}).`, "If you paid an entry fee, the organizer will contact you about a refund."];
+  const title = `Turnamen dibatalkan / Tournament cancelled: ${t.name}`;
+  return {
+    to,
+    subject: title,
+    html: layout(title, [...id, "---", ...en], { label: "Lihat turnamen / View tournament", url: t.url }),
+    text: `${title}\n\n${id.join("\n\n")}\n\n---\n\n${en.join("\n\n")}\n\n${t.url}\n`,
+  };
+}

@@ -12,8 +12,8 @@ The full specification is in [`BRIEF.md`](BRIEF.md). Choices that differ from it
 | Phase | What | State |
 |---|---|---|
 | 1 | Foundation: Workers + OpenNext, D1 schema and migrations, auth (email, Google, Turnstile, rate limits), profile with R2 avatar, layout, Bahasa Indonesia and English, seed, CI | built |
-| 2 | Series and tournaments (admin) and public listing and detail pages | next |
-| 3 | Registration, waitlist, emails | later |
+| 2 | Series and tournaments (admin) and public listing and detail pages | built |
+| 3 | Registration, waitlist, emails | next |
 | 4 | Results, leaderboard, reminder cron, production launch | later |
 
 ## Stack
@@ -176,11 +176,29 @@ custom-worker.ts         Worker entry: Next.js fetch + email queue consumer + cr
 src/app/                 Pages and route handlers (App Router)
 src/components/          UI components (ui/ holds the shadcn-style primitives)
 src/db/schema.ts         D1 schema (Drizzle); migrations in drizzle/migrations
-src/lib/                 auth, email, validation, formatting, rate limits
+src/lib/                 auth, email, validation, formatting, rate limits, queries
+src/lib/domain/          pure rules: points tables, status changes, WIB times, admin form parsing
 messages/{id,en}.json    All interface text
 scripts/                 seed and create-admin
 tests/unit, tests/e2e    Vitest and Playwright
 ```
+
+## Organizer guide (phase 2)
+
+Log in as an admin and open **Admin** in the account menu.
+
+- **Series**: create one per season. The points table is one rule per line, for example
+  `1 = 100` or `5-8 = 35`; the defaults are the ones in the brief. Choose whether all results
+  or only the best N count, and the tiebreakers in order. A series in Draft is hidden from the
+  public.
+- **Tournaments**: new tournaments start as Draft (only admins can open the public page). Times
+  are entered in WIB. Set capacity, waitlist, approval, entry fee and payment notes, and a
+  points multiplier (2 for a major). Upload a cover image for the page and link previews.
+- **Status** buttons on the tournament page move it along: Draft, Announced, Registration open,
+  Registration closed, In progress, Completed. Cancel needs you to type CANCEL (or BATAL) and
+  emails every player with an active entry. **Duplicate** copies a tournament into a new draft
+  for the next event.
+- Every admin change is written to the audit log (viewer in phase 4).
 
 Schema changes: edit `src/db/schema.ts`, run `pnpm db:generate`, commit the new file in
 `drizzle/migrations`, then `pnpm db:migrate:local`.
