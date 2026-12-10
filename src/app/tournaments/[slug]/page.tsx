@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { cache, type ReactNode } from "react";
 import { Markdown } from "@/components/markdown";
 import { SpotsText } from "@/components/tournaments/tournament-card";
+import { JoinPanel } from "@/components/tournaments/join-panel";
 import { StatusBadge } from "@/components/tournaments/status-badge";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { isPublicStatus } from "@/lib/domain/tournament-status";
@@ -205,19 +206,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
               </Detail>
             </dl>
           </Card>
-          <Card className="space-y-2 text-sm">
-            <CardTitle>{tr("registration")}</CardTitle>
-            {t.registrationOpensAt || t.registrationClosesAt ? (
-              <ul className="space-y-1">
-                {t.registrationOpensAt && <li>{tr("regOpens", { date: formatDateTime(t.registrationOpensAt, locale) })}</li>}
-                {t.registrationClosesAt && <li>{tr("regCloses", { date: formatDateTime(t.registrationClosesAt, locale) })}</li>}
-              </ul>
-            ) : (
-              <p className="text-muted-foreground">{tr("regAnytime")}</p>
-            )}
-            {t.requiresApproval && <p className="text-muted-foreground">{tr("approval")}</p>}
-            {t.status === "registration_open" && <p className="rounded-lg bg-muted p-3">{tr("joinSoon")}</p>}
-          </Card>
+          {t.status !== "completed" && t.status !== "cancelled" && <JoinPanel t={t} confirmed={confirmed} locale={locale} />}
         </aside>
       </div>
     </article>

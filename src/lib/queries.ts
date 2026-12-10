@@ -142,3 +142,64 @@ export async function podium(tournamentId: string) {
     .orderBy(asc(results.place))
     .limit(5);
 }
+
+/** The signed-in player's entry for one tournament, with their live waitlist place. */
+export async function myEntry(tournamentId: string, userId: string) {
+  const db = await getDb();
+  return db
+    .select({
+      id: registrations.id,
+      status: registrations.status,
+      paymentStatus: registrations.paymentStatus,
+      playerNote: registrations.playerNote,
+      waitlistRank: sql<number | null>`case when ${registrations.status} = 'waitlisted' then (select count(*) + 1 from ${registrations} w where w.tournament_id = ${registrations.tournamentId} and w.status = 'waitlisted' and w.waitlist_position < ${registrations.waitlistPosition}) end`,
+    })
+    .from(registrations)
+    .where(and(eq(registrations.tournamentId, tournamentId), eq(registrations.userId, userId)))
+    .get();
+}
+
+/** All of a player's entries, for "My tournaments". */
+export async function myEntries(userId: string) {
+  const db = await getDb();
+  return db
+    .select({
+      ...listColumns,
+      entryStatus: registrations.status,
+      paymentStatus: registrations.paymentStatus,
+      checkedInAt: registrations.checkedInAt,
+      waitlistRank: sql<number | null>`case when ${registrations.status} = 'waitlisted' then (select count(*) + 1 from ${registrations} w where w.tournament_id = ${registrations.tournamentId} and w.status = 'waitlisted' and w.waitlist_position < ${registrations.waitlistPosition}) end`,
+    })
+    .from(registrations)
+    .innerJoin(tournaments, eq(tournaments.id, registrations.tournamentId))
+    .leftJoin(series, eq(series.id, tournaments.seriesId))
+    .where(eq(registrations.userId, userId))
+    .orderBy(desc(tournaments.startsAt));
+}
+
+/** Every entry of a tournament for the admin entries table and the CSV export, waitlist in order. */
+export async function adminEntries(tournamentId: string) {
+  const db = await getDb();
+  return db
+    .select({
+      id: registrations.id,
+      status: registrations.status,
+      paymentStatus: registrations.paymentStatus,
+      seed: registrations.seed,
+      playerNote: registrations.playerNote,
+      adminNote: registrations.adminNote,
+      checkedInAt: registrations.checkedInAt,
+      waitlistPosition: registrations.waitlistPosition,
+      createdAt: registrations.createdAt,
+      userId: users.id,
+      name: users.name,
+      displayName: users.displayName,
+      email: users.email,
+      phone: users.phone,
+      city: users.city,
+    })
+    .from(registrations)
+    .innerJoin(users, eq(users.id, registrations.userId))
+    .where(eq(registrations.tournamentId, tournamentId))
+    .orderBy(sql`case ${registrations.status} when 'confirmed' then 0 when 'pending' then 1 when 'waitlisted' then 2 else 3 end`, asc(registrations.waitlistPosition), asc(registrations.createdAt));
+}

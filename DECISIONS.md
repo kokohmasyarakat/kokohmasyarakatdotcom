@@ -92,5 +92,36 @@ Each entry says what changed, and why.
     duplicate), not only entries and results. Each record is written in the same `db.batch()`
     as the change.
 
-21. **The tournament page shows a "registration opens here soon" note** while registration is
-    open. Phase 3 replaces it with the Join button and confirmation step.
+21. **The tournament page showed a "registration opens here soon" note** in phase 2; phase 3
+    replaced it with the Join button and confirmation step.
+
+## Phase 3
+
+22. **Capacity is decided inside one SQL statement** (`src/lib/registration.ts`). D1 has no
+    interactive transactions but runs one statement at a time, so joining is a single
+    `INSERT ... SELECT` that counts confirmed entries and picks confirmed, pending or waitlisted;
+    withdrawing and promoting the next waitlisted player are one `db.batch()`. The integration
+    test runs 30 players joining 5 places at once against a local D1 and gets exactly 5.
+
+23. **The waitlist moves up when a confirmed player withdraws, is rejected or is moved to the
+    waitlist**, not when they are marked a no-show (that happens at the event). With approval on,
+    the promoted player goes to "waiting for approval" rather than straight to confirmed.
+
+24. **A player can join again after withdrawing**, and goes to the back. A rejected or no-show
+    player cannot rejoin on their own; the admin can re-add them.
+
+25. **Admins can add players over capacity** ("Add player"), because at the venue the organizer
+    decides. Approving a pending or waitlisted entry still respects capacity.
+
+26. **Walk-ins get a placeholder account** with no password and an unreachable `.invalid` email,
+    so their results and leaderboard points work like everyone else's. They are skipped by all
+    emails and their email is left out of the CSV. Merging a walk-in into a real account later
+    is not built.
+
+27. **Entry emails are bilingual** like the cancellation email (see 15), and include the fee and
+    payment instructions while the entry is unpaid.
+
+28. **Join is rate limited per player** with the same Workers rate limit binding as auth.
+
+29. **The CSV neutralises spreadsheet formulas** (cells starting with `=`, `+`, `-` or `@` get a
+    leading quote), starts with a UTF-8 byte order mark for Excel, and gives times in WIB.

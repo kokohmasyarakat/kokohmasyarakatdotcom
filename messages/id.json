@@ -136,7 +136,9 @@
     "deleteTitle": "Hapus akun",
     "deleteBody": "Data pribadi kamu dihapus dan nama kamu menjadi \"Mantan pemain\". Hasil pertandingan kamu tetap ada di klasemen. Tindakan ini tidak bisa dibatalkan.",
     "deleteConfirmLabel": "Ketik HAPUS untuk konfirmasi",
-    "deleteSubmit": "Hapus akun saya"
+    "deleteSubmit": "Hapus akun saya",
+    "upcoming": "Akan datang",
+    "past": "Sudah lewat"
   },
   "admin": {
     "title": "Admin",
@@ -245,7 +247,8 @@
       },
       "edit": "Ubah",
       "copySuffix": "(salinan)",
-      "cancelledEmails": "Turnamen dibatalkan. {count, plural, =0 {Tidak ada pemain yang perlu diemail.} other {# pemain sudah diemail.}}"
+      "cancelledEmails": "Turnamen dibatalkan. {count, plural, =0 {Tidak ada pemain yang perlu diemail.} other {# pemain sudah diemail.}}",
+      "entries": "Peserta"
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -270,6 +273,72 @@
       "transition": "Perubahan status itu tidak diizinkan.",
       "generic": "Terjadi kesalahan. Coba lagi.",
       "form": "Periksa kolom yang ditandai."
+    },
+    "entries": {
+      "title": "Peserta: {name}",
+      "back": "Kembali ke turnamen",
+      "csv": "Unduh CSV",
+      "stats": {
+        "confirmed": "Terkonfirmasi",
+        "pending": "Menunggu persetujuan",
+        "waitlisted": "Daftar tunggu",
+        "unpaid": "Belum bayar"
+      },
+      "filters": {
+        "active": "Aktif",
+        "all": "Semua"
+      },
+      "search": "Cari nama, email, telepon atau kota",
+      "searchButton": "Cari",
+      "empty": "Belum ada peserta di sini.",
+      "player": "Pemain",
+      "status": "Status",
+      "payment": "Pembayaran",
+      "seed": "Unggulan",
+      "checkIn": "Check-in",
+      "checkedIn": "Hadir",
+      "notes": "Catatan",
+      "playerNote": "Pemain",
+      "adminNote": "Catatan admin",
+      "addNote": "+ Catatan admin",
+      "saveNote": "Simpan",
+      "cancel": "Batal",
+      "walkin": "Walk-in (tanpa akun)",
+      "actions": {
+        "confirmed": "Konfirmasi",
+        "waitlisted": "Ke daftar tunggu",
+        "rejected": "Tolak",
+        "no_show": "Tidak hadir",
+        "pending": "Kembali ke menunggu",
+        "withdrawn": "Mundur"
+      },
+      "errors": {
+        "transition": "Perubahan itu tidak bisa dari status ini.",
+        "full": "Turnamen sudah penuh. Naikkan kapasitas atau pindahkan seseorang dulu.",
+        "invalid": "Periksa isian lalu coba lagi.",
+        "generic": "Terjadi kesalahan. Muat ulang lalu coba lagi."
+      },
+      "add": {
+        "title": "Tambah pemain",
+        "existing": "Pemain dengan akun",
+        "walkin": "Walk-in tanpa akun",
+        "email": "Email",
+        "emailPlaceholder": "pemain@email.com",
+        "name": "Nama lengkap",
+        "namePlaceholder": "Nama lengkap",
+        "displayName": "Nama tampilan",
+        "displayNamePlaceholder": "nama_tampilan",
+        "existingHint": "Ditambahkan sebagai terkonfirmasi, walaupun turnamen penuh. Pemain mendapat email.",
+        "walkinHint": "Membuat profil pemain tanpa login supaya hasilnya tercatat. Ditambahkan sebagai terkonfirmasi.",
+        "submit": "Tambah pemain",
+        "added": "Pemain ditambahkan.",
+        "errors": {
+          "noUser": "Tidak ada akun dengan email itu.",
+          "already": "Pemain ini sudah punya pendaftaran aktif.",
+          "displayNameTaken": "Nama tampilan itu sudah dipakai.",
+          "invalid": "Periksa isian lalu coba lagi."
+        }
+      }
     }
   },
   "pages": {
@@ -352,8 +421,7 @@
       "points": "Poin"
     },
     "cancelledNotice": "Turnamen ini dibatalkan.",
-    "back": "Semua turnamen",
-    "joinSoon": "Pendaftaran dibuka. Pendaftaran online untuk turnamen ini segera tersedia di sini; sementara itu, hubungi penyelenggara."
+    "back": "Semua turnamen"
   },
   "series": {
     "status": {
@@ -381,5 +449,83 @@
     },
     "leaderboard": "Klasemen",
     "leaderboardSoon": "Klasemen seri muncul di sini setelah hasil dipublikasikan."
+  },
+  "entry": {
+    "status": {
+      "pending": "Menunggu persetujuan",
+      "confirmed": "Terkonfirmasi",
+      "waitlisted": "Daftar tunggu",
+      "withdrawn": "Mundur",
+      "rejected": "Tidak diterima",
+      "no_show": "Tidak hadir"
+    },
+    "payment": {
+      "not_required": "Gratis",
+      "unpaid": "Belum bayar",
+      "paid": "Lunas",
+      "refunded": "Dikembalikan"
+    }
+  },
+  "join": {
+    "title": "Pendaftaran",
+    "yourEntry": "Pendaftaranmu",
+    "opens": "Dibuka {date}",
+    "closes": "Ditutup {date}",
+    "approval": "Penyelenggara menyetujui setiap pendaftaran.",
+    "join": "Ikut turnamen",
+    "joinWaitlist": "Masuk daftar tunggu",
+    "confirmTitle": "Konfirmasi pendaftaran",
+    "outcome": {
+      "confirmed": "Masih ada tempat, jadi kamu langsung terkonfirmasi.",
+      "pending": "Pendaftaranmu akan menunggu persetujuan penyelenggara.",
+      "waitlisted": "Turnamen sudah penuh. Kamu masuk daftar tunggu dan otomatis naik kalau ada tempat kosong.",
+      "full": "Turnamen sudah penuh."
+    },
+    "fee": "Biaya pendaftaran",
+    "free": "Gratis",
+    "acceptRules": "Saya sudah membaca dan menyetujui peraturan",
+    "acceptRulesHint": "Peraturan turnamen ini ada di halaman ini.",
+    "acceptGeneralHint": "Peraturan umum ada di halaman Peraturan.",
+    "note": "Catatan untuk penyelenggara (opsional)",
+    "noteHint": "Misalnya nama tim atau hal lain yang perlu diketahui penyelenggara.",
+    "confirm": "Konfirmasi pendaftaran",
+    "back": "Kembali",
+    "withdraw": "Mundur",
+    "withdrawConfirm": "Mundur dari turnamen ini? Kalau turnamen penuh, tempatmu diberikan ke pemain berikutnya di daftar tunggu.",
+    "withdrawYes": "Ya, mundur",
+    "withdrawClosed": "Pendaftaran sudah ditutup, jadi kamu tidak bisa mundur di sini. Hubungi penyelenggara kalau kamu tidak bisa datang.",
+    "payReminder": "Biaya pendaftaran {amount} belum dibayar.",
+    "explain": {
+      "pending": "Penyelenggara akan meninjau pendaftaranmu. Kamu akan mendapat email saat dikonfirmasi.",
+      "confirmed": "Tempatmu sudah dikonfirmasi. Sampai jumpa!",
+      "waitlisted": "Kamu ada di daftar tunggu, urutan {position}. Kamu otomatis naik kalau ada tempat kosong.",
+      "withdrawn": "",
+      "rejected": "",
+      "no_show": ""
+    },
+    "wasRejected": "Penyelenggara tidak menerima pendaftaranmu untuk turnamen ini.",
+    "wasNoShow": "Kamu ditandai tidak hadir di turnamen ini.",
+    "loginToJoin": "Masuk untuk ikut",
+    "full": "Penuh",
+    "blocked": {
+      "login": "",
+      "unverified": "Konfirmasi email kamu untuk bisa ikut turnamen. Cek kotak masuk untuk tautannya.",
+      "banned": "Akunmu tidak bisa ikut turnamen. Hubungi penyelenggara.",
+      "not_open": "Pendaftaran belum dibuka.",
+      "not_yet": "Pendaftaran dibuka {date}.",
+      "closed": "Pendaftaran sudah ditutup.",
+      "full": ""
+    },
+    "errors": {
+      "login": "Masuk dulu.",
+      "unverified": "Konfirmasi email kamu dulu.",
+      "banned": "Akunmu tidak bisa ikut turnamen.",
+      "rules": "Centang kotak untuk menyetujui peraturan.",
+      "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "unavailable": "Pendaftaran sudah ditutup atau turnamen sudah penuh.",
+      "already": "Kamu sudah terdaftar di turnamen ini.",
+      "generic": "Terjadi kesalahan. Coba lagi.",
+      "withdrawClosed": "Pendaftaran sudah ditutup, jadi kamu tidak bisa mundur lagi."
+    }
   }
 }

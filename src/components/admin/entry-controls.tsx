@@ -1,0 +1,177 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
+import { addPlayer, entryAction } from "@/app/admin/entries/actions";
+import { Button } from "@/components/ui/button";
+import { Select } from "@/components/ui/controls";
+import { FormMessage } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import type { PAYMENT_STATUSES } from "@/db/schema";
+import { ADMIN_TRANSITIONS, type RegistrationStatus } from "@/lib/domain/registration-status";
+
+type Payment = (typeof PAYMENT_STATUSES)[number];
+
+function useEntry(entryId: string) {
+  const te = useTranslations("admin.entries.errors");
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [error, setError] = useState<string | null>(null);
+  const run = (input: unknown, after?: () => void) =>
+    start(async () => {
+      setError(null);
+      const r = await entryAction(entryId, input);
+      if (!r.ok) return setError(te(r.error));
+      after?.();
+      router.refresh();
+    });
+  return { pending, error, run };
+}
+
+/** Buttons for the status changes ADMIN_TRANSITIONS allows from the current status. */
+export function EntryStatusActions({ entryId, status }: { entryId: string; status: RegistrationStatus }) {
+  const t = useTranslations("admin.entries.actions");
+  const { pending, error, run } = useEntry(entryId);
+  const moves = ADMIN_TRANSITIONS[status];
+  if (moves.length === 0) return null;
+  return (
+    <div className="space-y-1">
+      <div className="flex flex-wrap gap-1">
+        {moves.map((to) => (
+          <Button key={to} type="button" size="sm" variant={to === "rejected" ? "ghost" : "outline"} disabled={pending} onClick={() => run({ op: "status", to })} className="h-8 px-2 text-xs">
+            {t(to)}
+          </Button>
+        ))}
+      </div>
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export function PaymentSelect({ entryId, value }: { entryId: string; value: Payment }) {
+  const t = useTranslations("entry.payment");
+  const tl = useTranslations("admin.entries");
+  const { pending, error, run } = useEntry(entryId);
+  return (
+    <div>
+      <Select aria-label={tl("payment")} defaultValue={value} disabled={pending} onChange={(e) => run({ op: "payment", to: e.target.value })} className="min-h-9 w-32 text-sm">
+        {(["not_required", "unpaid", "paid", "refunded"] as const).map((p) => (
+          <option key={p} value={p}>{t(p)}</option>
+        ))}
+      </Select>
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export function SeedInput({ entryId, value }: { entryId: string; value: number | null }) {
+  const t = useTranslations("admin.entries");
+  const { pending, error, run } = useEntry(entryId);
+  return (
+    <div>
+      <Input
+        aria-label={t("seed")}
+        type="number"
+        min={1}
+        inputMode="numeric"
+        defaultValue={value ?? ""}
+        disabled={pending}
+        className="h-9 w-20 text-sm"
+        onBlur={(e) => {
+          const v = e.target.value.trim();
+          const seed = v === "" ? null : Number(v);
+          if (seed !== value) run({ op: "seed", seed });
+        }}
+      />
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export function CheckInToggle({ entryId, checkedIn, enabled }: { entryId: string; checkedIn: boolean; enabled: boolean }) {
+  const t = useTranslations("admin.entries");
+  const { pending, error, run } = useEntry(entryId);
+  return (
+    <div>
+      <label className="inline-flex min-h-9 items-center gap-2 text-sm">
+        <input type="checkbox" className="size-5 accent-[var(--color-brand)]" checked={checkedIn} disabled={pending || (!enabled && !checkedIn)} onChange={(e) => run({ op: "checkin", checkedIn: e.target.checked })} />
+        {t("checkedIn")}
+      </label>
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
+  );
+}
+
+export function AdminNote({ entryId, value }: { entryId: string; value: string | null }) {
+  const t = useTranslations("admin.entries");
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState(value ?? "");
+  const { pending, error, run } = useEntry(entryId);
+  if (!open)
+    return (
+      <button type="button" className="text-left text-xs text-muted-foreground hover:underline" onClick={() => setOpen(true)}>
+        {value ? <span className="whitespace-pre-line">{value}</span> : t("addNote")}
+      </button>
+    );
+  return (
+    <div className="space-y-1">
+      <Input aria-label={t("adminNote")} value={text} maxLength={1000} onChange={(e) => setText(e.target.value)} className="h-9 text-sm" />
+      <div className="flex gap-1">
+        <Button type="button" size="sm" className="h-8 px-2 text-xs" disabled={pending} onClick={() => run({ op: "note", note: text }, () => setOpen(false))}>{t("saveNote")}</Button>
+        <Button type="button" size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={() => setOpen(false)}>{t("cancel")}</Button>
+      </div>
+      {error && <p className="text-xs text-danger">{error}</p>}
+    </div>
+  );
+}
+
+/** Add a player by account email, or a walk-in without an account (BRIEF 5.4). */
+export function AddPlayerForm({ tournamentId }: { tournamentId: string }) {
+  const t = useTranslations("admin.entries.add");
+  const router = useRouter();
+  const [mode, setMode] = useState<"existing" | "walkin">("existing");
+  const [email, setEmail] = useState("");
+  const [name, setName] = useState("");
+  const [displayName, setDisplayName] = useState("");
+  const [msg, setMsg] = useState<{ kind: "error" | "success"; text: string } | null>(null);
+  const [pending, start] = useTransition();
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    start(async () => {
+      setMsg(null);
+      const r = await addPlayer(tournamentId, mode === "existing" ? { mode, email } : { mode, name, displayName });
+      if (!r.ok) return setMsg({ kind: "error", text: t(`errors.${r.error}`) });
+      setEmail("");
+      setName("");
+      setDisplayName("");
+      setMsg({ kind: "success", text: t("added") });
+      router.refresh();
+    });
+  };
+
+  return (
+    <form onSubmit={submit} className="space-y-3">
+      <div className="flex flex-wrap gap-2 text-sm" role="radiogroup" aria-label={t("title")}>
+        {(["existing", "walkin"] as const).map((m) => (
+          <label key={m} className="inline-flex min-h-9 cursor-pointer items-center gap-2">
+            <input type="radio" name="mode" checked={mode === m} onChange={() => setMode(m)} className="accent-[var(--color-brand)]" />
+            {t(m)}
+          </label>
+        ))}
+      </div>
+      {mode === "existing" ? (
+        <Input type="email" required placeholder={t("emailPlaceholder")} aria-label={t("email")} value={email} onChange={(e) => setEmail(e.target.value)} />
+      ) : (
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Input required minLength={2} placeholder={t("namePlaceholder")} aria-label={t("name")} value={name} onChange={(e) => setName(e.target.value)} />
+          <Input required pattern="[A-Za-z0-9_.]{3,30}" placeholder={t("displayNamePlaceholder")} aria-label={t("displayName")} value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
+        </div>
+      )}
+      <p className="text-xs text-muted-foreground">{t(mode === "existing" ? "existingHint" : "walkinHint")}</p>
+      {msg && <FormMessage kind={msg.kind}>{msg.text}</FormMessage>}
+      <Button type="submit" size="sm" disabled={pending}>{t("submit")}</Button>
+    </form>
+  );
+}

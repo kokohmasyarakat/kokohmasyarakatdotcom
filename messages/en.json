@@ -136,7 +136,9 @@
     "deleteTitle": "Delete account",
     "deleteBody": "Your personal details are removed and your name becomes \"Former player\". Your past results stay on the leaderboards. This cannot be undone.",
     "deleteConfirmLabel": "Type DELETE to confirm",
-    "deleteSubmit": "Delete my account"
+    "deleteSubmit": "Delete my account",
+    "upcoming": "Upcoming",
+    "past": "Past"
   },
   "admin": {
     "title": "Admin",
@@ -245,7 +247,8 @@
       },
       "edit": "Edit",
       "copySuffix": "(copy)",
-      "cancelledEmails": "Tournament cancelled. {count, plural, =0 {No players needed an email.} one {# player was emailed.} other {# players were emailed.}}"
+      "cancelledEmails": "Tournament cancelled. {count, plural, =0 {No players needed an email.} one {# player was emailed.} other {# players were emailed.}}",
+      "entries": "Entries"
     },
     "saved": "Saved.",
     "save": "Save",
@@ -270,6 +273,72 @@
       "transition": "That status change is not allowed.",
       "generic": "Something went wrong. Try again.",
       "form": "Check the highlighted fields."
+    },
+    "entries": {
+      "title": "Entries: {name}",
+      "back": "Back to tournament",
+      "csv": "Download CSV",
+      "stats": {
+        "confirmed": "Confirmed",
+        "pending": "Waiting for approval",
+        "waitlisted": "Waitlist",
+        "unpaid": "Unpaid"
+      },
+      "filters": {
+        "active": "Active",
+        "all": "All"
+      },
+      "search": "Search name, email, phone or city",
+      "searchButton": "Search",
+      "empty": "No entries here.",
+      "player": "Player",
+      "status": "Status",
+      "payment": "Payment",
+      "seed": "Seed",
+      "checkIn": "Check-in",
+      "checkedIn": "Here",
+      "notes": "Notes",
+      "playerNote": "Player",
+      "adminNote": "Admin note",
+      "addNote": "+ Admin note",
+      "saveNote": "Save",
+      "cancel": "Cancel",
+      "walkin": "Walk-in (no account)",
+      "actions": {
+        "confirmed": "Confirm",
+        "waitlisted": "To waitlist",
+        "rejected": "Reject",
+        "no_show": "No-show",
+        "pending": "Back to pending",
+        "withdrawn": "Withdraw"
+      },
+      "errors": {
+        "transition": "That change is not possible from this status.",
+        "full": "The tournament is full. Raise the capacity or move someone first.",
+        "invalid": "Check the value and try again.",
+        "generic": "Something went wrong. Reload and try again."
+      },
+      "add": {
+        "title": "Add a player",
+        "existing": "Player with an account",
+        "walkin": "Walk-in without an account",
+        "email": "Email",
+        "emailPlaceholder": "player@email.com",
+        "name": "Full name",
+        "namePlaceholder": "Full name",
+        "displayName": "Display name",
+        "displayNamePlaceholder": "display_name",
+        "existingHint": "Added as confirmed, even if the tournament is full. The player gets an email.",
+        "walkinHint": "Creates a player profile without login so their results count. Added as confirmed.",
+        "submit": "Add player",
+        "added": "Player added.",
+        "errors": {
+          "noUser": "No account with that email.",
+          "already": "This player already has an active entry.",
+          "displayNameTaken": "That display name is taken.",
+          "invalid": "Check the details and try again."
+        }
+      }
     }
   },
   "pages": {
@@ -352,8 +421,7 @@
       "points": "Points"
     },
     "cancelledNotice": "This tournament has been cancelled.",
-    "back": "All tournaments",
-    "joinSoon": "Registration is open. Online sign-up for this tournament opens here soon; until then, contact the organizer."
+    "back": "All tournaments"
   },
   "series": {
     "status": {
@@ -381,5 +449,83 @@
     },
     "leaderboard": "Leaderboard",
     "leaderboardSoon": "The series leaderboard appears here once results are published."
+  },
+  "entry": {
+    "status": {
+      "pending": "Waiting for approval",
+      "confirmed": "Confirmed",
+      "waitlisted": "Waitlist",
+      "withdrawn": "Withdrawn",
+      "rejected": "Not accepted",
+      "no_show": "No-show"
+    },
+    "payment": {
+      "not_required": "No fee",
+      "unpaid": "Unpaid",
+      "paid": "Paid",
+      "refunded": "Refunded"
+    }
+  },
+  "join": {
+    "title": "Registration",
+    "yourEntry": "Your entry",
+    "opens": "Opens {date}",
+    "closes": "Closes {date}",
+    "approval": "The organizer approves each entry.",
+    "join": "Join tournament",
+    "joinWaitlist": "Join the waitlist",
+    "confirmTitle": "Confirm your entry",
+    "outcome": {
+      "confirmed": "A place is free, so you will be confirmed right away.",
+      "pending": "Your entry will wait for the organizer's approval.",
+      "waitlisted": "The tournament is full. You will go on the waitlist and move up automatically if a place opens.",
+      "full": "The tournament is full."
+    },
+    "fee": "Entry fee",
+    "free": "Free",
+    "acceptRules": "I have read and accept the rules",
+    "acceptRulesHint": "The rules for this tournament are on this page.",
+    "acceptGeneralHint": "The general rules are on the Rules page.",
+    "note": "Note for the organizer (optional)",
+    "noteHint": "For example your team name or anything the organizer should know.",
+    "confirm": "Confirm entry",
+    "back": "Back",
+    "withdraw": "Withdraw",
+    "withdrawConfirm": "Withdraw from this tournament? If the tournament is full, your place goes to the next player on the waitlist.",
+    "withdrawYes": "Yes, withdraw",
+    "withdrawClosed": "Registration has closed, so you can no longer withdraw here. Contact the organizer if you cannot come.",
+    "payReminder": "Entry fee {amount} is not paid yet.",
+    "explain": {
+      "pending": "The organizer will review your entry. You get an email once it is confirmed.",
+      "confirmed": "Your place is confirmed. See you there!",
+      "waitlisted": "You are on the waitlist at position {position}. You move up automatically if a place opens.",
+      "withdrawn": "",
+      "rejected": "",
+      "no_show": ""
+    },
+    "wasRejected": "The organizer did not accept your entry for this tournament.",
+    "wasNoShow": "You were marked as a no-show for this tournament.",
+    "loginToJoin": "Log in to join",
+    "full": "Full",
+    "blocked": {
+      "login": "",
+      "unverified": "Confirm your email address to join tournaments. Check your inbox for the link.",
+      "banned": "Your account cannot join tournaments. Contact the organizer.",
+      "not_open": "Registration is not open.",
+      "not_yet": "Registration opens {date}.",
+      "closed": "Registration has closed.",
+      "full": ""
+    },
+    "errors": {
+      "login": "Log in first.",
+      "unverified": "Confirm your email address first.",
+      "banned": "Your account cannot join tournaments.",
+      "rules": "Tick the box to accept the rules.",
+      "rateLimited": "Too many tries. Wait a minute and try again.",
+      "unavailable": "Registration is closed or the tournament is full.",
+      "already": "You already have an entry for this tournament.",
+      "generic": "Something went wrong. Try again.",
+      "withdrawClosed": "Registration has closed, so you can no longer withdraw."
+    }
   }
 }

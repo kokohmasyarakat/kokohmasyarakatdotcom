@@ -13,8 +13,8 @@ The full specification is in [`BRIEF.md`](BRIEF.md). Choices that differ from it
 |---|---|---|
 | 1 | Foundation: Workers + OpenNext, D1 schema and migrations, auth (email, Google, Turnstile, rate limits), profile with R2 avatar, layout, Bahasa Indonesia and English, seed, CI | built |
 | 2 | Series and tournaments (admin) and public listing and detail pages | built |
-| 3 | Registration, waitlist, emails | next |
-| 4 | Results, leaderboard, reminder cron, production launch | later |
+| 3 | Registration, waitlist, emails | built |
+| 4 | Results, leaderboard, reminder cron, production launch | next |
 
 ## Stack
 
@@ -50,7 +50,7 @@ pnpm dev                                # http://localhost:3000
 
 ```bash
 pnpm lint && pnpm typecheck
-pnpm test                               # unit tests (Vitest)
+pnpm test                               # unit tests and the registration race tests (Vitest, local D1)
 pnpm exec playwright install chromium   # once
 pnpm test:e2e                           # end-to-end (Playwright), needs a seeded local DB
 ```
@@ -198,6 +198,13 @@ Log in as an admin and open **Admin** in the account menu.
   Registration closed, In progress, Completed. Cancel needs you to type CANCEL (or BATAL) and
   emails every player with an active entry. **Duplicate** copies a tournament into a new draft
   for the next event.
+- **Entries** (button on the tournament page): every entry with status, payment, seed, check-in
+  and notes. Confirm, reject, move to the waitlist or mark a no-show; confirming is refused when
+  the tournament is full. When a confirmed player leaves before the event, the first player on
+  the waitlist moves up and gets an email. **Add a player** by account email, or as a walk-in
+  without an account (their results still count). **Download CSV** for a spreadsheet.
+- Players join on the tournament page after accepting the rules, and can withdraw until
+  registration closes. They get an email for every change to their entry.
 - Every admin change is written to the audit log (viewer in phase 4).
 
 Schema changes: edit `src/db/schema.ts`, run `pnpm db:generate`, commit the new file in

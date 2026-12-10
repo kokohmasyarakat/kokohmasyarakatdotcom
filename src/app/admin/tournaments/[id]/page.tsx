@@ -34,7 +34,12 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
     <PageShell
       wide
       title={t("editTitle")}
-      actions={isPublicStatus(row.status) ? <Link href={`/tournaments/${row.slug}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("viewPublic")}</Link> : null}
+      actions={
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/admin/tournaments/${row.id}/entries`} className={buttonVariants({ size: "sm" })}>{t("entries")}</Link>
+          {isPublicStatus(row.status) && <Link href={`/tournaments/${row.slug}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("viewPublic")}</Link>}
+        </div>
+      }
     >
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <TournamentForm id={row.id} defaults={tournamentDefaults(row)} seriesOptions={options} created={created} />

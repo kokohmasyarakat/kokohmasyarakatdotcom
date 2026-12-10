@@ -60,18 +60,79 @@ function build(kind: keyof typeof copy, locale: Locale, to: string, url: string)
 export const verifyEmailMessage = (locale: Locale, to: string, url: string) => build("verify", locale, to, url);
 export const resetPasswordMessage = (locale: Locale, to: string, url: string) => build("reset", locale, to, url);
 
+type Copy = { title: string; lines: string[] };
+
 /**
- * Sent to every entrant when the organizer cancels a tournament. We do not store each player's
- * language, so organizer-triggered emails carry Bahasa Indonesia first and English below.
+ * Tournament emails carry Bahasa Indonesia first and English below: a player's language choice is
+ * a browser cookie, not stored on the account, and many of these are triggered by the organizer.
  */
-export function tournamentCancelledMessage(to: string, t: { name: string; when: { id: string; en: string }; url: string }): EmailMessage {
-  const id = [`Turnamen ${t.name} (${t.when.id}) dibatalkan oleh penyelenggara.`, "Kalau kamu sudah membayar biaya pendaftaran, penyelenggara akan menghubungi kamu soal pengembalian dana."];
-  const en = [`The organizer has cancelled ${t.name} (${t.when.en}).`, "If you paid an entry fee, the organizer will contact you about a refund."];
-  const title = `Turnamen dibatalkan / Tournament cancelled: ${t.name}`;
+function bilingual(to: string, id: Copy, en: Copy, button: { id: string; en: string; url: string }): EmailMessage {
+  const title = id.title === en.title ? id.title : `${id.title} / ${en.title}`;
   return {
     to,
     subject: title,
-    html: layout(title, [...id, "---", ...en], { label: "Lihat turnamen / View tournament", url: t.url }),
-    text: `${title}\n\n${id.join("\n\n")}\n\n---\n\n${en.join("\n\n")}\n\n${t.url}\n`,
+    html: layout(title, [...id.lines, "---", ...en.lines], { label: `${button.id} / ${button.en}`, url: button.url }),
+    text: `${title}\n\n${id.lines.join("\n\n")}\n\n---\n\n${en.lines.join("\n\n")}\n\n${button.url}\n`,
   };
+}
+
+export type TournamentRef = { name: string; when: { id: string; en: string }; url: string };
+
+/** Sent to every entrant when the organizer cancels a tournament. */
+export function tournamentCancelledMessage(to: string, t: TournamentRef): EmailMessage {
+  return bilingual(
+    to,
+    { title: `Turnamen dibatalkan: ${t.name}`, lines: [`Turnamen ${t.name} (${t.when.id}) dibatalkan oleh penyelenggara.`, "Kalau kamu sudah membayar biaya pendaftaran, penyelenggara akan menghubungi kamu soal pengembalian dana."] },
+    { title: `Tournament cancelled: ${t.name}`, lines: [`The organizer has cancelled ${t.name} (${t.when.en}).`, "If you paid an entry fee, the organizer will contact you about a refund."] },
+    { id: "Lihat turnamen", en: "View tournament", url: t.url },
+  );
+}
+
+export type EntryEmailKind = "confirmed" | "pending" | "waitlisted" | "promoted" | "promotedPending" | "rejected";
+
+/**
+ * One email per change to a player's entry (BRIEF 5.3). `payment` is added when an entry fee is
+ * still unpaid; `position` is the waitlist place.
+ */
+export function entryMessage(
+  to: string,
+  kind: EntryEmailKind,
+  t: TournamentRef,
+  extra: { position?: number | null; payment?: { amount: string; notes: string | null } | null } = {},
+): EmailMessage {
+  const pay = extra.payment
+    ? {
+        id: [`Biaya pendaftaran: ${extra.payment.amount}.${extra.payment.notes ? ` Cara bayar: ${extra.payment.notes}` : ""}`],
+        en: [`Entry fee: ${extra.payment.amount}.${extra.payment.notes ? ` How to pay: ${extra.payment.notes}` : ""}`],
+      }
+    : { id: [], en: [] };
+  const pos = extra.position ?? "?";
+  const copy: Record<EntryEmailKind, [Copy, Copy]> = {
+    confirmed: [
+      { title: `Kamu terdaftar: ${t.name}`, lines: [`Tempatmu di ${t.name} (${t.when.id}) sudah dikonfirmasi. Sampai jumpa!`, ...pay.id] },
+      { title: `You're in: ${t.name}`, lines: [`Your place in ${t.name} (${t.when.en}) is confirmed. See you there!`, ...pay.en] },
+    ],
+    pending: [
+      { title: `Pendaftaran diterima: ${t.name}`, lines: [`Kami menerima pendaftaranmu untuk ${t.name} (${t.when.id}). Penyelenggara akan meninjaunya dan kamu akan mendapat email saat dikonfirmasi.`, ...pay.id] },
+      { title: `Entry received: ${t.name}`, lines: [`We received your entry for ${t.name} (${t.when.en}). The organizer will review it and you will get an email once it is confirmed.`, ...pay.en] },
+    ],
+    waitlisted: [
+      { title: `Daftar tunggu: ${t.name}`, lines: [`${t.name} sudah penuh. Kamu ada di daftar tunggu, urutan ${pos}. Kalau ada tempat kosong, kamu otomatis naik dan mendapat email.`] },
+      { title: `Waitlist: ${t.name}`, lines: [`${t.name} is full. You are on the waitlist at position ${pos}. If a place opens up you move up automatically and get an email.`] },
+    ],
+    promoted: [
+      { title: `Ada tempat untukmu: ${t.name}`, lines: [`Seorang pemain mengundurkan diri, jadi kamu naik dari daftar tunggu. Tempatmu di ${t.name} (${t.when.id}) sudah dikonfirmasi.`, ...pay.id, "Kalau kamu tidak bisa datang, mundurlah lewat halaman turnamen supaya pemain berikutnya dapat tempat."] },
+      { title: `A place opened up: ${t.name}`, lines: [`A player withdrew, so you moved up from the waitlist. Your place in ${t.name} (${t.when.en}) is confirmed.`, ...pay.en, "If you can no longer come, withdraw on the tournament page so the next player gets the place."] },
+    ],
+    promotedPending: [
+      { title: `Kamu naik dari daftar tunggu: ${t.name}`, lines: [`Ada tempat kosong di ${t.name} (${t.when.id}). Pendaftaranmu sekarang menunggu persetujuan penyelenggara.`] },
+      { title: `Off the waitlist: ${t.name}`, lines: [`A place opened up in ${t.name} (${t.when.en}). Your entry is now waiting for the organizer's approval.`] },
+    ],
+    rejected: [
+      { title: `Pendaftaran tidak diterima: ${t.name}`, lines: [`Maaf, penyelenggara tidak dapat menerima pendaftaranmu untuk ${t.name}. Hubungi penyelenggara kalau ada pertanyaan.`] },
+      { title: `Entry not accepted: ${t.name}`, lines: [`Sorry, the organizer could not accept your entry for ${t.name}. Contact the organizer if you have questions.`] },
+    ],
+  };
+  const [id, en] = copy[kind];
+  return bilingual(to, id, en, { id: "Lihat turnamen", en: "View tournament", url: t.url });
 }

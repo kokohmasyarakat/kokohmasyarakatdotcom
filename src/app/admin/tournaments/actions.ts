@@ -12,7 +12,7 @@ import { getTranslations } from "next-intl/server";
 import { formValues, parseTournamentForm, toFieldErrors, type FormState } from "@/lib/domain/forms";
 import { canTransition, type TournamentStatus } from "@/lib/domain/tournament-status";
 import { slugify } from "@/lib/domain/slug";
-import { formatDateTime } from "@/lib/format";
+import { tournamentRef } from "@/lib/entry-notify";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 import { TOURNAMENT_STATUSES } from "@/db/schema";
@@ -96,9 +96,8 @@ export async function changeTournamentStatus(id: string, to: string, confirmatio
     .from(registrations)
     .innerJoin(users, eq(users.id, registrations.userId))
     .where(and(eq(registrations.tournamentId, id), inArray(registrations.status, ["pending", "confirmed", "waitlisted"]), eq(users.banned, false)));
-  const url = `${env.AUTH_URL.replace(/\/$/, "")}/tournaments/${t.slug}`;
-  const when = { id: formatDateTime(t.startsAt, "id"), en: formatDateTime(t.startsAt, "en") };
-  await Promise.all(entrants.map((e) => sendEmail(env, tournamentCancelledMessage(e.email, { name: t.name, when, url }))));
+  const ref = tournamentRef(env, t);
+  await Promise.all(entrants.filter((e) => !e.email.endsWith(".invalid")).map((e) => sendEmail(env, tournamentCancelledMessage(e.email, ref))));
   return { ok: true, emailed: entrants.length };
 }
 
