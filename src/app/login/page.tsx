@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { LoginForm } from "@/components/auth/login-form";
-import { safeNext } from "@/components/auth/shared";
+import { safeNext } from "@/lib/safe-next";
 import { PageShell } from "@/components/page";
 import { Card } from "@/components/ui/card";
 import { authPageProps } from "@/lib/auth-page";

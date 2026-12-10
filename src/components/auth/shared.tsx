@@ -40,5 +40,3 @@ export function GoogleButton({ next }: { next: string }) {
   );
 }
 
-export const safeNext = (next: string | undefined | null) =>
-  next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
