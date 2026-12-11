@@ -160,3 +160,24 @@ Each entry says what changed, and why.
 37. **The users list shows at most 100 rows**; search narrows it. Player pages never show email,
     phone or full name, and deleted accounts appear as "Former player" without a link.
 
+
+## SEO, GEO and AEO
+
+38. **One metadata helper (`pageMetadata`)** sets title, description, canonical, Open Graph and X
+    tags. Next.js replaces a parent's `openGraph` instead of merging it, so every page sets the full set.
+
+39. **Previews are in Bahasa Indonesia.** The language lives in a cookie, not the URL, so crawlers
+    always get Indonesian; there are no separate English URLs and therefore no hreflang.
+
+40. **OG images are drawn per request with next/og and cached** in the Cloudflare cache under a hash of
+    what the card shows, so a data change draws a new image. Fonts (Inter, OFL) are static assets,
+    not bundled. Geist was dropped because the image renderer spaced its words unevenly. Drafts and
+    unknown pages get the site card, so a preview never reveals an unpublished tournament.
+    Platforms cache images by URL, so a changed card can take a while to show on Facebook or WhatsApp.
+
+41. **Structured data only describes what the page shows**: SportsEvent, EventSeries, ProfilePage
+    (display name, city, avatar only), FAQPage (the FAQ on /about), ItemList, BreadcrumbList,
+    Organization and WebSite. `/llms.txt` gives answer engines the schedule, series, results and FAQ.
+
+42. **AI crawlers are allowed by name** in robots.txt (search and training bots alike); restricting
+    training bots is an owner decision and a one-line change in `src/app/robots.ts`.
