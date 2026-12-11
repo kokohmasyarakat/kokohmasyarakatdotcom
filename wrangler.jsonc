@@ -70,7 +70,7 @@
         "EMAIL_PROVIDER": "resend",
         "EMAIL_FROM": "Kokoh Masyarakat <noreply@kokohmasyarakat.com>",
         "ADMIN_EMAIL": "kokoh.masyarakat@gmail.com",
-        "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGqS34siPfDdOev0",
         "MEDIA_PUBLIC_URL": "/media",
         "CF_ANALYTICS_TOKEN": "",
         "APP_TIMEZONE": "Asia/Jakarta"
@@ -104,7 +104,7 @@
         "EMAIL_PROVIDER": "resend",
         "EMAIL_FROM": "Kokoh Masyarakat <noreply@kokohmasyarakat.com>",
         "ADMIN_EMAIL": "kokoh.masyarakat@gmail.com",
-        "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
+        "TURNSTILE_SITE_KEY": "0x4AAAAAAGqS34siPfDdOev0",
         "MEDIA_PUBLIC_URL": "https://media.kokohmasyarakat.com",
         "CF_ANALYTICS_TOKEN": "",
         "APP_TIMEZONE": "Asia/Jakarta"
