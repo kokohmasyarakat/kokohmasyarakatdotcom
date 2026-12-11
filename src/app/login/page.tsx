@@ -7,9 +7,10 @@ import { PageShell } from "@/components/page";
 import { Card } from "@/components/ui/card";
 import { authPageProps } from "@/lib/auth-page";
 import { getSession } from "@/lib/session";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getTranslations("auth.login"))("title"), robots: { index: false } };
+  return pageMetadata({ title: (await getTranslations("auth.login"))("title"), path: "/login", noindex: true });
 }
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {

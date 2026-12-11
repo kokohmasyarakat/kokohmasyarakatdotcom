@@ -1,4 +1,5 @@
 import { CalendarDays, MapPin } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
@@ -8,8 +9,16 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { formatDate, formatDateTime, type Locale } from "@/lib/format";
 import { latestResultTournaments, listPublicTournaments, podium } from "@/lib/queries";
+import { getEnv } from "@/lib/env";
+import { JsonLd, organizationLd, websiteLd } from "@/lib/json-ld";
+import { pageMetadata } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { currentSeries, getLeaderboard } from "@/lib/standings";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const m = await getTranslations("meta");
+  return pageMetadata({ title: m("homeTitle"), absoluteTitle: true, description: m("description"), path: "/" });
+}
 
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -25,9 +34,12 @@ export default async function HomePage() {
   const board = current ? await getLeaderboard(current.id) : [];
   const next = upcoming[0];
   const podiums = await Promise.all(latest.map((l) => podium(l.id)));
+  const [env, m] = await Promise.all([getEnv(), getTranslations("meta")]);
+  const ld = [organizationLd(env.AUTH_URL), websiteLd(env.AUTH_URL, m("description"), locale)];
 
   return (
     <div className="space-y-8">
+      <JsonLd data={ld} />
       <section className="rounded-[var(--radius-card)] bg-foreground px-6 py-10 text-white sm:px-10 sm:py-14">
         <h1 className="max-w-xl text-3xl font-bold leading-tight sm:text-4xl">{t("heroTitle")}</h1>
         <p className="mt-3 max-w-xl text-stone-300">{t("heroBody")}</p>

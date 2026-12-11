@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { cache } from "react";
 import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import { Markdown } from "@/components/markdown";
@@ -9,6 +9,9 @@ import { TournamentCard } from "@/components/tournaments/tournament-card";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { pointsBands } from "@/lib/domain/points-table";
 import { getSeriesBySlug, seriesTournaments } from "@/lib/queries";
+import { getEnv } from "@/lib/env";
+import { breadcrumbLd, eventSeriesLd, JsonLd } from "@/lib/json-ld";
+import { pageMetadata, plainText } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { getLeaderboard } from "@/lib/standings";
 
@@ -22,14 +25,9 @@ const load = cache(async (slug: string) => {
 export async function generateMetadata({ params }: PageProps<"/series/[slug]">): Promise<Metadata> {
   const row = await load((await params).slug);
   if (!row) return {};
-  const description = (row.description ?? "").replace(/[#*_`>\[\]()]/g, " ").replace(/\s+/g, " ").trim().slice(0, 160) || undefined;
-  return {
-    title: row.name,
-    description,
-    alternates: { canonical: `/series/${row.slug}` },
-    robots: row.status === "draft" ? { index: false } : undefined,
-    openGraph: { title: row.name, description, type: "website" },
-  };
+  const m = await getTranslations("meta");
+  const description = plainText(row.description, 160) || m("seriesDescription", { name: row.name });
+  return pageMetadata({ title: row.name, description, path: `/series/${row.slug}`, noindex: row.status === "draft" });
 }
 
 export default async function SeriesPage({ params }: PageProps<"/series/[slug]">) {
@@ -38,9 +36,19 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const t = await getTranslations("series");
   const [items, board] = await Promise.all([seriesTournaments(row.id), getLeaderboard(row.id)]);
   const bands = pointsBands(row.pointsTable);
+  const [env, locale, m] = await Promise.all([getEnv(), getLocale(), getTranslations("meta")]);
+  const description = plainText(row.description, 300) || m("seriesDescription", { name: row.name });
+  const ld = [
+    eventSeriesLd(env.AUTH_URL, { ...row, description }, items, locale),
+    breadcrumbLd(env.AUTH_URL, [
+      { name: "Kokoh Masyarakat", path: "/" },
+      { name: row.name, path: `/series/${row.slug}` },
+    ]),
+  ];
 
   return (
     <PageShell wide title={row.name}>
+      <JsonLd data={ld} />
       <p className="-mt-4 flex flex-wrap gap-2 text-sm text-muted-foreground">
         <span className="rounded-full bg-surface px-2.5 py-0.5 font-semibold ring-1 ring-border">{t(`status.${row.status}`)}</span>
         {row.seasonYear && <span>{t("season", { year: row.seasonYear })}</span>}

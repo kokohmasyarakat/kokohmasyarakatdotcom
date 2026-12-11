@@ -15,6 +15,11 @@ import { getEnv } from "@/lib/env";
 import { formatDateTime, formatIdr, type Locale } from "@/lib/format";
 import { confirmedEntrants, getTournamentBySlug, tournamentResults } from "@/lib/queries";
 import { getSession } from "@/lib/session";
+import { breadcrumbLd, JsonLd, sportsEventLd } from "@/lib/json-ld";
+import { pageMetadata, plainText } from "@/lib/seo";
+import type { tournaments } from "@/db/schema";
+
+type Tournament = typeof tournaments.$inferSelect;
 
 /** Drafts are only visible to admins (for previewing); everyone else gets a 404. */
 const load = cache(async (slug: string) => {
@@ -24,26 +29,20 @@ const load = cache(async (slug: string) => {
   return row;
 });
 
-const plain = (md: string | null, max = 160) => {
-  const text = (md ?? "").replace(/[#*_`>\[\]()!-]/g, " ").replace(/\s+/g, " ").trim();
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
-};
+/** "Sabtu, 14 Feb 2026 19.00 · Venue · first words of the description", for search results and previews. */
+function metaDescription(t: Tournament, locale: Locale, tr: (key: string) => string) {
+  const place = t.isOnline ? tr("online") : (t.venueName ?? tr("venueTba"));
+  const fee = t.entryFeeAmount ? formatIdr(t.entryFeeAmount) : tr("free");
+  return [formatDateTime(t.startsAt, locale), place, fee, plainText(t.description, 90)].filter(Boolean).join(" · ");
+}
 
 export async function generateMetadata({ params }: PageProps<"/tournaments/[slug]">): Promise<Metadata> {
   const row = await load((await params).slug);
   if (!row) return {};
   const { t } = row;
   const locale = (await getLocale()) as Locale;
-  const when = formatDateTime(t.startsAt, locale);
-  const description = [when, t.isOnline ? "Online" : t.venueName, plain(t.description, 110)].filter(Boolean).join(" · ");
-  return {
-    title: t.name,
-    description,
-    alternates: { canonical: `/tournaments/${t.slug}` },
-    robots: t.status === "draft" ? { index: false } : undefined,
-    openGraph: { title: t.name, description, type: "website", images: t.coverImageUrl ? [{ url: t.coverImageUrl }] : undefined },
-    twitter: { card: t.coverImageUrl ? "summary_large_image" : "summary" },
-  };
+  const tr = await getTranslations("tournament");
+  return pageMetadata({ title: t.name, description: metaDescription(t, locale, tr), path: `/tournaments/${t.slug}`, noindex: t.status === "draft" });
 }
 
 function Detail({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
@@ -71,30 +70,20 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
     getEnv(),
   ]);
 
-  const base = env.AUTH_URL.replace(/\/$/, "");
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SportsEvent",
-    name: t.name,
-    url: `${base}/tournaments/${t.slug}`,
-    startDate: t.startsAt.toISOString(),
-    endDate: t.endsAt?.toISOString(),
-    description: plain(t.description, 300) || undefined,
-    image: t.coverImageUrl ? new URL(t.coverImageUrl, base).toString() : undefined,
-    eventStatus: t.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
-    eventAttendanceMode: t.isOnline ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
-    location: t.isOnline
-      ? { "@type": "VirtualLocation", url: `${base}/tournaments/${t.slug}` }
-      : t.venueName
-        ? { "@type": "Place", name: t.venueName, address: t.venueAddress ?? undefined }
-        : undefined,
-    organizer: { "@type": "Organization", name: "Kokoh Masyarakat", url: base },
-    offers: { "@type": "Offer", price: t.entryFeeAmount ?? 0, priceCurrency: "IDR", url: `${base}/tournaments/${t.slug}`, availability: t.status === "registration_open" ? "https://schema.org/InStock" : "https://schema.org/SoldOut" },
-  };
+  const description = plainText(t.description, 300) || metaDescription(t, locale, tr);
+  const ld = [
+    sportsEventLd(env.AUTH_URL, { ...t, description, confirmed, seriesName, seriesSlug }, locale),
+    breadcrumbLd(env.AUTH_URL, [
+      { name: "Kokoh Masyarakat", path: "/" },
+      { name: tr("listTitle"), path: "/tournaments" },
+      ...(seriesName && seriesSlug ? [{ name: seriesName, path: `/series/${seriesSlug}` }] : []),
+      { name: t.name, path: `/tournaments/${t.slug}` },
+    ]),
+  ];
 
   return (
     <article className="mx-auto max-w-5xl space-y-6">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={ld} />
       <Link href="/tournaments" className="text-sm text-muted-foreground hover:underline">← {tr("back")}</Link>
       {t.coverImageUrl && (
         // eslint-disable-next-line @next/next/no-img-element

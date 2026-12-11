@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { VerifyBanner } from "@/components/verify-banner";
 import { getEnv } from "@/lib/env";
+import { SITE_ALT_LOCALE, SITE_LOCALE, SITE_NAME } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import "./globals.css";
 
@@ -14,9 +15,20 @@ export async function generateMetadata(): Promise<Metadata> {
   const env = await getEnv();
   return {
     metadataBase: new URL(env.AUTH_URL),
-    title: { default: t("title"), template: `%s | ${t("title")}` },
+    applicationName: SITE_NAME,
+    title: { default: t("title"), template: `%s | ${SITE_NAME}` },
     description: t("description"),
-    openGraph: { siteName: t("title"), type: "website", locale: "id_ID", alternateLocale: ["en_GB"] },
+    category: "sports",
+    formatDetection: { telephone: false, email: false, address: false },
+    // Pages override these through pageMetadata(); pages without their own (auth, account) keep them.
+    openGraph: { siteName: SITE_NAME, type: "website", locale: SITE_LOCALE, alternateLocale: [SITE_ALT_LOCALE], title: SITE_NAME, description: t("description") },
+    twitter: { card: "summary_large_image" },
+    icons: {
+      icon: [{ url: "/favicon.ico", sizes: "32x32" }, { url: "/icon.svg", type: "image/svg+xml" }],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    manifest: "/manifest.webmanifest",
+    alternates: { types: { "text/plain": "/llms.txt" } },
   };
 }
 

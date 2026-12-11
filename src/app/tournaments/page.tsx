@@ -6,10 +6,14 @@ import { TournamentCard } from "@/components/tournaments/tournament-card";
 import { EmptyState } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { listPublicSeries, listPublicTournaments, TOURNAMENT_FILTERS, type TournamentFilter } from "@/lib/queries";
+import { getEnv } from "@/lib/env";
+import { breadcrumbLd, itemListLd, JsonLd } from "@/lib/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tournament");
-  return { title: t("listTitle"), description: t("listIntro"), alternates: { canonical: "/tournaments" } };
+  const m = await getTranslations("meta");
+  return pageMetadata({ title: t("listTitle"), description: `${t("listIntro")} ${m("description")}`, path: "/tournaments" });
 }
 
 export default async function TournamentsPage({ searchParams }: PageProps<"/tournaments">) {
@@ -18,7 +22,14 @@ export default async function TournamentsPage({ searchParams }: PageProps<"/tour
   const filter: TournamentFilter = TOURNAMENT_FILTERS.includes(sp.filter as TournamentFilter) ? (sp.filter as TournamentFilter) : "upcoming";
   const allSeries = await listPublicSeries();
   const selected = allSeries.find((s) => s.slug === sp.series);
-  const items = await listPublicTournaments({ filter, seriesId: selected?.id });
+  const [items, env] = await Promise.all([listPublicTournaments({ filter, seriesId: selected?.id }), getEnv()]);
+  const ld = [
+    itemListLd(env.AUTH_URL, t("listTitle"), items.map((i) => ({ name: i.name, path: `/tournaments/${i.slug}` }))),
+    breadcrumbLd(env.AUTH_URL, [
+      { name: "Kokoh Masyarakat", path: "/" },
+      { name: t("listTitle"), path: "/tournaments" },
+    ]),
+  ];
 
   const href = (f: TournamentFilter, s?: string) => {
     const q = new URLSearchParams({ filter: f });
@@ -28,6 +39,7 @@ export default async function TournamentsPage({ searchParams }: PageProps<"/tour
 
   return (
     <PageShell wide title={t("listTitle")}>
+      <JsonLd data={ld} />
       <p className="-mt-4 text-muted-foreground">{t("listIntro")}</p>
       <nav aria-label={t("filterLabel")} className="flex flex-wrap gap-2">
         {TOURNAMENT_FILTERS.map((f) => (

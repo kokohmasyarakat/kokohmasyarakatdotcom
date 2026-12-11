@@ -1,7 +1,15 @@
 {
   "meta": {
     "title": "Kokoh Masyarakat",
-    "description": "Seri turnamen: daftar turnamen, ikuti hasil dan klasemen."
+    "description": "Seri turnamen Kokoh Masyarakat: jadwal turnamen, pendaftaran online, hasil, dan klasemen seri yang diperbarui setelah setiap turnamen.",
+    "homeTitle": "Kokoh Masyarakat | Seri turnamen, hasil dan klasemen",
+    "rulesDescription": "Peraturan umum yang berlaku untuk setiap turnamen dalam seri Kokoh Masyarakat.",
+    "aboutDescription": "Tentang seri turnamen Kokoh Masyarakat dan jawaban atas pertanyaan yang sering diajukan pemain.",
+    "privacyDescription": "Data apa yang disimpan Kokoh Masyarakat dan apa yang ditampilkan untuk umum.",
+    "termsDescription": "Ketentuan penggunaan situs Kokoh Masyarakat.",
+    "registerDescription": "Buat akun gratis untuk mendaftar turnamen Kokoh Masyarakat dan masuk ke klasemen seri.",
+    "playerDescription": "{name}: {events} turnamen, {wins} kali juara di seri turnamen Kokoh Masyarakat.",
+    "seriesDescription": "{name}: jadwal turnamen, cara menghitung poin, dan klasemen terkini."
   },
   "nav": {
     "home": "Beranda",
@@ -676,5 +684,54 @@
     "place": "Posisi",
     "wld": "M / K / S",
     "pointsCol": "Poin"
+  },
+  "og": {
+    "siteKicker": "Seri turnamen",
+    "tournamentKicker": "Turnamen",
+    "seriesKicker": "Seri",
+    "playerKicker": "Pemain",
+    "nextUp": "Berikutnya: {name}, {date}",
+    "currentSeries": "Klasemen: {name}",
+    "spotsLeft": "{count} tempat tersisa",
+    "full": "Penuh",
+    "tournaments": "Turnamen",
+    "players": "Pemain",
+    "leader": "Pemimpin",
+    "points": "Poin",
+    "rankIn": "Peringkat {rank} di {series}",
+    "registerTitle": "Buat akun",
+    "registerBody": "Daftar gratis, ikut turnamen, dan naik di klasemen seri.",
+    "loginTitle": "Masuk",
+    "loginBody": "Masuk untuk mendaftar turnamen dan melihat pendaftaranmu.",
+    "homeKicker": "Jadwal · Hasil · Klasemen"
+  },
+  "faq": {
+    "title": "Pertanyaan yang sering diajukan",
+    "items": {
+      "join": {
+        "q": "Bagaimana cara ikut turnamen Kokoh Masyarakat?",
+        "a": "Buat akun gratis dan verifikasi email kamu. Buka halaman turnamen saat pendaftaran dibuka, lalu tekan Daftar. Kalau penyelenggara menyetujui setiap pendaftaran, statusmu menunggu sampai disetujui."
+      },
+      "full": {
+        "q": "Apa yang terjadi kalau turnamen sudah penuh?",
+        "a": "Kalau turnamen memakai daftar tunggu, kamu masuk antrean. Saat ada pemain yang batal, pemain teratas di daftar tunggu otomatis mendapat tempatnya dan menerima email."
+      },
+      "points": {
+        "q": "Bagaimana poin klasemen dihitung?",
+        "a": "Setiap turnamen memberi poin sesuai posisi akhir menurut tabel poin seri. Pemain lain yang ikut bermain mendapat poin partisipasi, dan beberapa turnamen besar bernilai lebih. Detailnya ada di halaman setiap seri."
+      },
+      "results": {
+        "q": "Kapan hasil dan klasemen diperbarui?",
+        "a": "Begitu penyelenggara memublikasikan hasil, hasilnya muncul di halaman turnamen dan klasemen seri langsung diperbarui. Setiap pemain yang ikut menerima email hasil."
+      },
+      "fee": {
+        "q": "Berapa biaya pendaftaran?",
+        "a": "Setiap turnamen mencantumkan biaya dan cara bayarnya sendiri di halaman turnamen. Ada turnamen yang gratis."
+      },
+      "privacy": {
+        "q": "Data apa yang ditampilkan untuk umum?",
+        "a": "Hanya nama tampilan, kota (kalau kamu mengisinya), foto profil, dan hasil turnamenmu. Email dan nomor telepon tidak pernah ditampilkan."
+      }
+    }
   }
 }

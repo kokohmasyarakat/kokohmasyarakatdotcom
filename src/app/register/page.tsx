@@ -4,9 +4,11 @@ import { RegisterForm } from "@/components/auth/register-form";
 import { PageShell } from "@/components/page";
 import { Card } from "@/components/ui/card";
 import { authPageProps } from "@/lib/auth-page";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getTranslations("auth.register"))("title") };
+  const [t, m] = await Promise.all([getTranslations("auth.register"), getTranslations("meta")]);
+  return pageMetadata({ title: t("title"), description: m("registerDescription"), path: "/register" });
 }
 
 export default async function RegisterPage() {

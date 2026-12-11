@@ -10,13 +10,22 @@ import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { formatDate, type Locale } from "@/lib/format";
 import { getPlayer, playerHistory } from "@/lib/queries";
 import { getLeaderboard } from "@/lib/standings";
+import { getEnv } from "@/lib/env";
+import { breadcrumbLd, JsonLd, profilePageLd } from "@/lib/json-ld";
+import { pageMetadata } from "@/lib/seo";
 
 const load = cache(async (raw: string) => getPlayer(decodeURIComponent(raw)));
+const loadHistory = cache(playerHistory);
+
+async function describe(p: { displayName: string; id: string }) {
+  const [m, history] = await Promise.all([getTranslations("meta"), loadHistory(p.id)]);
+  return m("playerDescription", { name: p.displayName, events: history.length, wins: history.filter((h) => h.place === 1).length });
+}
 
 export async function generateMetadata({ params }: PageProps<"/players/[displayName]">): Promise<Metadata> {
   const p = await load((await params).displayName);
   if (!p) return {};
-  return { title: p.displayName, alternates: { canonical: `/players/${encodeURIComponent(p.displayName)}` }, openGraph: { title: p.displayName, type: "profile" } };
+  return pageMetadata({ title: p.displayName, description: await describe(p), path: `/players/${encodeURIComponent(p.displayName)}`, type: "profile" });
 }
 
 /** Public player page (BRIEF 5.1): display name, city, avatar, series standings, history. Never email or phone. */
@@ -25,7 +34,14 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
   if (!p) notFound();
   const t = await getTranslations("player");
   const locale = (await getLocale()) as Locale;
-  const history = await playerHistory(p.id);
+  const [history, env, description] = await Promise.all([loadHistory(p.id), getEnv(), describe(p)]);
+  const ld = [
+    profilePageLd(env.AUTH_URL, p, description),
+    breadcrumbLd(env.AUTH_URL, [
+      { name: "Kokoh Masyarakat", path: "/" },
+      { name: p.displayName, path: `/players/${encodeURIComponent(p.displayName)}` },
+    ]),
+  ];
 
   const seriesIds = [...new Map(history.filter((h) => h.seriesId).map((h) => [h.seriesId!, h])).values()];
   const standings = await Promise.all(
@@ -40,6 +56,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
 
   return (
     <PageShell title={p.displayName}>
+      <JsonLd data={ld} />
       <Card className="flex flex-wrap items-center gap-4">
         <Avatar image={p.image} name={p.displayName} size={72} />
         <div className="space-y-1 text-sm">

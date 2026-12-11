@@ -1,7 +1,15 @@
 {
   "meta": {
     "title": "Kokoh Masyarakat",
-    "description": "Tournament series: sign up for events, follow results and the leaderboard."
+    "description": "The Kokoh Masyarakat tournament series: tournament schedule, online registration, results, and a series leaderboard updated after every tournament.",
+    "homeTitle": "Kokoh Masyarakat | Tournament series, results and leaderboard",
+    "rulesDescription": "The general rules that apply to every tournament in the Kokoh Masyarakat series.",
+    "aboutDescription": "About the Kokoh Masyarakat tournament series and answers to the questions players ask most.",
+    "privacyDescription": "What Kokoh Masyarakat stores and what is shown publicly.",
+    "termsDescription": "Terms of use for the Kokoh Masyarakat website.",
+    "registerDescription": "Create a free account to enter Kokoh Masyarakat tournaments and join the series leaderboard.",
+    "playerDescription": "{name}: {events} tournaments, {wins} wins in the Kokoh Masyarakat tournament series.",
+    "seriesDescription": "{name}: tournament schedule, how points are counted, and the current leaderboard."
   },
   "nav": {
     "home": "Home",
@@ -676,5 +684,54 @@
     "place": "Place",
     "wld": "W / L / D",
     "pointsCol": "Points"
+  },
+  "og": {
+    "siteKicker": "Tournament series",
+    "tournamentKicker": "Tournament",
+    "seriesKicker": "Series",
+    "playerKicker": "Player",
+    "nextUp": "Next up: {name}, {date}",
+    "currentSeries": "Leaderboard: {name}",
+    "spotsLeft": "{count} spots left",
+    "full": "Full",
+    "tournaments": "Tournaments",
+    "players": "Players",
+    "leader": "Leader",
+    "points": "Points",
+    "rankIn": "Ranked {rank} in {series}",
+    "registerTitle": "Create an account",
+    "registerBody": "Sign up for free, enter tournaments, and climb the series leaderboard.",
+    "loginTitle": "Log in",
+    "loginBody": "Log in to enter tournaments and see your entries.",
+    "homeKicker": "Schedule · Results · Leaderboard"
+  },
+  "faq": {
+    "title": "Frequently asked questions",
+    "items": {
+      "join": {
+        "q": "How do I enter a Kokoh Masyarakat tournament?",
+        "a": "Create a free account and verify your email. Open the tournament page while registration is open and press Register. If the organizer approves each entry, your entry stays pending until it is approved."
+      },
+      "full": {
+        "q": "What happens when a tournament is full?",
+        "a": "If the tournament has a waitlist, you join the queue. When a player withdraws, the first player on the waitlist gets the spot automatically and receives an email."
+      },
+      "points": {
+        "q": "How are leaderboard points counted?",
+        "a": "Each tournament awards points by final place, following the series points table. Other players who took part get participation points, and some bigger tournaments are worth more. Each series page has the details."
+      },
+      "results": {
+        "q": "When are results and the leaderboard updated?",
+        "a": "As soon as the organizer publishes the results, they appear on the tournament page and the series leaderboard updates straight away. Every player who took part receives a results email."
+      },
+      "fee": {
+        "q": "How much does it cost to enter?",
+        "a": "Each tournament lists its own entry fee and how to pay on its page. Some tournaments are free."
+      },
+      "privacy": {
+        "q": "What is shown publicly?",
+        "a": "Only your display name, your city (if you add it), your profile photo, and your tournament results. Your email and phone number are never shown."
+      }
+    }
   }
 }
