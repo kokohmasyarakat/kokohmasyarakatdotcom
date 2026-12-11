@@ -105,7 +105,7 @@
         "EMAIL_FROM": "Kokoh Masyarakat <noreply@kokohmasyarakat.com>",
         "ADMIN_EMAIL": "kokoh.masyarakat@gmail.com",
         "TURNSTILE_SITE_KEY": "0x4AAAAAAGqS34siPfDdOev0",
-        "MEDIA_PUBLIC_URL": "https://media.kokohmasyarakat.com",
+        "MEDIA_PUBLIC_URL": "/media",
         "CF_ANALYTICS_TOKEN": "",
         "APP_TIMEZONE": "Asia/Jakarta"
       }
