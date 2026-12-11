@@ -5,6 +5,7 @@
   // repeat every binding with their own resource ids. Replace every REPLACE_WITH_* value
   // with the ids printed by the commands in README.md, "Create the Cloudflare resources".
   "name": "kokohmasyarakat",
+  "account_id": "13c0b2352acd4a96e110d85536ad4e0c",
   "main": "custom-worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
@@ -49,12 +50,12 @@
         {
           "binding": "DB",
           "database_name": "kokohmasyarakat-preview",
-          "database_id": "REPLACE_WITH_PREVIEW_D1_ID",
+          "database_id": "dd6bc622-f662-4afd-bcd3-202dc5e19359",
           "migrations_dir": "drizzle/migrations"
         }
       ],
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "kokohmasyarakat-media-preview" }],
-      "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_PREVIEW_KV_ID" }],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "b025dcbfaf2147bc8081421878c0fd35" }],
       "queues": {
         "producers": [{ "binding": "EMAIL_QUEUE", "queue": "kokohmasyarakat-email-preview" }],
         "consumers": [{ "queue": "kokohmasyarakat-email-preview", "max_batch_size": 10, "max_retries": 5 }]
@@ -68,7 +69,7 @@
         "AUTH_URL": "https://kokohmasyarakat-preview.REPLACE_WITH_WORKERS_SUBDOMAIN.workers.dev",
         "EMAIL_PROVIDER": "resend",
         "EMAIL_FROM": "Kokoh Masyarakat <noreply@kokohmasyarakat.com>",
-        "ADMIN_EMAIL": "REPLACE_WITH_ADMIN_EMAIL",
+        "ADMIN_EMAIL": "kokoh.masyarakat@gmail.com",
         "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
         "MEDIA_PUBLIC_URL": "/media",
         "CF_ANALYTICS_TOKEN": "",
@@ -83,12 +84,12 @@
         {
           "binding": "DB",
           "database_name": "kokohmasyarakat-production",
-          "database_id": "REPLACE_WITH_PRODUCTION_D1_ID",
+          "database_id": "a7f88fd8-89ee-4a91-93f4-29a793bd120b",
           "migrations_dir": "drizzle/migrations"
         }
       ],
       "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "kokohmasyarakat-media" }],
-      "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_PRODUCTION_KV_ID" }],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "0c71a2a37639458ab936e9784b9eaa02" }],
       "queues": {
         "producers": [{ "binding": "EMAIL_QUEUE", "queue": "kokohmasyarakat-email" }],
         "consumers": [{ "queue": "kokohmasyarakat-email", "max_batch_size": 10, "max_retries": 5 }]
@@ -102,10 +103,10 @@
         "AUTH_URL": "https://kokohmasyarakat.com",
         "EMAIL_PROVIDER": "resend",
         "EMAIL_FROM": "Kokoh Masyarakat <noreply@kokohmasyarakat.com>",
-        "ADMIN_EMAIL": "REPLACE_WITH_ADMIN_EMAIL",
+        "ADMIN_EMAIL": "kokoh.masyarakat@gmail.com",
         "TURNSTILE_SITE_KEY": "REPLACE_WITH_TURNSTILE_SITE_KEY",
         "MEDIA_PUBLIC_URL": "https://media.kokohmasyarakat.com",
-        "CF_ANALYTICS_TOKEN": "REPLACE_WITH_WEB_ANALYTICS_TOKEN",
+        "CF_ANALYTICS_TOKEN": "",
         "APP_TIMEZONE": "Asia/Jakarta"
       }
     }
