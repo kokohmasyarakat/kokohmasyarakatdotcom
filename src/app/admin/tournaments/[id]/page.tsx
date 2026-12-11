@@ -37,6 +37,7 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
       actions={
         <div className="flex flex-wrap gap-2">
           <Link href={`/admin/tournaments/${row.id}/entries`} className={buttonVariants({ size: "sm" })}>{t("entries")}</Link>
+          <Link href={`/admin/tournaments/${row.id}/results`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("results")}</Link>
           {isPublicStatus(row.status) && <Link href={`/tournaments/${row.slug}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("viewPublic")}</Link>}
         </div>
       }

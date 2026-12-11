@@ -1,38 +1,20 @@
 // Runs the real registration SQL against a local D1 (Miniflare through wrangler's
 // getPlatformProxy), with many players joining at the same moment (BRIEF 5.3 and 11).
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join as pathJoin } from "node:path";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { getPlatformProxy } from "wrangler";
 import { approveStatement, join, promoteStatement, toWaitlistStatement, withdraw } from "@/lib/registration";
+import { freshD1 } from "./d1";
 
 let d1: D1Database;
-let dispose: () => Promise<void>;
-let dir: string;
+let close: () => Promise<void>;
 const now = Date.now();
 const day = 86_400_000;
 
 beforeAll(async () => {
-  dir = mkdtempSync(pathJoin(tmpdir(), "km-race-"));
-  const proxy = await getPlatformProxy<{ DB: D1Database }>({ configPath: "wrangler.jsonc", persist: { path: dir } });
-  d1 = proxy.env.DB;
-  dispose = proxy.dispose;
-  for (const file of readdirSync("drizzle/migrations").filter((f) => f.endsWith(".sql")).sort()) {
-    const statements = readFileSync(pathJoin("drizzle/migrations", file), "utf8").split("--> statement-breakpoint");
-    for (const s of statements) if (s.trim()) await d1.prepare(s).run();
-  }
-  const users = Array.from({ length: 40 }, (_, i) =>
-    d1
-      .prepare("INSERT INTO users (id, name, email, email_verified, display_name, role, banned, created_at, updated_at) VALUES (?1, ?1, ?2, 1, ?1, 'player', 0, 0, 0)")
-      .bind(`u${i}`, `u${i}@example.com`),
-  );
-  await d1.batch(users);
+  ({ d1, close } = await freshD1());
 }, 60_000);
 
 afterAll(async () => {
-  await dispose?.();
-  rmSync(dir, { recursive: true, force: true });
+  await close?.();
 });
 
 let tid = "";

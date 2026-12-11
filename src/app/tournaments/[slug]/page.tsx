@@ -6,6 +6,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { cache, type ReactNode } from "react";
 import { Markdown } from "@/components/markdown";
 import { SpotsText } from "@/components/tournaments/tournament-card";
+import { PlayerLink } from "@/components/players/player-link";
 import { JoinPanel } from "@/components/tournaments/join-panel";
 import { StatusBadge } from "@/components/tournaments/status-badge";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
@@ -144,7 +145,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                       {standings.map((s) => (
                         <tr key={s.displayName}>
                           <td className="px-5 py-2 font-semibold tabular-nums sm:px-6">{s.place}</td>
-                          <td className="px-3 py-2">{s.displayName}</td>
+                          <td className="px-3 py-2"><PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} /></td>
                           <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.draws].map((n) => n ?? "-").join(" / ")}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{s.score ?? "-"}</td>
                           <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{s.pointsAwarded ?? "-"}</td>
@@ -170,7 +171,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                     ) : (
                       <span aria-hidden className="flex size-7 items-center justify-center rounded-full bg-muted text-xs font-bold">{e.displayName.slice(0, 1).toUpperCase()}</span>
                     )}
-                    <span className="font-medium">{e.displayName}</span>
+                    <PlayerLink displayName={e.displayName} />
                     {e.city && <span className="text-muted-foreground">· {e.city}</span>}
                   </li>
                 ))}

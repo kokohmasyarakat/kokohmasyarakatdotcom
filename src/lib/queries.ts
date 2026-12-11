@@ -87,6 +87,7 @@ export async function tournamentResults(tournamentId: string) {
       draws: results.draws,
       score: results.score,
       pointsAwarded: results.pointsAwarded,
+      deleted: sql<boolean>`${users.deletedAt} is not null`,
     })
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
@@ -202,4 +203,41 @@ export async function adminEntries(tournamentId: string) {
     .innerJoin(users, eq(users.id, registrations.userId))
     .where(eq(registrations.tournamentId, tournamentId))
     .orderBy(sql`case ${registrations.status} when 'confirmed' then 0 when 'pending' then 1 when 'waitlisted' then 2 else 3 end`, asc(registrations.waitlistPosition), asc(registrations.createdAt));
+}
+
+/** A public player by display name (any capitals). Anonymised players have no page. */
+export async function getPlayer(displayName: string) {
+  const db = await getDb();
+  return db
+    .select({ id: users.id, displayName: users.displayName, image: users.image, city: users.city, createdAt: users.createdAt })
+    .from(users)
+    .where(and(sql`lower(${users.displayName}) = lower(${displayName})`, sql`${users.deletedAt} is null`))
+    .get();
+}
+
+/** A player's published results, newest first, with the series they count for. */
+export async function playerHistory(userId: string) {
+  const db = await getDb();
+  return db
+    .select({
+      tournamentId: tournaments.id,
+      name: tournaments.name,
+      slug: tournaments.slug,
+      startsAt: tournaments.startsAt,
+      seriesId: series.id,
+      seriesName: series.name,
+      seriesSlug: series.slug,
+      seriesStatus: series.status,
+      place: results.place,
+      wins: results.wins,
+      losses: results.losses,
+      draws: results.draws,
+      pointsAwarded: results.pointsAwarded,
+      field: sql<number>`(select count(*) from ${results} f where f.tournament_id = ${results.tournamentId})`,
+    })
+    .from(results)
+    .innerJoin(tournaments, eq(tournaments.id, results.tournamentId))
+    .leftJoin(series, eq(series.id, tournaments.seriesId))
+    .where(and(eq(results.userId, userId), isNotNull(tournaments.resultsPublishedAt), ne(tournaments.status, "cancelled")))
+    .orderBy(desc(tournaments.startsAt));
 }

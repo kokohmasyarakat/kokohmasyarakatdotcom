@@ -16,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hashPassword } from "better-auth/crypto";
+import { pointsFor } from "../src/lib/leaderboard";
 
 const args = process.argv.slice(2);
 if (args.some((a) => a.includes("production"))) {
@@ -146,8 +147,7 @@ async function main() {
     return id;
   };
 
-  // Two completed tournaments with results. Points use the same formula as BRIEF 5.5;
-  // phase 4 moves this into lib/leaderboard.ts and recomputes through the app.
+  // Two completed tournaments with published results, points from src/lib/leaderboard.ts.
   for (const [n, daysAgo] of [[1, 60], [2, 30]] as const) {
     const startsAt = now - daysAgo * day;
     const multiplier = n === 2 ? 200 : 100;
@@ -155,11 +155,10 @@ async function main() {
     const field = shuffle(players).slice(0, 24);
     field.forEach((userId, i) => {
       const place = i + 1;
-      const base = pointsTable.find((r) => r.place === place)?.points ?? 5;
       sql.push(insert("registrations", { id: crypto.randomUUID(), tournament_id: id, user_id: userId, status: "confirmed", payment_status: "paid", checked_in_at: startsAt, ...stamp }));
       sql.push(insert("results", {
         id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, wins: Math.max(0, 5 - Math.floor(i / 5)),
-        losses: Math.min(5, Math.floor(i / 5)), draws: 0, score: null, points_awarded: Math.round((base * multiplier) / 100), ...stamp,
+        losses: Math.min(5, Math.floor(i / 5)), draws: 0, score: null, points_awarded: pointsFor(place, pointsTable, 5, multiplier), ...stamp,
       }));
     });
   }

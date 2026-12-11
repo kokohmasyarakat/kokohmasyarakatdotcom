@@ -14,7 +14,7 @@ The full specification is in [`BRIEF.md`](BRIEF.md). Choices that differ from it
 | 1 | Foundation: Workers + OpenNext, D1 schema and migrations, auth (email, Google, Turnstile, rate limits), profile with R2 avatar, layout, Bahasa Indonesia and English, seed, CI | built |
 | 2 | Series and tournaments (admin) and public listing and detail pages | built |
 | 3 | Registration, waitlist, emails | built |
-| 4 | Results, leaderboard, reminder cron, production launch | next |
+| 4 | Results, leaderboard, player pages, users, audit log, reminder cron | built; production launch waits on the Cloudflare setup below |
 
 ## Stack
 
@@ -183,7 +183,7 @@ scripts/                 seed and create-admin
 tests/unit, tests/e2e    Vitest and Playwright
 ```
 
-## Organizer guide (phase 2)
+## Organizer guide
 
 Log in as an admin and open **Admin** in the account menu.
 
@@ -205,7 +205,23 @@ Log in as an admin and open **Admin** in the account menu.
   without an account (their results still count). **Download CSV** for a spreadsheet.
 - Players join on the tournament page after accepting the rules, and can withdraw until
   registration closes. They get an email for every change to their entry.
-- Every admin change is written to the audit log (viewer in phase 4).
+- **Results** (button on the tournament page, once registration has closed): a row per confirmed
+  player. Enter place, and optionally wins, losses, draws and score, or paste lines from a
+  spreadsheet (`display_name, place, wins, losses, draws, score`) and press Fill the grid. Leave
+  a row completely empty for someone who did not play. Ties share a place and skip the next ones
+  (1, 2, 3, 3, 5); saving refuses places that do not add up. **Save draft** keeps it hidden;
+  **Publish results** calculates points, marks the tournament completed and emails every player
+  their place and points. After publishing you can still correct results: saving recomputes the
+  points and is recorded in the audit log. **Recalculate** applies a changed points table.
+- **Leaderboard**: on the series page (`/leaderboard` goes to the current series) and the top 10
+  on the home page. It updates as soon as results change.
+- **Users**: search players, see their entries, make admin or player, ban (signs them out and
+  blocks login and joining; results stay) and unban. You cannot change your own account here.
+- **Audit log**: every admin change, newest first, filterable by tournament or user. Open
+  Details to see what changed.
+- **Reminders**: about 24 hours before a tournament starts, every confirmed player gets an
+  email with the time, venue and (if unpaid) the payment details. The cron runs every 15 minutes
+  and sends each tournament's reminder once.
 
 Schema changes: edit `src/db/schema.ts`, run `pnpm db:generate`, commit the new file in
 `drizzle/migrations`, then `pnpm db:migrate:local`.

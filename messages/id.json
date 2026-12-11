@@ -37,7 +37,9 @@
     "emptyLeaderboard": "Klasemen muncul setelah hasil pertama diumumkan.",
     "emptyResults": "Belum ada hasil.",
     "seeAll": "Lihat semua turnamen",
-    "viewResults": "Lihat hasil"
+    "viewResults": "Lihat hasil",
+    "leaderboardTopOf": "10 besar klasemen: {series}",
+    "fullLeaderboard": "Klasemen lengkap"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",
@@ -145,7 +147,9 @@
     "nav": {
       "dashboard": "Dasbor",
       "series": "Seri",
-      "tournaments": "Turnamen"
+      "tournaments": "Turnamen",
+      "users": "Pengguna",
+      "audit": "Log audit"
     },
     "dashboard": {
       "upcoming": "Turnamen mendatang",
@@ -248,7 +252,8 @@
       "edit": "Ubah",
       "copySuffix": "(salinan)",
       "cancelledEmails": "Turnamen dibatalkan. {count, plural, =0 {Tidak ada pemain yang perlu diemail.} other {# pemain sudah diemail.}}",
-      "entries": "Peserta"
+      "entries": "Peserta",
+      "results": "Hasil"
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -338,6 +343,122 @@
           "displayNameTaken": "Nama tampilan itu sudah dipakai.",
           "invalid": "Periksa isian lalu coba lagi."
         }
+      }
+    },
+    "results": {
+      "title": "Hasil: {name}",
+      "back": "Kembali ke turnamen",
+      "entries": "Peserta",
+      "statusNone": "Belum ada hasil. Isi posisi setiap pemain, simpan sebagai draf, lalu umumkan.",
+      "statusDraft": "Draf tersimpan. Pemain dan klasemen belum melihatnya sampai kamu mengumumkan.",
+      "statusPublished": "Diumumkan {date}. Perubahan yang kamu simpan sekarang menghitung ulang poin turnamen ini dan tercatat di log audit.",
+      "notYet": "Hasil bisa diisi setelah pendaftaran ditutup.",
+      "noPlayers": "Belum ada pemain terkonfirmasi. Konfirmasi atau tambah pemain di halaman peserta dulu.",
+      "notCheckedIn": "belum check-in",
+      "emptyRowHint": "Kosongkan seluruh baris untuk pemain yang tidak bermain. Posisi seri berbagi tempat, dan posisi berikutnya dilewati (1, 2, 3, 3, 5).",
+      "col": {
+        "player": "Pemain",
+        "place": "Posisi",
+        "wins": "M",
+        "losses": "K",
+        "draws": "S",
+        "score": "Skor",
+        "points": "Poin"
+      },
+      "saveDraft": "Simpan draf",
+      "saveAndRecompute": "Simpan dan hitung ulang poin",
+      "publish": "Umumkan hasil",
+      "publishConfirm": "Umumkan? Poin dihitung, turnamen ditandai selesai dan setiap pemain mendapat email.",
+      "publishYes": "Ya, umumkan",
+      "cancel": "Batal",
+      "recalculate": "Hitung ulang poin dengan tabel poin saat ini",
+      "savedDraft": "Draf tersimpan.",
+      "savedPublished": "Tersimpan. Poin dihitung ulang.",
+      "publishedNow": "{count, plural, =0 {Hasil diumumkan.} other {Hasil diumumkan. # pemain dikirimi email.}}",
+      "recalculated": "Poin dihitung ulang.",
+      "errors": {
+        "missingPlace": "{player} belum punya posisi.",
+        "unknownPlayer": "{player} bukan pemain terkonfirmasi di turnamen ini.",
+        "places": "Posisi tidak cocok: seharusnya {expected}, tertulis {got}. Posisi seri berbagi tempat dan melewati posisi berikutnya (1, 2, 3, 3, 5).",
+        "empty": "Isi setidaknya satu hasil.",
+        "status": "Tidak bisa pada status turnamen saat ini. Muat ulang halaman.",
+        "noResults": "Simpan hasil sebelum mengumumkan.",
+        "invalid": "Ada isian yang salah. Periksa lalu coba lagi.",
+        "number": "{player}: gunakan bilangan bulat (skor boleh desimal)."
+      },
+      "paste": {
+        "title": "Tempel dari spreadsheet",
+        "hint": "Satu pemain per baris: display_name, posisi, menang, kalah, seri, skor. Dipisah koma, titik koma atau tab; baris judul dilewati. Baris mengisi tabel di bawah; simpan untuk menyimpannya.",
+        "apply": "Isi tabel",
+        "applied": "{count} baris terisi. Periksa, lalu simpan.",
+        "columns": "Baris {line}: perlu setidaknya nama dan posisi.",
+        "unknownPlayer": "Baris {line}: tidak ada pemain terkonfirmasi dengan nama tampilan itu.",
+        "number": "Baris {line}: posisi harus bilangan bulat mulai 1, dan nilai lain berupa angka.",
+        "duplicate": "Baris {line}: pemain ini sudah ada."
+      }
+    },
+    "users": {
+      "title": "Pengguna",
+      "search": "Cari nama tampilan, nama atau email",
+      "searchButton": "Cari",
+      "empty": "Tidak ada pengguna.",
+      "user": "Pengguna",
+      "email": "Email",
+      "role": "Peran",
+      "entries": "Pendaftaran",
+      "joined": "Bergabung",
+      "roles": {
+        "player": "Pemain",
+        "admin": "Admin"
+      },
+      "banned": "Diblokir",
+      "deleted": "Dihapus",
+      "limit": "Menampilkan 100 terbaru. Gunakan pencarian.",
+      "back": "Semua pengguna",
+      "audit": "Log audit",
+      "publicPage": "Halaman publik",
+      "fullName": "Nama lengkap",
+      "phone": "Telepon",
+      "city": "Kota",
+      "walkin": "Walk-in, tanpa akun",
+      "unverified": "belum dikonfirmasi",
+      "actions": "Tindakan",
+      "deletedNoActions": "Akun ini sudah dihapus.",
+      "entriesTitle": "Pendaftaran",
+      "noEntries": "Tidak ada pendaftaran.",
+      "self": "Kamu tidak bisa mengubah peran atau memblokir dirimu sendiri.",
+      "promote": "Jadikan admin",
+      "demote": "Jadikan pemain",
+      "ban": "Blokir",
+      "unban": "Buka blokir",
+      "banReason": "Alasan (hanya admin yang melihat)",
+      "banHint": "Pengguna yang diblokir dikeluarkan dan tidak bisa masuk atau ikut turnamen. Hasilnya tetap.",
+      "banYes": "Blokir pengguna",
+      "cancel": "Batal",
+      "errors": {
+        "self": "Kamu tidak bisa melakukan itu pada akunmu sendiri.",
+        "invalid": "Tidak bisa untuk pengguna ini."
+      }
+    },
+    "audit": {
+      "title": "Log audit",
+      "tournament": "Turnamen",
+      "allTournaments": "Semua turnamen",
+      "filter": "Saring",
+      "userFilter": "Pengguna: {name}",
+      "empty": "Belum ada catatan.",
+      "system": "Sistem",
+      "details": "Rincian",
+      "before": "Sebelum",
+      "after": "Sesudah",
+      "newest": "Terbaru",
+      "older": "Lebih lama",
+      "entity": {
+        "tournament": "turnamen",
+        "user": "pengguna",
+        "series": "seri",
+        "registration": "pendaftaran",
+        "other": "catatan"
       }
     }
   },
@@ -447,8 +568,7 @@
       "most_events_played": "ikut turnamen terbanyak",
       "earliest_registration": "mendaftar paling awal"
     },
-    "leaderboard": "Klasemen",
-    "leaderboardSoon": "Klasemen seri muncul di sini setelah hasil dipublikasikan."
+    "leaderboard": "Klasemen"
   },
   "entry": {
     "status": {
@@ -527,5 +647,34 @@
       "generic": "Terjadi kesalahan. Coba lagi.",
       "withdrawClosed": "Pendaftaran sudah ditutup, jadi kamu tidak bisa mundur lagi."
     }
+  },
+  "leaderboard": {
+    "rank": "#",
+    "player": "Pemain",
+    "events": "Turnamen",
+    "wins": "Juara",
+    "best": "Terbaik",
+    "points": "Poin",
+    "change": "Perubahan",
+    "up": "Naik",
+    "down": "Turun",
+    "new": "Baru",
+    "empty": "Klasemen muncul setelah hasil pertama diumumkan."
+  },
+  "player": {
+    "former": "Mantan pemain",
+    "memberSince": "Bergabung sejak {date}",
+    "events": "Turnamen",
+    "wins": "Juara",
+    "best": "Finis terbaik",
+    "standings": "Klasemen seri",
+    "rankOf": "Peringkat {rank} dari {size}",
+    "points": "{points} poin",
+    "history": "Riwayat turnamen",
+    "noHistory": "Belum ada hasil yang diumumkan.",
+    "tournament": "Turnamen",
+    "place": "Posisi",
+    "wld": "M / K / S",
+    "pointsCol": "Poin"
   }
 }

@@ -1,6 +1,7 @@
 import { CalendarDays, MapPin } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
+import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import { SpotsText, TournamentCard } from "@/components/tournaments/tournament-card";
 import { StatusBadge } from "@/components/tournaments/status-badge";
 import { buttonVariants } from "@/components/ui/button";
@@ -8,18 +9,20 @@ import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { formatDate, formatDateTime, type Locale } from "@/lib/format";
 import { latestResultTournaments, listPublicTournaments, podium } from "@/lib/queries";
 import { getSession } from "@/lib/session";
+import { currentSeries, getLeaderboard } from "@/lib/standings";
 
-// The leaderboard card fills in phase 4.
 export default async function HomePage() {
   const t = await getTranslations("home");
   const tt = await getTranslations("tournament");
   const locale = (await getLocale()) as Locale;
-  const [session, upcoming, open, latest] = await Promise.all([
+  const [session, upcoming, open, latest, current] = await Promise.all([
     getSession(),
     listPublicTournaments({ filter: "upcoming", limit: 1 }),
     listPublicTournaments({ filter: "open", limit: 4 }),
     latestResultTournaments(3),
+    currentSeries(),
   ]);
+  const board = current ? await getLeaderboard(current.id) : [];
   const next = upcoming[0];
   const podiums = await Promise.all(latest.map((l) => podium(l.id)));
 
@@ -82,8 +85,11 @@ export default async function HomePage() {
       </section>
 
       <Card>
-        <CardTitle className="mb-4">{t("leaderboardTop")}</CardTitle>
-        <EmptyState>{t("emptyLeaderboard")}</EmptyState>
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <CardTitle>{current ? t("leaderboardTopOf", { series: current.name }) : t("leaderboardTop")}</CardTitle>
+          {current && <Link href={`/series/${current.slug}#leaderboard`} className="text-sm font-medium text-brand hover:underline">{t("fullLeaderboard")}</Link>}
+        </div>
+        {current ? <LeaderboardTable rows={board} limit={10} compact /> : <EmptyState>{t("emptyLeaderboard")}</EmptyState>}
       </Card>
     </div>
   );

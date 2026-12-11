@@ -37,7 +37,9 @@
     "emptyLeaderboard": "The leaderboard appears after the first results are published.",
     "emptyResults": "No results yet.",
     "seeAll": "See all tournaments",
-    "viewResults": "View results"
+    "viewResults": "View results",
+    "leaderboardTopOf": "Leaderboard top 10: {series}",
+    "fullLeaderboard": "Full leaderboard"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",
@@ -145,7 +147,9 @@
     "nav": {
       "dashboard": "Dashboard",
       "series": "Series",
-      "tournaments": "Tournaments"
+      "tournaments": "Tournaments",
+      "users": "Users",
+      "audit": "Audit log"
     },
     "dashboard": {
       "upcoming": "Upcoming tournaments",
@@ -248,7 +252,8 @@
       "edit": "Edit",
       "copySuffix": "(copy)",
       "cancelledEmails": "Tournament cancelled. {count, plural, =0 {No players needed an email.} one {# player was emailed.} other {# players were emailed.}}",
-      "entries": "Entries"
+      "entries": "Entries",
+      "results": "Results"
     },
     "saved": "Saved.",
     "save": "Save",
@@ -338,6 +343,122 @@
           "displayNameTaken": "That display name is taken.",
           "invalid": "Check the details and try again."
         }
+      }
+    },
+    "results": {
+      "title": "Results: {name}",
+      "back": "Back to tournament",
+      "entries": "Entries",
+      "statusNone": "No results yet. Enter a place for each player, save as a draft, then publish.",
+      "statusDraft": "Draft saved. Players and the leaderboard do not see it until you publish.",
+      "statusPublished": "Published {date}. Changes you save now recompute this tournament's points and are recorded in the audit log.",
+      "notYet": "Results can be entered once registration has closed.",
+      "noPlayers": "No confirmed players. Confirm or add players on the entries page first.",
+      "notCheckedIn": "not checked in",
+      "emptyRowHint": "Leave a row completely empty for a player who did not play. Ties share a place, and the next place is skipped (1, 2, 3, 3, 5).",
+      "col": {
+        "player": "Player",
+        "place": "Place",
+        "wins": "W",
+        "losses": "L",
+        "draws": "D",
+        "score": "Score",
+        "points": "Points"
+      },
+      "saveDraft": "Save draft",
+      "saveAndRecompute": "Save and recompute points",
+      "publish": "Publish results",
+      "publishConfirm": "Publish? Points are calculated, the tournament is marked completed and every player gets an email.",
+      "publishYes": "Yes, publish",
+      "cancel": "Cancel",
+      "recalculate": "Recalculate points with the current points table",
+      "savedDraft": "Draft saved.",
+      "savedPublished": "Saved. Points recomputed.",
+      "publishedNow": "{count, plural, =0 {Results published.} one {Results published. # player emailed.} other {Results published. # players emailed.}}",
+      "recalculated": "Points recalculated.",
+      "errors": {
+        "missingPlace": "{player} has no place.",
+        "unknownPlayer": "{player} is not a confirmed player in this tournament.",
+        "places": "Places do not add up: expected {expected}, found {got}. Ties share a place and skip the next ones (1, 2, 3, 3, 5).",
+        "empty": "Enter at least one result.",
+        "status": "Not possible in this tournament's current status. Reload the page.",
+        "noResults": "Save results before publishing.",
+        "invalid": "Something is wrong with the values. Check and try again.",
+        "number": "{player}: use whole numbers (score may have decimals)."
+      },
+      "paste": {
+        "title": "Paste from a spreadsheet",
+        "hint": "One player per line: display_name, place, wins, losses, draws, score. Comma, semicolon or tab separated; a header line is skipped. Rows fill the grid below; save to keep them.",
+        "apply": "Fill the grid",
+        "applied": "{count, plural, one {# row filled.} other {# rows filled.}} Check them, then save.",
+        "columns": "Line {line}: needs at least a name and a place.",
+        "unknownPlayer": "Line {line}: no confirmed player with that display name.",
+        "number": "Line {line}: place must be a whole number from 1, and the other values numbers.",
+        "duplicate": "Line {line}: this player is already listed."
+      }
+    },
+    "users": {
+      "title": "Users",
+      "search": "Search display name, name or email",
+      "searchButton": "Search",
+      "empty": "No users found.",
+      "user": "User",
+      "email": "Email",
+      "role": "Role",
+      "entries": "Entries",
+      "joined": "Joined",
+      "roles": {
+        "player": "Player",
+        "admin": "Admin"
+      },
+      "banned": "Banned",
+      "deleted": "Deleted",
+      "limit": "Showing the newest 100. Search to narrow down.",
+      "back": "All users",
+      "audit": "Audit log",
+      "publicPage": "Public page",
+      "fullName": "Full name",
+      "phone": "Phone",
+      "city": "City",
+      "walkin": "Walk-in, no account",
+      "unverified": "not confirmed",
+      "actions": "Actions",
+      "deletedNoActions": "This account was deleted.",
+      "entriesTitle": "Entries",
+      "noEntries": "No entries.",
+      "self": "You cannot change your own role or ban yourself.",
+      "promote": "Make admin",
+      "demote": "Make player",
+      "ban": "Ban",
+      "unban": "Unban",
+      "banReason": "Reason (only admins see it)",
+      "banHint": "A banned user is signed out and cannot log in or join tournaments. Results stay.",
+      "banYes": "Ban user",
+      "cancel": "Cancel",
+      "errors": {
+        "self": "You cannot do that to your own account.",
+        "invalid": "Not possible for this user."
+      }
+    },
+    "audit": {
+      "title": "Audit log",
+      "tournament": "Tournament",
+      "allTournaments": "All tournaments",
+      "filter": "Filter",
+      "userFilter": "User: {name}",
+      "empty": "Nothing recorded yet.",
+      "system": "System",
+      "details": "Details",
+      "before": "Before",
+      "after": "After",
+      "newest": "Newest",
+      "older": "Older",
+      "entity": {
+        "tournament": "tournament",
+        "user": "user",
+        "series": "series",
+        "registration": "entry",
+        "other": "record"
       }
     }
   },
@@ -447,8 +568,7 @@
       "most_events_played": "most tournaments played",
       "earliest_registration": "earliest registration"
     },
-    "leaderboard": "Leaderboard",
-    "leaderboardSoon": "The series leaderboard appears here once results are published."
+    "leaderboard": "Leaderboard"
   },
   "entry": {
     "status": {
@@ -527,5 +647,34 @@
       "generic": "Something went wrong. Try again.",
       "withdrawClosed": "Registration has closed, so you can no longer withdraw."
     }
+  },
+  "leaderboard": {
+    "rank": "#",
+    "player": "Player",
+    "events": "Events",
+    "wins": "Wins",
+    "best": "Best",
+    "points": "Points",
+    "change": "Change",
+    "up": "Up",
+    "down": "Down",
+    "new": "New",
+    "empty": "The leaderboard appears after the first results are published."
+  },
+  "player": {
+    "former": "Former player",
+    "memberSince": "Member since {date}",
+    "events": "Events",
+    "wins": "Wins",
+    "best": "Best finish",
+    "standings": "Series standings",
+    "rankOf": "Rank {rank} of {size}",
+    "points": "{points} pts",
+    "history": "Tournament history",
+    "noHistory": "No published results yet.",
+    "tournament": "Tournament",
+    "place": "Place",
+    "wld": "W / L / D",
+    "pointsCol": "Points"
   }
 }

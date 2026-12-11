@@ -125,3 +125,38 @@ Each entry says what changed, and why.
 
 29. **The CSV neutralises spreadsheet formulas** (cells starting with `=`, `+`, `-` or `@` get a
     leading quote), starts with a UTF-8 byte order mark for Excel, and gives times in WIB.
+
+## Phase 4
+
+30. **One ranking module** (`src/lib/leaderboard.ts`) holds the points formula, place validation
+    and the leaderboard ordering; the admin, the public pages and the seed all use it. Points are
+    stored on each result when published, so a later change to the points table does not move
+    old results until the admin presses Recalculate.
+
+31. **The leaderboard cache key comes from D1**: `leaderboard:<series>:v<version>`, where the
+    version combines the series' `updated_at`, the newest tournament `updated_at` and the count
+    of published results. Every results action touches the tournament, so a change shows at once
+    without deleting keys. Entries live 10 minutes, which is also the most a renamed display name
+    or new avatar can lag on the leaderboard.
+
+32. **Places use competition ranking** (1, 2, 3, 3, 5) and saving refuses anything else. Players
+    still level after every tiebreaker share a rank. Rank change compares with the board before
+    the latest published tournament; a player not on that board shows "New".
+
+33. **A completely empty row means the player did not play** and gets no result and no points.
+    Participation points go to everyone with a place outside the table.
+
+34. **Publishing marks the tournament completed** and is claimed with a conditional update, so a
+    double click or two admins cannot email players twice. Tournaments without a series use the
+    default points table.
+
+35. **The reminder is claimed before any email is sent** (one conditional update sets
+    `reminder_sent_at`), so overlapping cron runs send nothing twice. A failed send is not
+    retried; the queue already retries delivery.
+
+36. **Ban deletes the user's sessions** so it takes effect immediately. Admins cannot ban or
+    demote themselves, which keeps at least the acting admin in place.
+
+37. **The users list shows at most 100 rows**; search narrows it. Player pages never show email,
+    phone or full name, and deleted accounts appear as "Former player" without a link.
+

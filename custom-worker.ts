@@ -3,6 +3,7 @@
 // @ts-ignore `.open-next/worker.js` only exists after `opennextjs-cloudflare build`
 import { default as nextHandler } from "./.open-next/worker.js";
 import { deliverEmail, type EmailMessage } from "./src/lib/email/send";
+import { sendDueReminders } from "./src/lib/reminders";
 
 type Env = CloudflareEnv & { RESEND_API_KEY?: string };
 
@@ -21,8 +22,12 @@ export default {
     }
   },
 
-  async scheduled(controller: ScheduledController, _env: Env, _ctx: ExecutionContext) {
-    // Phase 4: send the 24 hour tournament reminders (BRIEF 5.3).
-    console.log(`[cron] ${controller.cron} at ${new Date(controller.scheduledTime).toISOString()}: nothing to do yet`);
+  async scheduled(controller: ScheduledController, env: Env, ctx: ExecutionContext) {
+    // The 24 hour tournament reminders (BRIEF 5.3); see src/lib/reminders.ts.
+    ctx.waitUntil(
+      sendDueReminders(env, controller.scheduledTime).then((r) =>
+        console.log(`[cron] ${controller.cron}: reminders for ${r.tournaments} tournament(s), ${r.emails} email(s)`),
+      ),
+    );
   },
 } satisfies ExportedHandler<Env, EmailMessage>;

@@ -136,3 +136,24 @@ export function entryMessage(
   const [id, en] = copy[kind];
   return bilingual(to, id, en, { id: "Lihat turnamen", en: "View tournament", url: t.url });
 }
+
+/** Sent to every player in the results when they are first published. */
+export function resultsPublishedMessage(to: string, t: TournamentRef, r: { place: number; points: number }): EmailMessage {
+  return bilingual(
+    to,
+    { title: `Hasil: ${t.name}`, lines: [`Hasil ${t.name} sudah diumumkan. Kamu finis di posisi ${r.place} dan mendapat ${r.points} poin.`, "Lihat hasil lengkap dan klasemen seri di situs."] },
+    { title: `Results: ${t.name}`, lines: [`The results of ${t.name} are out. You finished in place ${r.place} and earned ${r.points} points.`, "See the full results and the series leaderboard on the site."] },
+    { id: "Lihat hasil", en: "View results", url: t.url },
+  );
+}
+
+/** The 24 hour reminder to confirmed players. */
+export function reminderMessage(to: string, t: TournamentRef & { venue: string | null }, payment: { amount: string; notes: string | null } | null): EmailMessage {
+  const where = { id: t.venue ? ` di ${t.venue}` : "", en: t.venue ? ` at ${t.venue}` : "" };
+  return bilingual(
+    to,
+    { title: `Besok: ${t.name}`, lines: [`Pengingat: ${t.name} mulai ${t.when.id}${where.id}.`, ...(payment ? [`Biaya pendaftaran ${payment.amount} belum dibayar.${payment.notes ? ` Cara bayar: ${payment.notes}` : ""}`] : []), "Kalau kamu tidak bisa datang, beri tahu penyelenggara."] },
+    { title: `Tomorrow: ${t.name}`, lines: [`Reminder: ${t.name} starts ${t.when.en}${where.en}.`, ...(payment ? [`Your entry fee of ${payment.amount} is not paid yet.${payment.notes ? ` How to pay: ${payment.notes}` : ""}`] : []), "If you cannot come, let the organizer know."] },
+    { id: "Lihat turnamen", en: "View tournament", url: t.url },
+  );
+}

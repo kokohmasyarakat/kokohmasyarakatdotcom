@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { cache } from "react";
+import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import { Markdown } from "@/components/markdown";
 import { PageShell } from "@/components/page";
 import { TournamentCard } from "@/components/tournaments/tournament-card";
@@ -9,6 +10,7 @@ import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { pointsBands } from "@/lib/domain/points-table";
 import { getSeriesBySlug, seriesTournaments } from "@/lib/queries";
 import { getSession } from "@/lib/session";
+import { getLeaderboard } from "@/lib/standings";
 
 const load = cache(async (slug: string) => {
   const row = await getSeriesBySlug(slug);
@@ -34,7 +36,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const row = await load((await params).slug);
   if (!row) notFound();
   const t = await getTranslations("series");
-  const items = await seriesTournaments(row.id);
+  const [items, board] = await Promise.all([seriesTournaments(row.id), getLeaderboard(row.id)]);
   const bands = pointsBands(row.pointsTable);
 
   return (
@@ -58,10 +60,11 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
           </div>
         )}
       </section>
-      <div className="grid items-start gap-6 lg:grid-cols-2">
-        <Card>
-          <CardTitle className="mb-4">{t("leaderboard")}</CardTitle>
-          <EmptyState>{t("leaderboardSoon")}</EmptyState>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Card id="leaderboard">
+          <CardTitle className="mb-1">{t("leaderboard")}</CardTitle>
+          {row.countingRule === "best_n" && row.bestNCount ? <p className="mb-4 text-sm text-muted-foreground">{t("countBest", { count: row.bestNCount })}</p> : <div className="mb-3" />}
+          <LeaderboardTable rows={board} />
         </Card>
         <Card className="space-y-4">
           <CardTitle>{t("pointsTitle")}</CardTitle>
