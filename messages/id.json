@@ -109,7 +109,8 @@
       "invalidCredentials": "Email atau kata sandi salah.",
       "banned": "Akun ini ditangguhkan. Hubungi penyelenggara.",
       "rateLimited": "Terlalu banyak percobaan. Tunggu satu menit lalu coba lagi.",
-      "captcha": "Selesaikan pemeriksaan keamanan lalu coba lagi.",
+      "captcha": "Pemeriksaan keamanan gagal atau kedaluwarsa. Centang kotaknya lagi, lalu coba lagi.",
+      "captchaPending": "Tunggu pemeriksaan keamanan selesai. Jika muncul kotak \"Verifikasi bahwa Anda adalah manusia\", centang dulu, lalu tekan tombol lagi.",
       "phone": "Masukkan nomor telepon yang valid, misalnya 0812 3456 7890.",
       "wrongPassword": "Kata sandi saat ini salah.",
       "generic": "Terjadi kesalahan. Coba lagi."

@@ -27,6 +27,7 @@ export function LoginForm({ siteKey, google, next }: { siteKey: string; google: 
 
   const onSubmit = handleSubmit(async (values) => {
     setError(null);
+    if (siteKey && !token) return setError(t("errors.captchaPending"));
     const { error } = await authClient.signIn.email({
       ...values,
       fetchOptions: { headers: token ? { "x-captcha-response": token } : {} },

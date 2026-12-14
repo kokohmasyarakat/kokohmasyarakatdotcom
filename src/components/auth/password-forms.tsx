@@ -24,6 +24,7 @@ export function ForgotPasswordForm({ siteKey }: { siteKey: string }) {
   const { register, handleSubmit, formState } = useForm<z.input<typeof forgotPasswordSchema>>({ resolver: zodResolver(forgotPasswordSchema) });
 
   const onSubmit = handleSubmit(async ({ email }) => {
+    if (siteKey && !token) return setState(t("errors.captchaPending"));
     const { error } = await authClient.requestPasswordReset({
       email,
       redirectTo: "/reset-password",

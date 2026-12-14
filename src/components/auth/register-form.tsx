@@ -28,6 +28,7 @@ export function RegisterForm({ siteKey, google }: { siteKey: string; google: boo
 
   const onSubmit = handleSubmit(async (values) => {
     setError(null);
+    if (siteKey && !token) return setError(t("errors.captchaPending"));
     const { error } = await authClient.signUp.email({
       ...values,
       callbackURL: "/verify-email",

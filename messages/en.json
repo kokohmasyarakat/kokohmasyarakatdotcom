@@ -109,7 +109,8 @@
       "invalidCredentials": "Wrong email or password.",
       "banned": "This account is suspended. Contact the organizer.",
       "rateLimited": "Too many attempts. Wait a minute and try again.",
-      "captcha": "Complete the security check and try again.",
+      "captcha": "The security check failed or expired. Tick the box again, then try again.",
+      "captchaPending": "Wait for the security check to finish. If a \"Verify you are human\" box appears, tick it first, then press the button again.",
       "phone": "Enter a valid phone number, for example 0812 3456 7890.",
       "wrongPassword": "Your current password is wrong.",
       "generic": "Something went wrong. Try again."
