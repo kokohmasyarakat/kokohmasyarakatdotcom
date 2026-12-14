@@ -20,7 +20,7 @@ export type AuthEnv = CloudflareEnv & {
 
 export function localeFromRequest(request?: Request): Locale {
   const cookie = request?.headers.get("cookie") ?? "";
-  return /(?:^|;\s*)locale=en(?:;|$)/.test(cookie) ? "en" : "id";
+  return /(?:^|;\s*)locale=id(?:;|$)/.test(cookie) ? "id" : "en";
 }
 
 export function googleEnabled(env: AuthEnv) {

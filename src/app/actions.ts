@@ -3,6 +3,6 @@
 import { cookies } from "next/headers";
 
 export async function setLocale(locale: string) {
-  const value = locale === "en" ? "en" : "id";
+  const value = locale === "id" ? "id" : "en";
   (await cookies()).set("locale", value, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
 }

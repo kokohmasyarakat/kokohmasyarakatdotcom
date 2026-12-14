@@ -15,7 +15,7 @@ const FAQ_KEYS = ["join", "full", "points", "results", "fee", "privacy"] as cons
  * from one fetch. Everything here is public on the site already.
  */
 export async function GET() {
-  const L = "id" as const;
+  const L = "en" as const;
   const [env, meta, tt, faq] = await Promise.all([
     getEnv(),
     getTranslations({ locale: L, namespace: "meta" }),

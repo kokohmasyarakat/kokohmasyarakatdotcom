@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 /** Site-wide facts used by metadata, structured data, llms.txt and OG images. */
 export const SITE_NAME = "Kokoh Masyarakat";
-export const SITE_LOCALE = "id_ID";
-export const SITE_ALT_LOCALE = "en_GB";
+export const SITE_LOCALE = "en_GB";
+export const SITE_ALT_LOCALE = "id_ID";
 export const BRAND_COLOR = "#b91c1c";
 
 /** Plain text from Markdown, cut to `max` characters on a word boundary, for descriptions. */

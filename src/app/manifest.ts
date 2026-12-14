@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Seri turnamen Kokoh Masyarakat: jadwal, pendaftaran, hasil dan klasemen.",
     start_url: "/",
     display: "standalone",
-    lang: "id",
+    lang: "en",
     background_color: "#f5f5f4",
     theme_color: BRAND_COLOR,
     icons: [

@@ -4,7 +4,7 @@ export type Locale = "id" | "en";
 const localeTag = (locale: Locale) => (locale === "id" ? "id-ID" : "en-GB");
 
 /** "Sabtu, 14 Feb 2027, 19.00 WIB" in Indonesian, "Saturday, 14 Feb 2027, 19:00 WIB" in English. */
-export function formatDateTime(date: Date | number, locale: Locale = "id") {
+export function formatDateTime(date: Date | number, locale: Locale = "en") {
   const d = typeof date === "number" ? new Date(date) : date;
   const parts = new Intl.DateTimeFormat(localeTag(locale), {
     timeZone: APP_TIMEZONE,
@@ -23,7 +23,7 @@ export function formatDateTime(date: Date | number, locale: Locale = "id") {
   return `${get("weekday")}, ${get("day")} ${month} ${get("year")}, ${get("hour")}${sep}${get("minute")} WIB`;
 }
 
-export function formatDate(date: Date | number, locale: Locale = "id") {
+export function formatDate(date: Date | number, locale: Locale = "en") {
   const d = typeof date === "number" ? new Date(date) : date;
   return new Intl.DateTimeFormat(localeTag(locale), {
     timeZone: APP_TIMEZONE,

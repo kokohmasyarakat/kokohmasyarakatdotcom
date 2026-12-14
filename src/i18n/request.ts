@@ -3,12 +3,12 @@ import { getRequestConfig } from "next-intl/server";
 
 export const LOCALES = ["id", "en"] as const;
 export type AppLocale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: AppLocale = "id";
+export const DEFAULT_LOCALE: AppLocale = "en";
 
-// No locale in the URL: the choice lives in a `locale` cookie, Bahasa Indonesia by default.
+// No locale in the URL: the choice lives in a `locale` cookie, English by default.
 export default getRequestConfig(async () => {
   const value = (await cookies()).get("locale")?.value;
-  const locale: AppLocale = value === "en" ? "en" : DEFAULT_LOCALE;
+  const locale: AppLocale = value === "id" ? "id" : DEFAULT_LOCALE;
   return {
     locale,
     timeZone: "Asia/Jakarta",

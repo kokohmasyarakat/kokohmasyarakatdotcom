@@ -11,7 +11,7 @@ import { currentSeries, getLeaderboard } from "@/lib/standings";
  * Bahasa Indonesia, the site's default language. Drafts and unknown pages get the site card, so a
  * preview never reveals an unpublished tournament.
  */
-const L = "id" as const;
+const L = "en" as const;
 
 export async function siteOg(): Promise<Response> {
   const [t, home] = await Promise.all([getTranslations({ locale: L, namespace: "og" }), getTranslations({ locale: L, namespace: "home" })]);

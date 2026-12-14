@@ -11,7 +11,7 @@ import { BRAND_COLOR, SITE_NAME } from "@/lib/seo";
 export const OG_SIZE = { width: 1200, height: 630 };
 export const OG_CONTENT_TYPE = "image/png";
 /** Bump to redraw every cached image after a design change. */
-const OG_DESIGN_VERSION = "2";
+const OG_DESIGN_VERSION = "3";
 
 type Font = { name: string; data: ArrayBuffer; weight: 400 | 700; style: "normal" };
 let fontsPromise: Promise<Font[]> | null = null;

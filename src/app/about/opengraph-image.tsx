@@ -3,7 +3,7 @@ import { staticPageOg } from "@/lib/og-pages";
 
 // Link preview image for this page; drawn on request and cached (see src/lib/og.tsx).
 export const dynamic = "force-dynamic";
-export const alt = "Tentang Kokoh Masyarakat";
+export const alt = "About Kokoh Masyarakat";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 

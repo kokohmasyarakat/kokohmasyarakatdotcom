@@ -166,8 +166,10 @@ Each entry says what changed, and why.
 38. **One metadata helper (`pageMetadata`)** sets title, description, canonical, Open Graph and X
     tags. Next.js replaces a parent's `openGraph` instead of merging it, so every page sets the full set.
 
-39. **Previews are in Bahasa Indonesia.** The language lives in a cookie, not the URL, so crawlers
-    always get Indonesian; there are no separate English URLs and therefore no hreflang.
+39. **English is the default language** (owner decision, 2026-12-14; it was Bahasa Indonesia).
+    The language lives in a cookie, not the URL, so visitors without a choice, crawlers, link
+    previews, OG images and `/llms.txt` all get English; there are no separate Indonesian URLs and
+    therefore no hreflang. Visitors who picked Indonesian keep it through their cookie.
 
 40. **OG images are drawn per request with next/og and cached** in the Cloudflare cache under a hash of
     what the card shows, so a data change draws a new image. Fonts (Inter, OFL) are static assets,

@@ -20,7 +20,7 @@ describe("pageMetadata", () => {
   it("sets canonical, full Open Graph and a large X card", () => {
     const m = pageMetadata({ title: "Turnamen", description: "d", path: "/tournaments" });
     expect(m.alternates?.canonical).toBe("/tournaments");
-    expect(m.openGraph).toMatchObject({ title: "Turnamen | Kokoh Masyarakat", url: "/tournaments", siteName: "Kokoh Masyarakat", locale: "id_ID" });
+    expect(m.openGraph).toMatchObject({ title: "Turnamen | Kokoh Masyarakat", url: "/tournaments", siteName: "Kokoh Masyarakat", locale: "en_GB" });
     expect(m.twitter).toMatchObject({ card: "summary_large_image" });
     expect(m.robots).toBeUndefined();
   });
