@@ -3,7 +3,7 @@
 import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { series } from "@/db/schema";
+import { series, tournaments } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { formValues, parseSeriesForm, toFieldErrors, type FormState } from "@/lib/domain/forms";
 import { getDb } from "@/lib/queries";
@@ -44,4 +44,22 @@ export async function saveSeries(id: string | null, _prev: FormState, fd: FormDa
   revalidatePath(`/series/${input.slug}`);
   revalidatePath("/admin/series");
   return { ok: true, errors: {} };
+}
+
+/** Deletes a series. Its tournaments, entries and results stay, as standalone tournaments. */
+export async function deleteSeries(id: string, confirmation: string): Promise<{ ok: false; error: "confirm" | "generic" }> {
+  const { user } = await requireAdmin();
+  if (!["DELETE", "HAPUS"].includes(confirmation.trim().toUpperCase())) return { ok: false, error: "confirm" };
+  const db = await getDb();
+  const before = await db.select().from(series).where(eq(series.id, id)).get();
+  if (!before) return { ok: false, error: "generic" };
+  await db.batch([
+    db.update(tournaments).set({ seriesId: null }).where(eq(tournaments.seriesId, id)),
+    db.delete(series).where(eq(series.id, id)),
+    auditEntry(db, { actorUserId: user.id, action: "series.deleted", entityType: "series", entityId: id, before }),
+  ]);
+  revalidatePath(`/series/${before.slug}`);
+  revalidatePath("/admin/series");
+  revalidatePath("/");
+  redirect("/admin/series");
 }

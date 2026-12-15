@@ -202,7 +202,10 @@
       "tiebreakers": "Tiebreakers, in order",
       "tiebreaker": "Tiebreaker {n}",
       "none": "(none)",
-      "tournamentsCount": "{count, plural, one {# tournament} other {# tournaments}}"
+      "tournamentsCount": "{count, plural, one {# tournament} other {# tournaments}}",
+      "deleteTitle": "Delete series",
+      "delete": "Delete series",
+      "deleteWarning": "This permanently removes the series and its leaderboard. Its {count, plural, one {# tournament stays} other {# tournaments stay}}, with entries and results, as standalone tournaments. This cannot be undone."
     },
     "tournaments": {
       "listTitle": "Tournaments",
@@ -270,7 +273,10 @@
       "copySuffix": "(copy)",
       "cancelledEmails": "Tournament cancelled. {count, plural, =0 {No players needed an email.} one {# player was emailed.} other {# players were emailed.}}",
       "entries": "Entries",
-      "results": "Results"
+      "results": "Results",
+      "deleteTitle": "Delete tournament",
+      "delete": "Delete tournament",
+      "deleteWarning": "This permanently removes the tournament with its {entries, plural, one {# entry} other {# entries}} and {results, plural, one {# result} other {# results}}, and takes those points off the leaderboard. Players are not emailed; cancel the tournament first if they should be told. This cannot be undone."
     },
     "saved": "Saved.",
     "save": "Save",
@@ -519,6 +525,11 @@
         "pages_privacyBody": "Privacy policy page",
         "pages_termsBody": "Terms of use page"
       }
+    },
+    "delete": {
+      "typeToConfirm": "Type DELETE to confirm.",
+      "failed": "Could not delete. Reload the page and try again.",
+      "cancel": "Keep it"
     }
   },
   "pages": {

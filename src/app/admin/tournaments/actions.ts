@@ -3,7 +3,7 @@
 import { and, eq, inArray, like, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { registrations, series, tournaments, users } from "@/db/schema";
+import { registrations, results, series, tournaments, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { tournamentCancelledMessage } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/send";
@@ -123,4 +123,32 @@ export async function duplicateTournament(id: string) {
   ]);
   refresh();
   redirect(`/admin/tournaments/${newId}?created=1`);
+}
+
+export type DeleteResult = { ok: false; error: "confirm" | "generic" };
+
+/** Typed confirmation for deletes: DELETE or HAPUS, any case. */
+const confirmsDelete = (v: string) => ["DELETE", "HAPUS"].includes(v.trim().toUpperCase());
+
+/**
+ * Deletes a tournament with its entries and results (no emails: cancel first to tell players).
+ * The series is touched so its cached leaderboard is rebuilt without this tournament.
+ */
+export async function deleteTournament(id: string, confirmation: string): Promise<DeleteResult> {
+  const { user } = await requireAdmin();
+  if (!confirmsDelete(confirmation)) return { ok: false, error: "confirm" };
+  const db = await getDb();
+  const t = await db.select().from(tournaments).where(eq(tournaments.id, id)).get();
+  if (!t) return { ok: false, error: "generic" };
+  await db.batch([
+    db.delete(results).where(eq(results.tournamentId, id)),
+    db.delete(registrations).where(eq(registrations.tournamentId, id)),
+    db.delete(tournaments).where(eq(tournaments.id, id)),
+    ...(t.seriesId ? [db.update(series).set({ updatedAt: new Date() }).where(eq(series.id, t.seriesId))] : []),
+    auditEntry(db, { actorUserId: user.id, action: "tournament.deleted", entityType: "tournament", entityId: id, before: t }),
+  ]);
+  const key = t.coverImageUrl?.match(/(covers\/[^?#]+)$/)?.[1];
+  if (key?.startsWith(`covers/${id}/`)) await (await getEnv()).MEDIA.delete(key);
+  refresh(t.slug);
+  redirect("/admin/tournaments");
 }

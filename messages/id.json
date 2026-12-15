@@ -202,7 +202,10 @@
       "tiebreakers": "Penentu jika seri, berurutan",
       "tiebreaker": "Penentu {n}",
       "none": "(tidak ada)",
-      "tournamentsCount": "{count} turnamen"
+      "tournamentsCount": "{count} turnamen",
+      "deleteTitle": "Hapus seri",
+      "delete": "Hapus seri",
+      "deleteWarning": "Ini menghapus seri dan klasemennya secara permanen. {count} turnamennya tetap ada, beserta pendaftaran dan hasilnya, sebagai turnamen tersendiri. Tindakan ini tidak bisa dibatalkan."
     },
     "tournaments": {
       "listTitle": "Turnamen",
@@ -270,7 +273,10 @@
       "copySuffix": "(salinan)",
       "cancelledEmails": "Turnamen dibatalkan. {count, plural, =0 {Tidak ada pemain yang perlu diemail.} other {# pemain sudah diemail.}}",
       "entries": "Peserta",
-      "results": "Hasil"
+      "results": "Hasil",
+      "deleteTitle": "Hapus turnamen",
+      "delete": "Hapus turnamen",
+      "deleteWarning": "Ini menghapus turnamen secara permanen beserta {entries} pendaftaran dan {results} hasilnya, dan poinnya hilang dari klasemen. Pemain tidak dikirimi email; batalkan turnamen dulu jika mereka perlu diberi tahu. Tindakan ini tidak bisa dibatalkan."
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -519,6 +525,11 @@
         "pages_privacyBody": "Halaman Kebijakan privasi",
         "pages_termsBody": "Halaman Ketentuan penggunaan"
       }
+    },
+    "delete": {
+      "typeToConfirm": "Ketik HAPUS untuk konfirmasi.",
+      "failed": "Gagal menghapus. Muat ulang halaman lalu coba lagi.",
+      "cancel": "Batal"
     }
   },
   "pages": {

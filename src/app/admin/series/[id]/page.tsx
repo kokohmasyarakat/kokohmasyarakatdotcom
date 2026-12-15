@@ -1,12 +1,15 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { deleteSeries } from "@/app/admin/series/actions";
+import { DeleteWithConfirm } from "@/components/admin/delete-with-confirm";
 import { SeriesForm } from "@/components/admin/series-form";
 import { PageShell } from "@/components/page";
 import { buttonVariants } from "@/components/ui/button";
-import { series } from "@/db/schema";
+import { Card, CardTitle } from "@/components/ui/card";
+import { series, tournaments } from "@/db/schema";
 import { seriesDefaults } from "@/lib/domain/form-defaults";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
@@ -17,8 +20,10 @@ export default async function EditSeriesPage({ params, searchParams }: PageProps
   await requireAdmin();
   const { id } = await params;
   const created = (await searchParams).created === "1";
-  const row = await (await getDb()).select().from(series).where(eq(series.id, id)).get();
+  const db = await getDb();
+  const row = await db.select().from(series).where(eq(series.id, id)).get();
   if (!row) notFound();
+  const count = (await db.select({ n: sql<number>`count(*)` }).from(tournaments).where(eq(tournaments.seriesId, id)).get())?.n ?? 0;
   const t = await getTranslations("admin.series");
   return (
     <PageShell
@@ -31,6 +36,10 @@ export default async function EditSeriesPage({ params, searchParams }: PageProps
       }
     >
       <SeriesForm id={row.id} defaults={seriesDefaults(row)} created={created} />
+      <Card className="space-y-3">
+        <CardTitle>{t("deleteTitle")}</CardTitle>
+        <DeleteWithConfirm label={t("delete")} warning={t("deleteWarning", { count })} action={deleteSeries.bind(null, row.id)} />
+      </Card>
     </PageShell>
   );
 }

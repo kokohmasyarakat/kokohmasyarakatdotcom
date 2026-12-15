@@ -1,16 +1,18 @@
-import { asc, eq } from "drizzle-orm";
+import { asc, eq, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { deleteTournament } from "@/app/admin/tournaments/actions";
 import { CoverUpload } from "@/components/admin/cover-upload";
+import { DeleteWithConfirm } from "@/components/admin/delete-with-confirm";
 import { TournamentControls } from "@/components/admin/tournament-controls";
 import { TournamentForm } from "@/components/admin/tournament-form";
 import { PageShell } from "@/components/page";
 import { StatusBadge } from "@/components/tournaments/status-badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle } from "@/components/ui/card";
-import { series, tournaments } from "@/db/schema";
+import { registrations, results, series, tournaments } from "@/db/schema";
 import { tournamentDefaults } from "@/lib/domain/form-defaults";
 import { isPublicStatus, TOURNAMENT_TRANSITIONS } from "@/lib/domain/tournament-status";
 import { getDb } from "@/lib/queries";
@@ -23,9 +25,16 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
   const { id } = await params;
   const created = (await searchParams).created === "1";
   const db = await getDb();
-  const [row, options] = await Promise.all([
+  const [row, options, counts] = await Promise.all([
     db.select().from(tournaments).where(eq(tournaments.id, id)).get(),
     db.select({ id: series.id, name: series.name }).from(series).orderBy(asc(series.name)),
+    db
+      .select({
+        entries: sql<number>`(select count(*) from ${registrations} where ${registrations.tournamentId} = ${id})`,
+        results: sql<number>`(select count(*) from ${results} where ${results.tournamentId} = ${id})`,
+      })
+      .from(sql`(select 1)`)
+      .get(),
   ]);
   if (!row) notFound();
   const t = await getTranslations("admin.tournaments");
@@ -55,6 +64,14 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
           <Card className="space-y-4">
             <CardTitle>{t("cover")}</CardTitle>
             <CoverUpload endpoint={`/api/admin/tournaments/${row.id}/cover`} image={row.coverImageUrl} />
+          </Card>
+          <Card className="space-y-3">
+            <CardTitle>{t("deleteTitle")}</CardTitle>
+            <DeleteWithConfirm
+              label={t("delete")}
+              warning={t("deleteWarning", { entries: counts?.entries ?? 0, results: counts?.results ?? 0 })}
+              action={deleteTournament.bind(null, row.id)}
+            />
           </Card>
         </div>
       </div>
