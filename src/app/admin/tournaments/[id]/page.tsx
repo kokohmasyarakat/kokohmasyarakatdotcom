@@ -54,7 +54,7 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
           </Card>
           <Card className="space-y-4">
             <CardTitle>{t("cover")}</CardTitle>
-            <CoverUpload id={row.id} image={row.coverImageUrl} />
+            <CoverUpload endpoint={`/api/admin/tournaments/${row.id}/cover`} image={row.coverImageUrl} />
           </Card>
         </div>
       </div>

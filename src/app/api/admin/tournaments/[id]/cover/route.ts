@@ -2,17 +2,8 @@ import { eq } from "drizzle-orm";
 import { createDb } from "@/db";
 import { tournaments } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
-import { createAuth, type AuthEnv } from "@/lib/auth";
-import { getEnv } from "@/lib/env";
+import { adminContext } from "@/lib/admin-route";
 import { MAX_IMAGE_BYTES, sniffImage } from "@/lib/images";
-
-async function adminContext(request: Request) {
-  const env = (await getEnv()) as AuthEnv;
-  const session = await createAuth(env).api.getSession({ headers: request.headers });
-  if (!session) return { error: Response.json({ code: "UNAUTHORIZED" }, { status: 401 }) } as const;
-  if (session.user.role !== "admin") return { error: Response.json({ code: "FORBIDDEN" }, { status: 403 }) } as const;
-  return { env, userId: session.user.id } as const;
-}
 
 const keyOf = (url: string | null | undefined, id: string) => {
   const key = url?.match(/(covers\/[^?#]+)$/)?.[1];

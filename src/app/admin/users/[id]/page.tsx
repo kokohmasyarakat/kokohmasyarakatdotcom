@@ -3,7 +3,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
+import { adminUpdateProfile } from "@/app/admin/users/actions";
 import { UserControls } from "@/components/admin/user-controls";
+import { ProfileForm } from "@/components/me/profile-form";
 import { PageShell } from "@/components/page";
 import { EntryStatusBadge, PaymentBadge } from "@/components/tournaments/entry-badges";
 import { buttonVariants } from "@/components/ui/button";
@@ -61,6 +63,12 @@ export default async function UserPage({ params }: PageProps<"/admin/users/[id]"
           {u.deletedAt ? <p className="text-sm text-muted-foreground">{t("deletedNoActions")}</p> : <UserControls userId={u.id} role={u.role} banned={u.banned} self={u.id === me.id} />}
         </Card>
       </div>
+      {!u.deletedAt && (
+        <Card>
+          <CardTitle className="mb-3">{t("editProfile")}</CardTitle>
+          <ProfileForm save={adminUpdateProfile.bind(null, u.id)} defaults={{ name: u.name, displayName: u.displayName, phone: u.phone ?? "", city: u.city ?? "" }} />
+        </Card>
+      )}
       <Card>
         <CardTitle className="mb-3">{t("entriesTitle")}</CardTitle>
         {entries.length === 0 ? (

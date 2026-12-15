@@ -86,7 +86,7 @@ export default async function AdminDashboard() {
             <ul className="divide-y divide-border">
               {signups.map((u) => (
                 <li key={u.id} className="flex justify-between gap-2 py-3 text-sm">
-                  <span className="font-medium">{u.displayName}{u.city && <span className="font-normal text-muted-foreground"> · {u.city}</span>}</span>
+                  <span className="font-medium"><Link href={`/admin/users/${u.id}`} className="hover:underline">{u.displayName}</Link>{u.city && <span className="font-normal text-muted-foreground"> · {u.city}</span>}</span>
                   <span className="text-muted-foreground">{formatDate(u.createdAt, locale)}</span>
                 </li>
               ))}

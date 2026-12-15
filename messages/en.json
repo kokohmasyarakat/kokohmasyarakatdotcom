@@ -47,7 +47,13 @@
     "seeAll": "See all tournaments",
     "viewResults": "View results",
     "leaderboardTopOf": "Leaderboard top 10: {series}",
-    "fullLeaderboard": "Full leaderboard"
+    "fullLeaderboard": "Full leaderboard",
+    "league": "League",
+    "viewLeague": "View league",
+    "leagueTournaments": "Tournaments",
+    "leaguePlayers": "Ranked players",
+    "emptyLeague": "No league is running yet. Check back soon.",
+    "sponsors": "Our sponsors"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",
@@ -158,7 +164,9 @@
       "series": "Series",
       "tournaments": "Tournaments",
       "users": "Users",
-      "audit": "Audit log"
+      "audit": "Audit log",
+      "sponsors": "Sponsors",
+      "content": "Site text"
     },
     "dashboard": {
       "upcoming": "Upcoming tournaments",
@@ -447,7 +455,8 @@
       "errors": {
         "self": "You cannot do that to your own account.",
         "invalid": "Not possible for this user."
-      }
+      },
+      "editProfile": "Edit profile"
     },
     "audit": {
       "title": "Audit log",
@@ -468,6 +477,47 @@
         "series": "series",
         "registration": "entry",
         "other": "record"
+      }
+    },
+    "sponsors": {
+      "listTitle": "Sponsors",
+      "new": "New sponsor",
+      "newTitle": "New sponsor",
+      "editTitle": "Edit sponsor",
+      "empty": "No sponsors yet. Add the first one; it shows on the home page.",
+      "back": "All sponsors",
+      "details": "Sponsor",
+      "name": "Name",
+      "websiteUrl": "Website",
+      "websiteUrlHint": "Optional. The logo links here.",
+      "sortOrder": "Order",
+      "sortOrderHint": "Lower numbers show first.",
+      "active": "Show on the home page",
+      "activeHint": "Untick to hide without deleting.",
+      "shown": "Shown",
+      "hidden": "Hidden",
+      "noLogo": "No logo",
+      "delete": "Delete sponsor",
+      "deleteConfirm": "Delete this sponsor and its logo? This cannot be undone.",
+      "cover": "Logo",
+      "coverUpload": "Upload logo",
+      "coverRemove": "Remove logo",
+      "coverHint": "PNG with a transparent background works best. JPEG, PNG or WebP, up to 2 MB."
+    },
+    "content": {
+      "title": "Site text",
+      "intro": "Edit the text visitors see. Leave a box empty to go back to the original text. Line breaks are kept.",
+      "lang": {
+        "en": "English",
+        "id": "Bahasa Indonesia"
+      },
+      "keys": {
+        "home_heroTitle": "Home page headline",
+        "home_heroBody": "Home page intro",
+        "pages_aboutBody": "About page",
+        "pages_rulesBody": "General rules page",
+        "pages_privacyBody": "Privacy policy page",
+        "pages_termsBody": "Terms of use page"
       }
     }
   },

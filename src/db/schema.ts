@@ -3,6 +3,7 @@ import {
   check,
   index,
   integer,
+  primaryKey,
   real,
   sqliteTable,
   text,
@@ -307,6 +308,35 @@ export const auditLog = sqliteTable(
   ],
 );
 
+// Sponsors shown on the home page; managed by admins. Logos live in R2 under sponsors/<id>/.
+export const sponsors = sqliteTable(
+  "sponsors",
+  {
+    id: id(),
+    name: text("name").notNull(),
+    websiteUrl: text("website_url"),
+    logoUrl: text("logo_url"),
+    sortOrder: integer("sort_order").notNull().default(0),
+    active: integer("active", { mode: "boolean" }).notNull().default(true),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [index("sponsors_active_sort_idx").on(t.active, t.sortOrder)],
+);
+
+// Admin edits of site text (home hero, about, rules, privacy, terms). A row overrides the
+// message of the same key in messages/<locale>.json; no row means the default text.
+export const siteTexts = sqliteTable(
+  "site_texts",
+  {
+    locale: text("locale").notNull(),
+    key: text("key").notNull(),
+    value: text("value").notNull(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [primaryKey({ columns: [t.locale, t.key] })],
+);
+
 // Development and test only: emails captured when EMAIL_PROVIDER=log, so e2e tests can
 // read verification links. Never written in preview or production.
 export const devEmailOutbox = sqliteTable("dev_email_outbox", {
@@ -329,5 +359,7 @@ export const schema = {
   registrations,
   results,
   auditLog,
+  sponsors,
+  siteTexts,
   devEmailOutbox,
 };

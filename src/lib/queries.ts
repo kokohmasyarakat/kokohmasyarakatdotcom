@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, gte, inArray, isNotNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import { cache } from "react";
 import { createDb, type Db } from "@/db";
-import { registrations, results, series, tournaments, users } from "@/db/schema";
+import { registrations, results, series, sponsors, tournaments, users } from "@/db/schema";
 import { getEnv } from "@/lib/env";
 
 export const getDb = cache(async (): Promise<Db> => createDb((await getEnv()).DB));
@@ -240,4 +240,14 @@ export async function playerHistory(userId: string) {
     .leftJoin(series, eq(series.id, tournaments.seriesId))
     .where(and(eq(results.userId, userId), isNotNull(tournaments.resultsPublishedAt), ne(tournaments.status, "cancelled")))
     .orderBy(desc(tournaments.startsAt));
+}
+
+/** Sponsors shown on the home page, in the admin's order. */
+export async function activeSponsors() {
+  const db = await getDb();
+  return db
+    .select({ id: sponsors.id, name: sponsors.name, websiteUrl: sponsors.websiteUrl, logoUrl: sponsors.logoUrl })
+    .from(sponsors)
+    .where(eq(sponsors.active, true))
+    .orderBy(asc(sponsors.sortOrder), asc(sponsors.name));
 }

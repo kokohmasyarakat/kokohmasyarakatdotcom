@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sessions, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
+import { saveProfile } from "@/lib/profile";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 
@@ -36,6 +37,20 @@ export async function userAction(userId: string, raw: unknown): Promise<UserActi
     auditEntry(db, { actorUserId: me.id, action: a.op === "role" ? `user.role.${a.role}` : `user.${a.op}`, entityType: "user", entityId: userId, before, after: set }),
   ];
   await db.batch(batch as [(typeof batch)[number], ...typeof batch]);
+  revalidatePath(`/admin/users/${userId}`);
+  revalidatePath("/admin/users");
+  return { ok: true };
+}
+
+/** Admin edit of a player's name, display name, phone and city (same rules as the player's own form). */
+export async function adminUpdateProfile(userId: string, input: unknown): Promise<{ ok: true } | { ok: false; error: string }> {
+  const { user: me } = await requireAdmin();
+  const db = await getDb();
+  const target = await db.select({ deletedAt: users.deletedAt }).from(users).where(eq(users.id, userId)).get();
+  if (!target || target.deletedAt) return { ok: false, error: "generic" };
+  const r = await saveProfile(db, userId, input);
+  if (!r.ok) return r;
+  await auditEntry(db, { actorUserId: me.id, action: "user.profile.updated", entityType: "user", entityId: userId, before: r.before, after: r.after });
   revalidatePath(`/admin/users/${userId}`);
   revalidatePath("/admin/users");
   return { ok: true };

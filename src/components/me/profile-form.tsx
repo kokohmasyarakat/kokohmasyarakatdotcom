@@ -15,7 +15,8 @@ import { profileSchema } from "@/lib/validation";
 
 type Values = z.input<typeof profileSchema>;
 
-export function ProfileForm({ defaults }: { defaults: Values }) {
+/** The profile form. `save` defaults to the player's own update; admins pass their own action. */
+export function ProfileForm({ defaults, save = updateProfile }: { defaults: Values; save?: (values: Values) => Promise<{ ok: boolean; error?: string }> }) {
   const t = useTranslations();
   const router = useRouter();
   const fieldError = useFieldError();
@@ -24,11 +25,11 @@ export function ProfileForm({ defaults }: { defaults: Values }) {
 
   const onSubmit = handleSubmit(async (values) => {
     setMessage(null);
-    const result = await updateProfile(values);
+    const result = await save(values);
     if (result.ok) {
       setMessage({ kind: "success", text: t("me.saved") });
       router.refresh();
-    } else if (result.error === "displayNameTaken") {
+    } else if (!result.ok && result.error === "displayNameTaken") {
       setError("displayName", { message: "taken" });
       setMessage({ kind: "error", text: t("auth.errors.displayNameTaken") });
     } else {

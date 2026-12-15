@@ -193,3 +193,24 @@ export function parseTournamentForm(fd: FormData) {
     pointsMultiplier: str(fd, "pointsMultiplier"),
   });
 }
+
+const sponsorSchema = z.object({
+  name: z.string().min(1, "required").max(80, "tooLong"),
+  websiteUrl: z
+    .string()
+    .refine((v) => v === "" || (/^https?:\/\//.test(v) && URL.canParse(v)), "url")
+    .transform((v) => (v === "" ? null : v)),
+  sortOrder: optionalInt(0, 999).transform((v) => v ?? 0),
+  active: z.boolean(),
+});
+
+export type SponsorInput = z.output<typeof sponsorSchema>;
+
+export function parseSponsorForm(fd: FormData) {
+  return sponsorSchema.safeParse({
+    name: str(fd, "name"),
+    websiteUrl: str(fd, "websiteUrl"),
+    sortOrder: str(fd, "sortOrder"),
+    active: fd.get("active") === "on",
+  });
+}

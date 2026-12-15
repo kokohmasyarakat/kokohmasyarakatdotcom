@@ -47,7 +47,13 @@
     "seeAll": "Lihat semua turnamen",
     "viewResults": "Lihat hasil",
     "leaderboardTopOf": "10 besar klasemen: {series}",
-    "fullLeaderboard": "Klasemen lengkap"
+    "fullLeaderboard": "Klasemen lengkap",
+    "league": "Liga",
+    "viewLeague": "Lihat liga",
+    "leagueTournaments": "Turnamen",
+    "leaguePlayers": "Pemain di klasemen",
+    "emptyLeague": "Belum ada liga yang berjalan. Cek lagi nanti.",
+    "sponsors": "Sponsor kami"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",
@@ -158,7 +164,9 @@
       "series": "Seri",
       "tournaments": "Turnamen",
       "users": "Pengguna",
-      "audit": "Log audit"
+      "audit": "Log audit",
+      "sponsors": "Sponsor",
+      "content": "Teks situs"
     },
     "dashboard": {
       "upcoming": "Turnamen mendatang",
@@ -447,7 +455,8 @@
       "errors": {
         "self": "Kamu tidak bisa melakukan itu pada akunmu sendiri.",
         "invalid": "Tidak bisa untuk pengguna ini."
-      }
+      },
+      "editProfile": "Ubah profil"
     },
     "audit": {
       "title": "Log audit",
@@ -468,6 +477,47 @@
         "series": "seri",
         "registration": "pendaftaran",
         "other": "catatan"
+      }
+    },
+    "sponsors": {
+      "listTitle": "Sponsor",
+      "new": "Sponsor baru",
+      "newTitle": "Sponsor baru",
+      "editTitle": "Ubah sponsor",
+      "empty": "Belum ada sponsor. Tambahkan yang pertama; akan tampil di beranda.",
+      "back": "Semua sponsor",
+      "details": "Sponsor",
+      "name": "Nama",
+      "websiteUrl": "Situs web",
+      "websiteUrlHint": "Opsional. Logo akan menautkan ke sini.",
+      "sortOrder": "Urutan",
+      "sortOrderHint": "Angka lebih kecil tampil lebih dulu.",
+      "active": "Tampilkan di beranda",
+      "activeHint": "Hapus centang untuk menyembunyikan tanpa menghapus.",
+      "shown": "Tampil",
+      "hidden": "Tersembunyi",
+      "noLogo": "Tanpa logo",
+      "delete": "Hapus sponsor",
+      "deleteConfirm": "Hapus sponsor ini beserta logonya? Tindakan ini tidak bisa dibatalkan.",
+      "cover": "Logo",
+      "coverUpload": "Unggah logo",
+      "coverRemove": "Hapus logo",
+      "coverHint": "PNG dengan latar transparan paling bagus. JPEG, PNG atau WebP, maksimal 2 MB."
+    },
+    "content": {
+      "title": "Teks situs",
+      "intro": "Ubah teks yang dilihat pengunjung. Kosongkan kotak untuk kembali ke teks asli. Baris baru tetap dipertahankan.",
+      "lang": {
+        "en": "English",
+        "id": "Bahasa Indonesia"
+      },
+      "keys": {
+        "home_heroTitle": "Judul beranda",
+        "home_heroBody": "Pengantar beranda",
+        "pages_aboutBody": "Halaman Tentang",
+        "pages_rulesBody": "Halaman Peraturan umum",
+        "pages_privacyBody": "Halaman Kebijakan privasi",
+        "pages_termsBody": "Halaman Ketentuan penggunaan"
       }
     }
   },

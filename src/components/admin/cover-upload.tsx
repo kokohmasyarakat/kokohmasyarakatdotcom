@@ -7,8 +7,9 @@ import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/field";
 import { MAX_IMAGE_BYTES } from "@/lib/images";
 
-export function CoverUpload({ id, image }: { id: string; image: string | null }) {
-  const t = useTranslations("admin.tournaments");
+/** Image upload to an admin route (tournament cover or sponsor logo). Labels come from `ns`. */
+export function CoverUpload({ endpoint, image, ns = "admin.tournaments", logo = false }: { endpoint: string; image: string | null; ns?: "admin.tournaments" | "admin.sponsors"; logo?: boolean }) {
+  const t = useTranslations(ns);
   const tm = useTranslations("me.avatarErrors");
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
@@ -21,7 +22,7 @@ export function CoverUpload({ id, image }: { id: string; image: string | null })
     setBusy(true);
     const body = file ? new FormData() : undefined;
     if (file) body!.set("cover", file);
-    const res = await fetch(`/api/admin/tournaments/${id}/cover`, { method, body }).catch(() => null);
+    const res = await fetch(endpoint, { method, body }).catch(() => null);
     setBusy(false);
     if (!res?.ok) {
       const code = ((await res?.json().catch(() => null)) as { code?: string } | null)?.code;
@@ -34,7 +35,7 @@ export function CoverUpload({ id, image }: { id: string; image: string | null })
     <div className="space-y-3">
       {image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={image} alt="" className="aspect-[1.91/1] w-full rounded-lg object-cover" />
+        <img src={image} alt="" className={logo ? "h-24 w-auto max-w-full rounded-lg bg-white object-contain p-2" : "aspect-[1.91/1] w-full rounded-lg object-cover"} />
       )}
       <input
         ref={input}

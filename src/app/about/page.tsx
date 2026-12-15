@@ -28,7 +28,7 @@ export default async function Page() {
     <PageShell title={t("aboutTitle")}>
       <JsonLd data={ld} />
       <Card>
-        <p className="leading-relaxed">{t("aboutBody")}</p>
+        <p className="whitespace-pre-line leading-relaxed">{t.raw("aboutBody") as string}</p>
       </Card>
       <Card>
         <CardTitle className="mb-4">{f("title")}</CardTitle>

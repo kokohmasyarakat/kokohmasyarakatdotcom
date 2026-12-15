@@ -5,7 +5,7 @@ import { getEnv } from "@/lib/env";
 export async function GET(_request: Request, { params }: { params: Promise<{ key: string[] }> }) {
   const { key } = await params;
   const path = key.join("/");
-  if (!/^(avatars|covers)\/[A-Za-z0-9/_.-]+$/.test(path) || path.includes("..")) {
+  if (!/^(avatars|covers|sponsors)\/[A-Za-z0-9/_.-]+$/.test(path) || path.includes("..")) {
     return new Response("Not found", { status: 404 });
   }
   const env = await getEnv();

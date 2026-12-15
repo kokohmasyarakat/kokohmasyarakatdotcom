@@ -16,10 +16,10 @@ const L = "en" as const;
 export async function siteOg(): Promise<Response> {
   const [t, home] = await Promise.all([getTranslations({ locale: L, namespace: "og" }), getTranslations({ locale: L, namespace: "home" })]);
   const [next, current] = await Promise.all([listPublicTournaments({ filter: "upcoming", limit: 1 }), currentSeries()]);
-  const lines = [home("heroBody")];
+  const lines = [home.raw("heroBody") as string];
   if (next[0]) lines.push(t("nextUp", { name: next[0].name, date: formatDate(next[0].startsAt, L) }));
   if (current) lines.push(t("currentSeries", { name: current.name }));
-  return ogImage({ kicker: t("homeKicker"), title: home("heroTitle"), lines });
+  return ogImage({ kicker: t("homeKicker"), title: home.raw("heroTitle") as string, lines });
 }
 
 const STATIC_PAGES = {
@@ -34,7 +34,7 @@ const STATIC_PAGES = {
 export async function staticPageOg(page: keyof typeof STATIC_PAGES): Promise<Response> {
   const def = STATIC_PAGES[page];
   const [t, ns] = await Promise.all([getTranslations({ locale: L, namespace: "og" }), getTranslations({ locale: L, namespace: def.ns })]);
-  return ogImage({ kicker: t("siteKicker"), title: ns(def.title), lines: def.body ? [plainText(ns(def.body), 90)] : [] });
+  return ogImage({ kicker: t("siteKicker"), title: ns(def.title), lines: def.body ? [plainText(ns.raw(def.body) as string, 90)] : [] });
 }
 
 export async function tournamentsOg(): Promise<Response> {

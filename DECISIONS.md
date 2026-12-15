@@ -183,3 +183,21 @@ Each entry says what changed, and why.
 
 42. **AI crawlers are allowed by name** in robots.txt (search and training bots alike); restricting
     training bots is an owner decision and a one-line change in `src/app/robots.ts`.
+
+## Admin editing, sponsors and the home page (2026-12-15)
+
+43. **Site text is edited in the database, not in code.** `site_texts` holds admin edits of a short
+    list of messages (home headline and intro, about, rules, privacy, terms) per language; the
+    request config merges them over `messages/<locale>.json`. An empty box or the original text
+    removes the row. These texts render with `t.raw`, so `{` or `'` typed by an admin cannot break
+    a page, and line breaks are kept.
+
+44. **Sponsors are a table with an R2 logo** (`sponsors/<id>/`), an order number and a show/hide
+    switch. The home page lists shown sponsors and hides the section when there are none. Sponsor
+    links carry `rel="sponsored noopener noreferrer"`.
+
+45. **Admins edit player profiles with the player's own form and rules** (`saveProfile` in
+    `src/lib/profile.ts`), written to the audit log.
+
+46. **The home page leads with the league**: the current series (status, season, description,
+    tournament and player counts) beside its top-10 leaderboard, public without login.

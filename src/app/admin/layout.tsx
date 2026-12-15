@@ -12,7 +12,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const t = await getTranslations("admin.nav");
   return (
     <div className="space-y-6">
-      <AdminNav labels={{ dashboard: t("dashboard"), series: t("series"), tournaments: t("tournaments"), users: t("users"), audit: t("audit") }} />
+      <AdminNav labels={{ dashboard: t("dashboard"), series: t("series"), tournaments: t("tournaments"), users: t("users"), sponsors: t("sponsors"), content: t("content"), audit: t("audit") }} />
       {children}
     </div>
   );

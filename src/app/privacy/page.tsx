@@ -14,7 +14,7 @@ export default async function Page() {
   return (
     <PageShell title={t("privacyTitle")}>
       <Card>
-        <p className="leading-relaxed">{t("privacyBody")}</p>
+        <p className="whitespace-pre-line leading-relaxed">{t.raw("privacyBody") as string}</p>
       </Card>
     </PageShell>
   );

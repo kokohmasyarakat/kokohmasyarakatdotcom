@@ -7,7 +7,8 @@ import { createDb } from "@/db";
 import { accounts, sessions, users } from "@/db/schema";
 import { getEnv } from "@/lib/env";
 import { getAuth } from "@/lib/session";
-import { profileSchema, type ProfileInput } from "@/lib/validation";
+import { saveProfile } from "@/lib/profile";
+import type { ProfileInput } from "@/lib/validation";
 
 export type ActionResult = { ok: true } | { ok: false; error: string; field?: keyof ProfileInput };
 
@@ -20,24 +21,8 @@ async function currentUserId() {
 /** Updates only the signed-in player's own profile; validated on the server with the same Zod schema as the form. */
 export async function updateProfile(input: unknown): Promise<ActionResult> {
   const userId = await currentUserId();
-  const parsed = profileSchema.safeParse(input);
-  if (!parsed.success) {
-    const field = parsed.error.issues[0]?.path[0] as keyof ProfileInput | undefined;
-    return { ok: false, error: field ?? "generic", field };
-  }
-  const { name, displayName, phone, city } = parsed.data;
-  const db = createDb((await getEnv()).DB);
-  const taken = await db
-    .select({ id: users.id })
-    .from(users)
-    .where(and(sql`lower(${users.displayName}) = lower(${displayName})`, ne(users.id, userId)))
-    .get();
-  if (taken) return { ok: false, error: "displayNameTaken", field: "displayName" };
-  await db
-    .update(users)
-    .set({ name, displayName, phone: phone ?? null, city: city ?? null })
-    .where(eq(users.id, userId));
-  return { ok: true };
+  const r = await saveProfile(createDb((await getEnv()).DB), userId, input);
+  return r.ok ? { ok: true } : r;
 }
 
 /**
