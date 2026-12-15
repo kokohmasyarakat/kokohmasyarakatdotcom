@@ -14,10 +14,9 @@ async function handle(request: Request) {
     } catch {
       // Not JSON: Better Auth will reject it; still limit by IP.
     }
-    const ok = await checkRateLimit(
-      env.AUTH_RATE_LIMIT,
-      rateLimitKeys(pathname, request.headers.get("cf-connecting-ip"), email),
-    );
+    // Per IP is looser than per email: players at one venue often share a Wi-Fi or mobile IP.
+    const [ipKey, ...emailKeys] = rateLimitKeys(pathname, request.headers.get("cf-connecting-ip"), email);
+    const ok = (await checkRateLimit(env.AUTH_IP_RATE_LIMIT, [ipKey!])) && (await checkRateLimit(env.AUTH_RATE_LIMIT, emailKeys));
     if (!ok) {
       return Response.json(
         { code: "RATE_LIMITED", message: "Too many attempts. Try again in a minute." },

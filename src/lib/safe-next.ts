@@ -1,3 +1,3 @@
 /** Only allow same-site relative paths as a post-login destination (no open redirects). */
-export const safeNext = (next: string | undefined | null) =>
-  next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+// "/\\evil.com" counts too: browsers read a backslash as a slash, so it becomes "//evil.com".
+export const safeNext = (next: string | undefined | null) => (next && /^\/(?![\/\\])/.test(next) ? next : "/");

@@ -94,6 +94,8 @@ export function createAuth(env: AuthEnv) {
       : {},
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
+        // Profile edits go through saveProfile, which validates them; this endpoint would skip that.
+        if (ctx.path === "/update-user") throw new APIError("FORBIDDEN", { message: "USE_PROFILE_PAGE", code: "USE_PROFILE_PAGE" });
         if (ctx.path !== "/sign-up/email") return;
         const displayName = String(ctx.body?.displayName ?? "").trim();
         if (!DISPLAY_NAME_RE.test(displayName)) {
