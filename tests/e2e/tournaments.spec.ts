@@ -19,7 +19,8 @@ async function signIn(browser: Browser, email: string, password: string): Promis
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^Password$/).fill(password);
-  await page.waitForTimeout(1500); // Turnstile test key issues its token
+  // Turnstile's test key passes without interaction; the form refuses to submit until the token is in.
+  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
   await page.getByRole("button", { name: /^Log in$/ }).last().click();
   await expect(page).not.toHaveURL(/\/login/);
   return page;
@@ -31,6 +32,7 @@ async function createSeries(admin: Page) {
   await admin.goto("/admin/series/new");
   await admin.locator("[name=name]").fill(name);
   await admin.locator("[name=status]").selectOption("active");
+  await admin.locator("[name=bestNCount]").fill("5");
   await admin.getByRole("button", { name: /^Create$/ }).click();
   await expect(admin).toHaveURL(/\/admin\/series\/[\w-]+\?created=1/);
   return { id: admin.url().match(/series\/([\w-]+)/)![1]!, name, slug: await admin.locator("[name=slug]").inputValue() };
@@ -45,8 +47,9 @@ async function createTournament(admin: Page, opts: { seriesId?: string; capacity
   await admin.locator("[name=capacity]").fill(String(opts.capacity));
   if (opts.approval) await admin.locator("[name=requiresApproval]").check();
   await admin.getByRole("button", { name: /^Create$/ }).click();
-  await expect(admin).toHaveURL(/\/admin\/tournaments\/[\w-]+/);
-  const id = admin.url().match(/tournaments\/([\w-]+)/)![1]!;
+  // Wait for the redirect to the new tournament's id; /admin/tournaments/new itself also matches [\w-]+.
+  await expect(admin).toHaveURL(/\/admin\/tournaments\/[0-9a-f]{8}-[0-9a-f-]{27}/);
+  const id = admin.url().match(/tournaments\/([0-9a-f-]{36})/)![1]!;
   await admin.getByRole("button", { name: 'Set to "Registration open"' }).click();
   await expect(admin.getByText(/Current status: Registration open/)).toBeVisible();
   const slug = await admin.locator("[name=slug]").inputValue();
@@ -58,7 +61,7 @@ async function join(page: Page, slug: string) {
   await page.getByRole("button", { name: /^(Join tournament|Join the waitlist)$/ }).click();
   await page.getByLabel("I have read and accept the rules").check();
   await page.getByRole("button", { name: "Confirm entry" }).click();
-  await expect(page.getByText("Your entry")).toBeVisible();
+  await expect(page.getByText("Your entry", { exact: true })).toBeVisible();
 }
 
 test("the tournament fills up, the next player is waitlisted, a withdrawal promotes them", async ({ browser }) => {
@@ -122,12 +125,13 @@ test("the admin runs a tournament from entries to a published leaderboard", asyn
   const visitor = await browser.newPage();
   await visitor.context().addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
   await visitor.goto(`/tournaments/${t.slug}`);
-  await expect(visitor.getByRole("link", { name: names[0] })).toBeVisible();
+  await expect(visitor.getByRole("link", { name: names[0] }).first()).toBeVisible(); // in the results and the player list
   await visitor.goto(`/series/${s.slug}`);
   const board = visitor.locator("#leaderboard tbody tr");
   await expect(board).toHaveCount(3);
+  // No wins or losses entered, so each score is the default placement bonus (150 / 80 / 40) x 3 participants.
   for (let i = 0; i < 3; i++) {
     await expect(board.nth(i)).toContainText(names[i]!);
-    await expect(board.nth(i)).toContainText(String([100, 75, 60][i]));
+    await expect(board.nth(i)).toContainText(String([450, 240, 120][i]));
   }
 });
