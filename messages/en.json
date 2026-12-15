@@ -625,7 +625,7 @@
     "tournamentsEmpty": "No tournaments announced in this series yet.",
     "pointsTitle": "How points work",
     "countAll": "Every tournament's score counts toward the total.",
-    "countBest": "Only each player's best {count} tournament scores count toward the total.",
+    "countBest": "{count, plural, one {Only each player's best tournament score counts toward the total.} other {Only each player's best # tournament scores count toward the total.}}",
     "tiebreakTitle": "When players have the same total, the higher rank goes to:",
     "tiebreakers": {
       "most_wins": "most 1st places",
