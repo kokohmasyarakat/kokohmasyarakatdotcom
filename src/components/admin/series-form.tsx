@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Select, Textarea } from "@/components/ui/controls";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { COUNTING_RULES, SERIES_STATUSES, TIEBREAKERS } from "@/db/schema";
+import { SERIES_STATUSES, TIEBREAKERS } from "@/db/schema";
 import { FormStatus, Section, useAdminError } from "./form-bits";
 
 export type SeriesDefaults = Record<string, string>;
@@ -46,27 +46,15 @@ export function SeriesForm({ id, defaults, created }: { id: string | null; defau
         </Field>
       </Section>
       <Section title={ts("pointsTitle")}>
-        <Field label={t("pointsTable")} hint={t("pointsTableHint")} error={e("pointsTable")}>
-          <Textarea name="pointsTable" rows={8} className="font-mono text-sm" defaultValue={v("pointsTable")} />
+        <p className="text-sm text-muted-foreground">{t("scoringNote")}</p>
+        <Field label={t("bestN")} hint={t("bestNHint")} error={e("bestNCount")}>
+          <Input name="bestNCount" inputMode="numeric" className="max-w-32" defaultValue={v("bestNCount")} />
         </Field>
-        <Field label={t("participation")} hint={t("participationHint")} error={e("participationPoints")}>
-          <Input name="participationPoints" inputMode="numeric" defaultValue={v("participationPoints")} />
-        </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t("countingRule")} error={e("countingRule")}>
-            <Select name="countingRule" defaultValue={v("countingRule") || "all"}>
-              {COUNTING_RULES.map((r) => <option key={r} value={r}>{r === "all" ? t("countAll") : t("countBest")}</option>)}
-            </Select>
-          </Field>
-          <Field label={t("bestN")} error={e("bestNCount")}>
-            <Input name="bestNCount" inputMode="numeric" defaultValue={v("bestNCount")} />
-          </Field>
-        </div>
         <div className="space-y-2">
           <p className="text-sm font-medium">{t("tiebreakers")}</p>
           {e("tiebreakers") && <p role="alert" className="text-sm text-danger">{e("tiebreakers")}</p>}
           <div className="grid gap-3 sm:grid-cols-2">
-            {[1, 2, 3, 4].map((n) => (
+            {[1, 2].map((n) => (
               <Field key={n} label={t("tiebreaker", { n })}>
                 <Select name={`tiebreaker${n}`} defaultValue={v(`tiebreaker${n}`)}>
                   <option value="">{t("none")}</option>

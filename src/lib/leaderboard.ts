@@ -1,12 +1,34 @@
 // All ranking logic in one pure module (BRIEF 5.5). No database, no clock: the caller passes the
 // rows in, so every rule here is covered by unit tests. Change scoring here and nowhere else.
-import type { PointsTableRow, Tiebreaker } from "@/db/schema";
+import { TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
 
-/** round((points_table[place] or participation_points) * multiplier). Multiplier is stored x100. */
-export function pointsFor(place: number, table: PointsTableRow[], participationPoints: number, multiplierX100: number) {
-  const base = table.find((r) => r.place === place)?.points ?? participationPoints;
-  return Math.round((base * multiplierX100) / 100);
+export const WIN_POINTS = 5;
+export const LOSS_POINTS = 2;
+export const NO_SHOW_LOSS_POINTS = 1;
+
+/** Bonus for a place: 1st champion, 2nd runner-up, 3rd-4th top 4, 5th-8th top 8, 9th-16th top 16, else 0. */
+export function bonusFor(place: number, bonus: BonusPoints) {
+  if (place === 1) return bonus.champion;
+  if (place === 2) return bonus.runnerUp;
+  if (place <= 4) return bonus.top4;
+  if (place <= 8) return bonus.top8;
+  if (place <= 16) return bonus.top16;
+  return 0;
 }
+
+export type MatchRecord = { place: number; wins: number | null; losses: number | null; noShowLosses: number | null };
+
+/**
+ * One player's score for one tournament:
+ * (5 x wins + 2 x losses + 1 x no-show losses + placement bonus) x number of participants.
+ */
+export function pointsFor(r: MatchRecord, bonus: BonusPoints, participants: number) {
+  const matchScore = (r.wins ?? 0) * WIN_POINTS + (r.losses ?? 0) * LOSS_POINTS + (r.noShowLosses ?? 0) * NO_SHOW_LOSS_POINTS;
+  return (matchScore + bonusFor(r.place, bonus)) * participants;
+}
+
+/** Drops tiebreakers an older series may still store but the scoring no longer uses. */
+export const activeTiebreakers = (list: readonly string[]) => list.filter((t): t is Tiebreaker => (TIEBREAKERS as readonly string[]).includes(t));
 
 /**
  * Checks a tournament's places: every place is a whole number from 1, ties share a place and skip
@@ -24,20 +46,19 @@ export function validatePlaces(places: number[]): { expected: number; got: numbe
 
 export type SeriesRules = { countingRule: "all" | "best_n"; bestNCount: number | null; tiebreakers: Tiebreaker[] };
 
-/** One published result. `startsAt` orders tournaments; `registeredAt` feeds the earliest_registration tiebreaker. */
+/** One published result. `startsAt` orders tournaments. */
 export type ResultInput = {
   userId: string;
   tournamentId: string;
   startsAt: number;
   place: number;
   pointsAwarded: number;
-  registeredAt: number | null;
 };
 
 export type Standing = {
   userId: string;
   rank: number;
-  /** Counted total: all results, or the best N. */
+  /** Counted total: the best X results (X set per series), or all of them on an older series without X. */
   total: number;
   eventsPlayed: number;
   firstPlaces: number;
@@ -46,7 +67,7 @@ export type Standing = {
   rankChange: number | null;
 };
 
-type Agg = Omit<Standing, "rank" | "rankChange"> & { earliestRegistration: number };
+type Agg = Omit<Standing, "rank" | "rankChange">;
 
 function aggregate(rows: ResultInput[], rules: SeriesRules): Agg[] {
   const byUser = new Map<string, ResultInput[]>();
@@ -60,7 +81,6 @@ function aggregate(rows: ResultInput[], rules: SeriesRules): Agg[] {
       eventsPlayed: rs.length,
       firstPlaces: rs.filter((r) => r.place === 1).length,
       bestFinish: Math.min(...rs.map((r) => r.place)),
-      earliestRegistration: Math.min(...rs.map((r) => r.registeredAt ?? Number.MAX_SAFE_INTEGER)),
     };
   });
 }
@@ -68,12 +88,8 @@ function aggregate(rows: ResultInput[], rules: SeriesRules): Agg[] {
 /** Negative when a ranks above b. */
 function compare(a: Agg, b: Agg, tiebreakers: Tiebreaker[]): number {
   if (a.total !== b.total) return b.total - a.total;
-  for (const t of tiebreakers) {
-    const d =
-      t === "most_wins" ? b.firstPlaces - a.firstPlaces
-      : t === "best_single_finish" ? a.bestFinish - b.bestFinish
-      : t === "most_events_played" ? b.eventsPlayed - a.eventsPlayed
-      : a.earliestRegistration - b.earliestRegistration;
+  for (const t of activeTiebreakers(tiebreakers)) {
+    const d = t === "most_wins" ? b.firstPlaces - a.firstPlaces : a.bestFinish - b.bestFinish;
     if (d !== 0) return d;
   }
   return 0;
@@ -100,7 +116,7 @@ export function computeLeaderboard(rows: ResultInput[], rules: SeriesRules): Sta
   const before = latest ? rank(rows.filter((r) => r.tournamentId !== latest.tournamentId), rules) : [];
   const prev = new Map(before.map((s) => [s.userId, s.rank]));
   const distinctTournaments = new Set(rows.map((r) => r.tournamentId)).size;
-  return current.map(({ earliestRegistration: _e, ...s }) => ({
+  return current.map((s) => ({
     ...s,
     rankChange: distinctTournaments < 2 || !prev.has(s.userId) ? (distinctTournaments < 2 ? 0 : null) : prev.get(s.userId)! - s.rank,
   }));

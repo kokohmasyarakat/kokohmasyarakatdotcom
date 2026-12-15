@@ -15,6 +15,13 @@
       "when": 1797311831585,
       "tag": "0001_sponsors_site_texts",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797342683688,
+      "tag": "0002_revised_scoring",
+      "breakpoints": true
     }
   ]
 }

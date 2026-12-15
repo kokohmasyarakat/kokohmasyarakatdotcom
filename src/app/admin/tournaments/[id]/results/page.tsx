@@ -30,7 +30,7 @@ export default async function ResultsPage({ params }: PageProps<"/admin/tourname
       .innerJoin(users, eq(users.id, registrations.userId))
       .where(and(eq(registrations.tournamentId, id), eq(registrations.status, "confirmed"))),
     db
-      .select({ userId: results.userId, displayName: users.displayName, name: users.name, place: results.place, wins: results.wins, losses: results.losses, draws: results.draws, score: results.score, pointsAwarded: results.pointsAwarded })
+      .select({ userId: results.userId, displayName: users.displayName, name: users.name, place: results.place, wins: results.wins, losses: results.losses, noShowLosses: results.noShowLosses, score: results.score, pointsAwarded: results.pointsAwarded })
       .from(results)
       .innerJoin(users, eq(users.id, results.userId))
       .where(eq(results.tournamentId, id)),

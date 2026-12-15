@@ -18,11 +18,6 @@ export async function TournamentCard({ item, hideSeries }: { item: TournamentLis
       <div className="flex flex-wrap items-center gap-2">
         <StatusBadge status={item.status} />
         {item.seriesName && !hideSeries && <span className="text-xs text-muted-foreground">{item.seriesName}</span>}
-        {item.pointsMultiplier !== 100 && (
-          <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">
-            {t("multiplier", { value: item.pointsMultiplier / 100 })}
-          </span>
-        )}
       </div>
       <h3 className="text-lg font-semibold leading-snug">
         <Link href={`/tournaments/${item.slug}`} className="after:absolute after:inset-0 hover:underline">

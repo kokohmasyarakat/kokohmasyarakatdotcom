@@ -191,21 +191,16 @@
       "descriptionHint": "Boleh memakai Markdown.",
       "seasonYear": "Tahun musim",
       "status": "Status",
-      "pointsTable": "Tabel poin",
-      "pointsTableHint": "Satu aturan per baris: \"1 = 100\" atau rentang seperti \"5-8 = 35\".",
-      "participation": "Poin partisipasi",
-      "participationHint": "Poin untuk pemain yang finis di luar tabel.",
-      "countingRule": "Hasil yang dihitung",
-      "countAll": "Semua hasil",
-      "countBest": "N hasil terbaik",
-      "bestN": "N (jumlah hasil terbaik)",
+      "bestN": "X: jumlah turnamen terbaik yang dihitung",
       "tiebreakers": "Penentu jika seri, berurutan",
       "tiebreaker": "Penentu {n}",
       "none": "(tidak ada)",
       "tournamentsCount": "{count} turnamen",
       "deleteTitle": "Hapus seri",
       "delete": "Hapus seri",
-      "deleteWarning": "Ini menghapus seri dan klasemennya secara permanen. {count} turnamennya tetap ada, beserta pendaftaran dan hasilnya, sebagai turnamen tersendiri. Tindakan ini tidak bisa dibatalkan."
+      "deleteWarning": "Ini menghapus seri dan klasemennya secara permanen. {count} turnamennya tetap ada, beserta pendaftaran dan hasilnya, sebagai turnamen tersendiri. Tindakan ini tidak bisa dibatalkan.",
+      "scoringNote": "Skor setiap turnamen adalah (5 per menang + 2 per kalah + 1 per kalah WO + bonus posisi) × jumlah peserta. Poin bonus diatur di setiap turnamen.",
+      "bestNHint": "Pemain yang ikut lebih dari X turnamen di seri ini hanya dihitung X skor terbaiknya."
     },
     "tournaments": {
       "listTitle": "Turnamen",
@@ -220,7 +215,7 @@
         "when": "Tanggal dan waktu (WIB)",
         "where": "Lokasi",
         "entry": "Pendaftaran",
-        "points": "Poin"
+        "points": "Poin bonus"
       },
       "series": "Seri",
       "noSeries": "Tanpa seri (berdiri sendiri)",
@@ -247,8 +242,6 @@
       "entryFeeHint": "Kosongkan jika gratis.",
       "entryFeeNotes": "Catatan pembayaran",
       "entryFeeNotesHint": "Misalnya detail transfer bank. Ditampilkan ke pemain.",
-      "pointsMultiplier": "Pengali poin",
-      "pointsMultiplierHint": "1 untuk turnamen biasa, 2 untuk turnamen besar bernilai dua kali.",
       "statusTitle": "Status",
       "statusNow": "Status sekarang: {status}",
       "changeTo": "Ubah ke",
@@ -276,7 +269,15 @@
       "results": "Hasil",
       "deleteTitle": "Hapus turnamen",
       "delete": "Hapus turnamen",
-      "deleteWarning": "Ini menghapus turnamen secara permanen beserta {entries} pendaftaran dan {results} hasilnya, dan poinnya hilang dari klasemen. Pemain tidak dikirimi email; batalkan turnamen dulu jika mereka perlu diberi tahu. Tindakan ini tidak bisa dibatalkan."
+      "deleteWarning": "Ini menghapus turnamen secara permanen beserta {entries} pendaftaran dan {results} hasilnya, dan poinnya hilang dari klasemen. Pemain tidak dikirimi email; batalkan turnamen dulu jika mereka perlu diberi tahu. Tindakan ini tidak bisa dibatalkan.",
+      "bonusHint": "Poin bonus untuk posisi akhir di turnamen ini. Skornya adalah (5 per menang + 2 per kalah + 1 per kalah WO + bonus) × jumlah peserta.",
+      "bonus": {
+        "champion": "Juara",
+        "runnerUp": "Runner-up",
+        "top4": "Top 4",
+        "top8": "Top 8",
+        "top16": "Top 16"
+      }
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -295,8 +296,6 @@
       "endsBeforeStart": "Waktu selesai sebelum waktu mulai.",
       "closesBeforeOpens": "Pendaftaran ditutup sebelum dibuka.",
       "closesAfterStart": "Pendaftaran harus ditutup sebelum turnamen dimulai.",
-      "multiplier": "Masukkan angka antara 0,01 dan 10.",
-      "pointsLine": "Baris {line} di tabel poin tidak valid.",
       "tiebreakers": "Pilih setiap penentu satu kali saja.",
       "transition": "Perubahan status itu tidak diizinkan.",
       "generic": "Terjadi kesalahan. Coba lagi.",
@@ -384,9 +383,9 @@
         "place": "Posisi",
         "wins": "M",
         "losses": "K",
-        "draws": "S",
         "score": "Skor",
-        "points": "Poin"
+        "points": "Poin",
+        "noShowLosses": "WO"
       },
       "saveDraft": "Simpan draf",
       "saveAndRecompute": "Simpan dan hitung ulang poin",
@@ -394,7 +393,7 @@
       "publishConfirm": "Umumkan? Poin dihitung, turnamen ditandai selesai dan setiap pemain mendapat email.",
       "publishYes": "Ya, umumkan",
       "cancel": "Batal",
-      "recalculate": "Hitung ulang poin dengan tabel poin saat ini",
+      "recalculate": "Hitung ulang poin dengan poin bonus turnamen ini sekarang",
       "savedDraft": "Draf tersimpan.",
       "savedPublished": "Tersimpan. Poin dihitung ulang.",
       "publishedNow": "{count, plural, =0 {Hasil diumumkan.} other {Hasil diumumkan. # pemain dikirimi email.}}",
@@ -411,7 +410,7 @@
       },
       "paste": {
         "title": "Tempel dari spreadsheet",
-        "hint": "Satu pemain per baris: display_name, posisi, menang, kalah, seri, skor. Dipisah koma, titik koma atau tab; baris judul dilewati. Baris mengisi tabel di bawah; simpan untuk menyimpannya.",
+        "hint": "Satu pemain per baris: display_name, posisi, menang, kalah, wo (kalah WO), skor. Dipisah koma, titik koma atau tab; baris judul dilewati. Baris mengisi tabel di bawah; simpan agar tersimpan.",
         "apply": "Isi tabel",
         "applied": "{count} baris terisi. Periksa, lalu simpan.",
         "columns": "Baris {line}: perlu setidaknya nama dan posisi.",
@@ -581,7 +580,6 @@
     "online": "Online",
     "venueTba": "Lokasi akan diumumkan",
     "free": "Gratis",
-    "multiplier": "Poin ×{value}",
     "when": "Tanggal dan waktu",
     "ends": "Selesai {date}",
     "where": "Lokasi",
@@ -607,12 +605,13 @@
     "col": {
       "place": "Peringkat",
       "player": "Pemain",
-      "wld": "M / K / S",
+      "wld": "M / K / WO",
       "score": "Skor",
       "points": "Poin"
     },
     "cancelledNotice": "Turnamen ini dibatalkan.",
-    "back": "Semua turnamen"
+    "back": "Semua turnamen",
+    "bonusLine": "Poin bonus: Juara {champion} · Runner-up {runnerUp} · Top 4 {top4} · Top 8 {top8} · Top 16 {top16}"
   },
   "series": {
     "status": {
@@ -625,20 +624,17 @@
     "tournaments": "Turnamen",
     "tournamentsEmpty": "Belum ada turnamen yang diumumkan di seri ini.",
     "pointsTitle": "Cara menghitung poin",
-    "place": "Peringkat {place}: {points} poin",
-    "band": "Peringkat {from} sampai {to}: masing-masing {points} poin",
-    "participation": "Pemain lain yang ikut bermain: {points} poin",
-    "multiplierNote": "Beberapa turnamen bernilai lebih. Poinnya dikalikan, misalnya ×2 untuk turnamen besar.",
-    "countAll": "Semua hasil dihitung ke total.",
-    "countBest": "Hanya {count} hasil terbaik setiap pemain yang dihitung ke total.",
+    "countAll": "Skor setiap turnamen dihitung ke total.",
+    "countBest": "Hanya {count} skor turnamen terbaik setiap pemain yang dihitung ke total.",
     "tiebreakTitle": "Kalau total poin sama, peringkat lebih tinggi diberikan kepada:",
     "tiebreakers": {
-      "most_wins": "juara terbanyak",
-      "best_single_finish": "hasil terbaik dalam satu turnamen",
-      "most_events_played": "ikut turnamen terbanyak",
-      "earliest_registration": "mendaftar paling awal"
+      "most_wins": "paling banyak juara 1",
+      "best_single_finish": "hasil terbaik dalam satu turnamen"
     },
-    "leaderboard": "Klasemen"
+    "leaderboard": "Klasemen",
+    "matchScore": "Skor pertandingan: 5 poin untuk setiap menang, 2 untuk setiap kalah dan 1 untuk setiap kalah WO.",
+    "bonusNote": "Poin bonus untuk posisi akhir (Juara, Runner-up, Top 4, Top 8, Top 16) diatur untuk setiap turnamen dan tampil di halamannya.",
+    "formula": "Skor sebuah turnamen adalah (skor pertandingan + poin bonus) × jumlah peserta."
   },
   "entry": {
     "status": {
@@ -744,7 +740,7 @@
     "noHistory": "Belum ada hasil yang diumumkan.",
     "tournament": "Turnamen",
     "place": "Posisi",
-    "wld": "M / K / S",
+    "wld": "M / K / WO",
     "pointsCol": "Poin"
   },
   "og": {
@@ -780,7 +776,7 @@
       },
       "points": {
         "q": "Bagaimana poin klasemen dihitung?",
-        "a": "Setiap turnamen memberi poin sesuai posisi akhir menurut tabel poin seri. Pemain lain yang ikut bermain mendapat poin partisipasi, dan beberapa turnamen besar bernilai lebih. Detailnya ada di halaman setiap seri."
+        "a": "Skor setiap turnamen adalah skor pertandinganmu (5 poin per menang, 2 per kalah, 1 per kalah WO) ditambah bonus posisi akhir, lalu dikali jumlah peserta. Di sebuah seri, hanya X skor turnamen terbaikmu yang dihitung. Detailnya ada di halaman setiap seri."
       },
       "results": {
         "q": "Kapan hasil dan klasemen diperbarui?",

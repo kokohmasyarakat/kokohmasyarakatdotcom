@@ -16,6 +16,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hashPassword } from "better-auth/crypto";
+import { DEFAULT_BONUS_POINTS } from "../src/db/schema";
 import { pointsFor } from "../src/lib/leaderboard";
 
 const args = process.argv.slice(2);
@@ -121,18 +122,15 @@ async function main() {
     );
   }
 
-  const pointsTable = [
-    { place: 1, points: 100 }, { place: 2, points: 75 }, { place: 3, points: 60 }, { place: 4, points: 50 },
-    ...[5, 6, 7, 8].map((place) => ({ place, points: 35 })),
-    ...Array.from({ length: 8 }, (_, i) => ({ place: 9 + i, points: 20 })),
-  ];
   const seriesId = crypto.randomUUID();
   sql.push(insert("series", {
     id: seriesId, name: "Kokoh Masyarakat Series 2027", slug: "series-2027", description: "Seri pertama Kokoh Masyarakat.",
-    season_year: 2027, status: "active", points_table: pointsTable, participation_points: 5, counting_rule: "all",
-    best_n_count: null, tiebreakers: ["most_wins", "best_single_finish", "most_events_played", "earliest_registration"], ...stamp,
+    season_year: 2027, status: "active", points_table: [], participation_points: 0, counting_rule: "best_n",
+    best_n_count: 3, tiebreakers: ["most_wins", "best_single_finish"], ...stamp,
   }));
 
+  // Open #2 shows a custom bonus table; the rest use the default.
+  const bonusFor = (n: number) => (n === 2 ? { champion: 200, runnerUp: 100, top4: 50, top8: 20, top16: 5 } : DEFAULT_BONUS_POINTS);
   const tournament = (n: number, status: string, startsAt: number, extra: Record<string, unknown> = {}) => {
     const id = crypto.randomUUID();
     sql.push(insert("tournaments", {
@@ -141,7 +139,7 @@ async function main() {
       is_online: false, venue_name: "GOR Kokoh", venue_address: "Jl. Contoh No. 1, Jakarta", venue_map_url: "https://maps.google.com/?q=Jakarta",
       format: "Swiss, 5 ronde", rules: "Peraturan standar seri.", capacity: 32, waitlist_enabled: true,
       registration_opens_at: startsAt - 21 * day, registration_closes_at: startsAt - day, requires_approval: false,
-      entry_fee_amount: 50000, entry_fee_notes: "Transfer ke BCA 1234567890 a.n. Kokoh Masyarakat.", points_multiplier: n === 2 ? 200 : 100,
+      entry_fee_amount: 50000, entry_fee_notes: "Transfer ke BCA 1234567890 a.n. Kokoh Masyarakat.", bonus_points: bonusFor(n),
       status, ...stamp, ...extra,
     }));
     return id;
@@ -150,15 +148,15 @@ async function main() {
   // Two completed tournaments with published results, points from src/lib/leaderboard.ts.
   for (const [n, daysAgo] of [[1, 60], [2, 30]] as const) {
     const startsAt = now - daysAgo * day;
-    const multiplier = n === 2 ? 200 : 100;
     const id = tournament(n, "completed", startsAt, { results_published_at: startsAt + day });
     const field = shuffle(players).slice(0, 24);
     field.forEach((userId, i) => {
       const place = i + 1;
+      const record = { place, wins: Math.max(0, 5 - Math.floor(i / 5)), losses: Math.min(5, Math.floor(i / 5)), noShowLosses: i % 7 === 6 ? 1 : 0 };
       sql.push(insert("registrations", { id: crypto.randomUUID(), tournament_id: id, user_id: userId, status: "confirmed", payment_status: "paid", checked_in_at: startsAt, ...stamp }));
       sql.push(insert("results", {
-        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, wins: Math.max(0, 5 - Math.floor(i / 5)),
-        losses: Math.min(5, Math.floor(i / 5)), draws: 0, score: null, points_awarded: pointsFor(place, pointsTable, 5, multiplier), ...stamp,
+        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, wins: record.wins,
+        losses: record.losses, no_show_losses: record.noShowLosses, score: null, points_awarded: pointsFor(record, bonusFor(n), field.length), ...stamp,
       }));
     });
   }

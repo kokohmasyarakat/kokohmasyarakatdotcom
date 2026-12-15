@@ -10,7 +10,7 @@ import { FormMessage } from "@/components/ui/field";
 import { parseResultsPaste, type ResultRow } from "@/lib/domain/results-input";
 
 type Player = { userId: string; displayName: string; name: string; checkedIn: boolean };
-type Cell = "place" | "wins" | "losses" | "draws" | "score";
+type Cell = "place" | "wins" | "losses" | "noShowLosses" | "score";
 type Draft = Record<string, Record<Cell, string>>;
 
 const toText = (v: number | null | undefined) => (v === null || v === undefined ? "" : String(v));
@@ -38,7 +38,7 @@ export function ResultsGrid({
     Object.fromEntries(
       players.map((p) => {
         const r = initial.find((x) => x.userId === p.userId);
-        return [p.userId, { place: toText(r?.place), wins: toText(r?.wins), losses: toText(r?.losses), draws: toText(r?.draws), score: toText(r?.score) }];
+        return [p.userId, { place: toText(r?.place), wins: toText(r?.wins), losses: toText(r?.losses), noShowLosses: toText(r?.noShowLosses), score: toText(r?.score) }];
       }),
     ),
   );
@@ -62,13 +62,13 @@ export function ResultsGrid({
         const n = Number(v);
         return Number.isFinite(n) && n >= 0 && (decimal || Number.isInteger(n)) ? n : NaN;
       };
-      const r = { userId: p.userId, place: num(d.place), wins: num(d.wins), losses: num(d.losses), draws: num(d.draws), score: num(d.score, true) };
+      const r = { userId: p.userId, place: num(d.place), wins: num(d.wins), losses: num(d.losses), noShowLosses: num(d.noShowLosses), score: num(d.score, true) };
       if (Object.values(r).some((v) => typeof v === "number" && Number.isNaN(v))) {
         setMsg({ kind: "error", text: t("errors.number", { player: p.displayName }) });
         return null;
       }
       // A row left completely empty is not part of the results (for example a player who did not play).
-      if (r.place === null && r.wins === null && r.losses === null && r.draws === null && r.score === null) continue;
+      if (r.place === null && r.wins === null && r.losses === null && r.noShowLosses === null && r.score === null) continue;
       out.push(r);
     }
     return out;
@@ -111,7 +111,7 @@ export function ResultsGrid({
     if (errors.length) return setMsg({ kind: "error", text: errors.map((e) => t(`paste.${e.kind}`, { line: e.line })).join(" ") });
     setDraft((d) => {
       const next = { ...d };
-      for (const r of parsed) next[r.userId] = { place: toText(r.place), wins: toText(r.wins), losses: toText(r.losses), draws: toText(r.draws), score: toText(r.score) };
+      for (const r of parsed) next[r.userId] = { place: toText(r.place), wins: toText(r.wins), losses: toText(r.losses), noShowLosses: toText(r.noShowLosses), score: toText(r.score) };
       return next;
     });
     setMsg({ kind: "success", text: t("paste.applied", { count: parsed.length }) });
@@ -136,7 +136,7 @@ export function ResultsGrid({
           <summary className="cursor-pointer text-sm font-semibold">{t("paste.title")}</summary>
           <div className="mt-3 space-y-2">
             <p className="text-xs text-muted-foreground">{t("paste.hint")}</p>
-            <Textarea value={paste} onChange={(e) => setPaste(e.target.value)} rows={5} placeholder={"display_name,place,wins,losses,draws,score\nbudi,1,4,0,1,"} className="font-mono text-sm" />
+            <Textarea value={paste} onChange={(e) => setPaste(e.target.value)} rows={5} placeholder={"display_name,place,wins,losses,wo,score\nbudi,1,4,1,0,"} className="font-mono text-sm" />
             <Button type="button" variant="outline" size="sm" onClick={applyPaste}>{t("paste.apply")}</Button>
           </div>
         </details>
@@ -146,7 +146,7 @@ export function ResultsGrid({
           <thead className="border-b border-border text-xs text-muted-foreground">
             <tr>
               <th className="px-2 py-2 font-medium">{t("col.player")}</th>
-              {(["place", "wins", "losses", "draws", "score"] as const).map((c) => <th key={c} className="px-2 py-2 font-medium">{t(`col.${c}`)}</th>)}
+              {(["place", "wins", "losses", "noShowLosses", "score"] as const).map((c) => <th key={c} className="px-2 py-2 font-medium">{t(`col.${c}`)}</th>)}
               {published && <th className="px-2 py-2 font-medium">{t("col.points")}</th>}
             </tr>
           </thead>
@@ -157,7 +157,7 @@ export function ResultsGrid({
                   <span className="font-semibold">{p.displayName}</span>
                   {!p.checkedIn && <span className="ml-2 text-xs text-muted-foreground">{t("notCheckedIn")}</span>}
                 </td>
-                {(["place", "wins", "losses", "draws", "score"] as const).map((c) => <td key={c} className="px-2 py-2">{cell(p.userId, c)}</td>)}
+                {(["place", "wins", "losses", "noShowLosses", "score"] as const).map((c) => <td key={c} className="px-2 py-2">{cell(p.userId, c)}</td>)}
                 {published && <td className="px-2 py-2 tabular-nums">{toText(initial.find((r) => r.userId === p.userId)?.pointsAwarded)}</td>}
               </tr>
             ))}

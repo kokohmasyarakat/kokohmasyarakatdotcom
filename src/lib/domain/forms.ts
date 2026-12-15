@@ -1,11 +1,10 @@
 import { z } from "zod";
-import { COUNTING_RULES, SERIES_STATUSES, TIEBREAKERS, type Tiebreaker } from "@/db/schema";
-import { parsePointsTable } from "./points-table";
+import { SERIES_STATUSES, TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
 import { SLUG_RE, slugify } from "./slug";
 import { parseWibLocal } from "./wib";
 
 // Admin forms post plain FormData to server actions. These schemas turn the strings into typed
-// values; every error message is a translation key under admin.errors (with an optional ":n").
+// values; every error message is a translation key under admin.errors.
 
 export type FieldErrors = Record<string, string>;
 export type FormState = { ok: boolean; errors: FieldErrors; values?: Record<string, string> } | null;
@@ -52,22 +51,11 @@ const seriesSchema = z
     description: optionalText(5000),
     seasonYear: optionalInt(2000, 2100),
     status: z.enum(SERIES_STATUSES, "invalid"),
-    pointsTable: z.string(),
-    participationPoints: optionalInt(0, 100000).transform((v) => v ?? 0),
-    countingRule: z.enum(COUNTING_RULES, "invalid"),
-    bestNCount: optionalInt(1, 100),
+    // X: only each player's X best tournaments count toward the series total.
+    bestNCount: optionalInt(1, 100).refine((v) => v !== null, "required"),
     tiebreakers: z.array(z.string()),
   })
   .transform((v, ctx) => {
-    const parsed = parsePointsTable(v.pointsTable);
-    if (!parsed.ok) {
-      ctx.addIssue({ code: "custom", path: ["pointsTable"], message: `pointsLine:${parsed.line}` });
-      return z.NEVER;
-    }
-    if (v.countingRule === "best_n" && v.bestNCount === null) {
-      ctx.addIssue({ code: "custom", path: ["bestNCount"], message: "required" });
-      return z.NEVER;
-    }
     const chosen = v.tiebreakers.filter(Boolean);
     if (chosen.some((t) => !TIEBREAKERS.includes(t as Tiebreaker)) || new Set(chosen).size !== chosen.length) {
       ctx.addIssue({ code: "custom", path: ["tiebreakers"], message: "tiebreakers" });
@@ -79,10 +67,8 @@ const seriesSchema = z
       description: v.description,
       seasonYear: v.seasonYear,
       status: v.status,
-      pointsTable: parsed.rows,
-      participationPoints: v.participationPoints,
-      countingRule: v.countingRule,
-      bestNCount: v.countingRule === "best_n" ? v.bestNCount : null,
+      countingRule: "best_n" as const,
+      bestNCount: v.bestNCount,
       tiebreakers: chosen as Tiebreaker[],
     };
   });
@@ -96,11 +82,8 @@ export function parseSeriesForm(fd: FormData) {
     description: str(fd, "description"),
     seasonYear: str(fd, "seasonYear"),
     status: str(fd, "status") || "draft",
-    pointsTable: str(fd, "pointsTable"),
-    participationPoints: str(fd, "participationPoints"),
-    countingRule: str(fd, "countingRule") || "all",
     bestNCount: str(fd, "bestNCount"),
-    tiebreakers: [1, 2, 3, 4].map((i) => str(fd, `tiebreaker${i}`)),
+    tiebreakers: [1, 2].map((i) => str(fd, `tiebreaker${i}`)),
   });
 }
 
@@ -112,17 +95,8 @@ const wibField = (required: boolean) =>
     .refine((v) => (v === "" ? !required : parseWibLocal(v) !== null), required ? "requiredDate" : "date")
     .transform((v) => (v === "" ? null : parseWibLocal(v)));
 
-/** "1", "1.5" or "2,0" to hundredths (100, 150, 200). Allowed: 0.01x to 10x. */
-export function parseMultiplier(value: string): number | null {
-  const v = value.trim().replace(",", ".");
-  if (v === "") return 100;
-  if (!/^\d{1,2}(\.\d{1,2})?$/.test(v)) return null;
-  const hundredths = Math.round(Number(v) * 100);
-  return hundredths >= 1 && hundredths <= 1000 ? hundredths : null;
-}
-
-export const formatMultiplier = (hundredths: number) =>
-  (hundredths / 100).toFixed(2).replace(/\.?0+$/, "");
+export const BONUS_KEYS = ["champion", "runnerUp", "top4", "top8", "top16"] as const satisfies readonly (keyof BonusPoints)[];
+const bonusField = optionalInt(0, 100000).refine((v) => v !== null, "required").transform((v) => v as number);
 
 const tournamentSchema = z
   .object({
@@ -148,14 +122,11 @@ const tournamentSchema = z
     requiresApproval: z.boolean(),
     entryFeeAmount: optionalInt(0, 1_000_000_000),
     entryFeeNotes: optionalText(2000),
-    pointsMultiplier: z.string().transform((v, ctx) => {
-      const m = parseMultiplier(v);
-      if (m === null) {
-        ctx.addIssue({ code: "custom", message: "multiplier" });
-        return z.NEVER;
-      }
-      return m;
-    }),
+    bonus_champion: bonusField,
+    bonus_runnerUp: bonusField,
+    bonus_top4: bonusField,
+    bonus_top8: bonusField,
+    bonus_top16: bonusField,
   })
   .superRefine((v, ctx) => {
     if (v.startsAt && v.endsAt && v.endsAt < v.startsAt)
@@ -165,7 +136,12 @@ const tournamentSchema = z
     if (v.startsAt && v.registrationClosesAt && v.registrationClosesAt > v.startsAt)
       ctx.addIssue({ code: "custom", path: ["registrationClosesAt"], message: "closesAfterStart" });
   })
-  .transform((v) => ({ ...v, startsAt: v.startsAt as Date, slug: v.slug || slugify(v.name) }));
+  .transform(({ bonus_champion, bonus_runnerUp, bonus_top4, bonus_top8, bonus_top16, ...v }) => ({
+    ...v,
+    startsAt: v.startsAt as Date,
+    slug: v.slug || slugify(v.name),
+    bonusPoints: { champion: bonus_champion, runnerUp: bonus_runnerUp, top4: bonus_top4, top8: bonus_top8, top16: bonus_top16 } satisfies BonusPoints,
+  }));
 
 export type TournamentInput = z.output<typeof tournamentSchema>;
 
@@ -190,7 +166,7 @@ export function parseTournamentForm(fd: FormData) {
     requiresApproval: fd.get("requiresApproval") === "on",
     entryFeeAmount: str(fd, "entryFeeAmount"),
     entryFeeNotes: str(fd, "entryFeeNotes"),
-    pointsMultiplier: str(fd, "pointsMultiplier"),
+    ...Object.fromEntries(BONUS_KEYS.map((k) => [`bonus_${k}`, str(fd, `bonus_${k}`)])),
   });
 }
 

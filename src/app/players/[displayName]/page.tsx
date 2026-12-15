@@ -112,7 +112,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
                       <span className="block text-xs text-muted-foreground">{formatDate(h.startsAt, locale)}{h.seriesName ? ` · ${h.seriesName}` : ""}</span>
                     </td>
                     <td className="px-2 py-2 text-right tabular-nums"><strong>{h.place}</strong><span className="text-muted-foreground"> / {h.field}</span></td>
-                    <td className="px-2 py-2 text-center tabular-nums text-muted-foreground">{[h.wins, h.losses, h.draws].map((n) => n ?? "-").join(" / ")}</td>
+                    <td className="px-2 py-2 text-center tabular-nums text-muted-foreground">{[h.wins, h.losses, h.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
                     <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{h.pointsAwarded ?? "-"}</td>
                   </tr>
                 ))}

@@ -5,14 +5,10 @@ import type { ReactNode } from "react";
 import { FormMessage } from "@/components/ui/field";
 import type { FormState } from "@/lib/domain/forms";
 
-/** Turns an admin.errors key (optionally "key:n") into text. */
+/** Turns an admin.errors key into text. */
 export function useAdminError() {
   const t = useTranslations("admin.errors");
-  return (code: string | undefined) => {
-    if (!code) return undefined;
-    const [key, n] = code.split(":");
-    return key === "pointsLine" ? t("pointsLine", { line: Number(n) }) : t((key ?? "generic") as "generic");
-  };
+  return (code: string | undefined) => (code ? t(code as "generic") : undefined);
 }
 
 export function FormStatus({ state, created }: { state: FormState; created?: boolean }) {

@@ -3,10 +3,9 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { registrations, results, series, tournaments, users } from "@/db/schema";
+import { registrations, results, tournaments, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { checkResults, type ResultsProblem } from "@/lib/domain/results-input";
-import { DEFAULT_PARTICIPATION_POINTS, DEFAULT_POINTS_TABLE_TEXT, parsePointsTable } from "@/lib/domain/points-table";
 import { resultsPublishedMessage } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/send";
 import { tournamentRef } from "@/lib/entry-notify";
@@ -19,7 +18,7 @@ export type ResultsActionResult = { ok: true; emailed?: number } | { ok: false; 
 
 const n = z.number().int().min(0).max(10000).nullable();
 const rowsSchema = z
-  .array(z.object({ userId: z.string().min(1), place: z.number().int().min(1).max(10000).nullable(), wins: n, losses: n, draws: n, score: z.number().min(0).max(1e9).nullable() }))
+  .array(z.object({ userId: z.string().min(1), place: z.number().int().min(1).max(10000).nullable(), wins: n, losses: n, noShowLosses: n, score: z.number().min(0).max(1e9).nullable() }))
   .max(1000);
 
 /** Players allowed in a tournament's results: confirmed entries plus anyone already in its results. */
@@ -32,13 +31,6 @@ async function allowedPlayers(tournamentId: string) {
   return new Set([...entries, ...existing].map((r) => r.userId));
 }
 
-async function scoring(t: { seriesId: string | null }) {
-  const db = await getDb();
-  const s = t.seriesId ? await db.select({ table: series.pointsTable, participation: series.participationPoints }).from(series).where(eq(series.id, t.seriesId)).get() : undefined;
-  if (s) return s;
-  const fallback = parsePointsTable(DEFAULT_POINTS_TABLE_TEXT);
-  return { table: fallback.ok ? fallback.rows : [], participation: DEFAULT_PARTICIPATION_POINTS };
-}
 
 function refresh(id: string, slug: string) {
   revalidatePath(`/admin/tournaments/${id}/results`);
@@ -48,7 +40,8 @@ function refresh(id: string, slug: string) {
 
 /**
  * Saves the results grid. Before publishing it is a draft (no points). After publishing, the same
- * save recomputes this tournament's points with the series' current table (BRIEF 5.4).
+ * save recomputes this tournament's points with its current bonus points. Participants = players
+ * in the results.
  */
 export async function saveResults(tournamentId: string, input: unknown): Promise<ResultsActionResult> {
   const { user } = await requireAdmin();
@@ -62,7 +55,6 @@ export async function saveResults(tournamentId: string, input: unknown): Promise
   if (problem) return { ok: false, error: problem };
 
   const published = Boolean(t.resultsPublishedAt);
-  const sc = published ? await scoring(t) : null;
   const before = await db.select().from(results).where(eq(results.tournamentId, tournamentId));
   const now = new Date();
   // D1 allows at most 100 bound values per statement, so removed rows are deleted one by one.
@@ -70,7 +62,7 @@ export async function saveResults(tournamentId: string, input: unknown): Promise
   const batch = [
     ...before.filter((r) => !keep.has(r.userId)).map((r) => db.delete(results).where(eq(results.id, r.id))),
     ...parsed.data.map((r) => {
-      const values = { place: r.place!, wins: r.wins, losses: r.losses, draws: r.draws, score: r.score, pointsAwarded: sc ? pointsFor(r.place!, sc.table, sc.participation, t.pointsMultiplier) : null, updatedAt: now };
+      const values = { place: r.place!, wins: r.wins, losses: r.losses, noShowLosses: r.noShowLosses, score: r.score, pointsAwarded: published ? pointsFor({ ...r, place: r.place! }, t.bonusPoints, parsed.data.length) : null, updatedAt: now };
       return db.insert(results).values({ id: crypto.randomUUID(), tournamentId, userId: r.userId, ...values }).onConflictDoUpdate({ target: [results.tournamentId, results.userId], set: values });
     }),
     db.update(tournaments).set({ updatedAt: now }).where(eq(tournaments.id, tournamentId)),
@@ -94,9 +86,8 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
   const problem = checkResults(rows, new Set(rows.map((r) => r.userId)));
   if (problem) return { ok: false, error: problem };
 
-  const sc = await scoring(t);
   const now = new Date();
-  const points = new Map(rows.map((r) => [r.id, pointsFor(r.place, sc.table, sc.participation, t.pointsMultiplier)]));
+  const points = new Map(rows.map((r) => [r.id, pointsFor(r, t.bonusPoints, rows.length)]));
   // Points first (repeating them is harmless), then the claim, which is conditional on "not yet
   // published" so a double click cannot publish and email twice. A tournament is never marked
   // published without its points.
@@ -131,16 +122,15 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
   return { ok: true, emailed };
 }
 
-/** Explicit admin action: recompute this tournament's points with the series' current points table. */
+/** Explicit admin action: recompute this tournament's points with its current bonus points. */
 export async function recalculatePoints(tournamentId: string): Promise<ResultsActionResult> {
   const { user } = await requireAdmin();
   const db = await getDb();
   const t = await db.select().from(tournaments).where(eq(tournaments.id, tournamentId)).get();
   if (!t?.resultsPublishedAt) return { ok: false, error: { kind: "status" } };
   const rows = await db.select().from(results).where(eq(results.tournamentId, tournamentId));
-  const sc = await scoring(t);
   const now = new Date();
-  const after = rows.map((r) => ({ id: r.id, userId: r.userId, points: pointsFor(r.place, sc.table, sc.participation, t.pointsMultiplier) }));
+  const after = rows.map((r) => ({ id: r.id, userId: r.userId, points: pointsFor(r, t.bonusPoints, rows.length) }));
   const batch = [
     ...after.map((r) => db.update(results).set({ pointsAwarded: r.points, updatedAt: now }).where(eq(results.id, r.id))),
     db.update(tournaments).set({ updatedAt: now }).where(eq(tournaments.id, tournamentId)),

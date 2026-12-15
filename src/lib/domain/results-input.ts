@@ -1,6 +1,6 @@
 import { validatePlaces } from "@/lib/leaderboard";
 
-export type ResultRow = { userId: string; place: number | null; wins: number | null; losses: number | null; draws: number | null; score: number | null };
+export type ResultRow = { userId: string; place: number | null; wins: number | null; losses: number | null; noShowLosses: number | null; score: number | null };
 
 export type PasteError = { line: number; kind: "columns" | "unknownPlayer" | "number" | "duplicate" };
 
@@ -13,7 +13,7 @@ const num = (s: string | undefined, decimal = false): number | null | undefined 
 };
 
 /**
- * Parses pasted rows `display_name,place,wins,losses,draws,score` (comma, semicolon or tab, so a
+ * Parses pasted rows `display_name,place,wins,losses,wo,score` (wo = no-show losses) (comma, semicolon or tab, so a
  * copy from Excel or Google Sheets works; a header line is skipped). Display names are matched
  * without regard to capitals against the players in the grid.
  */
@@ -32,11 +32,11 @@ export function parseResultsPaste(text: string, players: { userId: string; displ
     if (!userId) return void errors.push({ line: i + 1, kind: "unknownPlayer" });
     if (seen.has(userId)) return void errors.push({ line: i + 1, kind: "duplicate" });
     seen.add(userId);
-    const [place, wins, losses, draws] = [1, 2, 3, 4].map((k) => num(cells[k]));
+    const [place, wins, losses, noShowLosses] = [1, 2, 3, 4].map((k) => num(cells[k]));
     const score = num(cells[5], true);
-    if ([place, wins, losses, draws, score].includes(undefined) || place === null || place === 0)
+    if ([place, wins, losses, noShowLosses, score].includes(undefined) || place === null || place === 0)
       return void errors.push({ line: i + 1, kind: "number" });
-    rows.push({ userId, place: place!, wins: wins!, losses: losses!, draws: draws!, score: score! });
+    rows.push({ userId, place: place!, wins: wins!, losses: losses!, noShowLosses: noShowLosses!, score: score! });
   });
   return { rows, errors };
 }

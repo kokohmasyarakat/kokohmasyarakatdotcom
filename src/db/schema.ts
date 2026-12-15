@@ -121,14 +121,13 @@ export const verifications = sqliteTable(
 
 export const SERIES_STATUSES = ["draft", "active", "completed", "archived"] as const;
 export const COUNTING_RULES = ["all", "best_n"] as const;
-export const TIEBREAKERS = [
-  "most_wins",
-  "best_single_finish",
-  "most_events_played",
-  "earliest_registration",
-] as const;
+/** "most_wins" means most 1st places. Older series may still store retired tiebreakers; they are ignored. */
+export const TIEBREAKERS = ["most_wins", "best_single_finish"] as const;
 export type Tiebreaker = (typeof TIEBREAKERS)[number];
 export type PointsTableRow = { place: number; points: number };
+/** Bonus points by placement, set on each tournament: 1st, 2nd, 3rd-4th, 5th-8th, 9th-16th. */
+export type BonusPoints = { champion: number; runnerUp: number; top4: number; top8: number; top16: number };
+export const DEFAULT_BONUS_POINTS: BonusPoints = { champion: 150, runnerUp: 80, top4: 40, top8: 15, top16: 0 };
 
 export const series = sqliteTable(
   "series",
@@ -139,7 +138,8 @@ export const series = sqliteTable(
     description: text("description"),
     seasonYear: integer("season_year"),
     status: text("status").$type<(typeof SERIES_STATUSES)[number]>().notNull().default("draft"),
-    pointsTable: text("points_table", { mode: "json" }).$type<PointsTableRow[]>().notNull(),
+    // Retired by the revised scoring (bonus points now live on each tournament); kept so old rows load.
+    pointsTable: text("points_table", { mode: "json" }).$type<PointsTableRow[]>().notNull().$defaultFn(() => []),
     participationPoints: integer("participation_points").notNull().default(0),
     countingRule: text("counting_rule")
       .$type<(typeof COUNTING_RULES)[number]>()
@@ -197,7 +197,9 @@ export const tournaments = sqliteTable(
     requiresApproval: integer("requires_approval", { mode: "boolean" }).notNull().default(false),
     entryFeeAmount: integer("entry_fee_amount"),
     entryFeeNotes: text("entry_fee_notes"),
+    // Retired by the revised scoring; kept because SQLite cannot drop a column with a check.
     pointsMultiplier: integer("points_multiplier").notNull().default(100),
+    bonusPoints: text("bonus_points", { mode: "json" }).$type<BonusPoints>().notNull().default(DEFAULT_BONUS_POINTS),
     status: text("status")
       .$type<(typeof TOURNAMENT_STATUSES)[number]>()
       .notNull()
@@ -276,6 +278,7 @@ export const results = sqliteTable(
     wins: integer("wins"),
     losses: integer("losses"),
     draws: integer("draws"),
+    noShowLosses: integer("no_show_losses"),
     score: real("score"),
     pointsAwarded: integer("points_awarded"),
     createdAt: createdAt(),

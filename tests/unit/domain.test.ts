@@ -1,17 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TOURNAMENT_STATUSES } from "@/db/schema";
-import {
-  formatMultiplier,
-  parseMultiplier,
-  parseSeriesForm,
-  parseTournamentForm,
-} from "@/lib/domain/forms";
-import {
-  DEFAULT_POINTS_TABLE_TEXT,
-  formatPointsTable,
-  parsePointsTable,
-  pointsBands,
-} from "@/lib/domain/points-table";
+import { parseSeriesForm, parseTournamentForm } from "@/lib/domain/forms";
 import { slugify } from "@/lib/domain/slug";
 import { canTransition, TOURNAMENT_TRANSITIONS } from "@/lib/domain/tournament-status";
 import { parseWibLocal, toWibLocal } from "@/lib/domain/wib";
@@ -21,48 +10,6 @@ const fd = (values: Record<string, string>) => {
   for (const [k, v] of Object.entries(values)) f.set(k, v);
   return f;
 };
-
-describe("points table", () => {
-  it("parses the default table into one row per place", () => {
-    const r = parsePointsTable(DEFAULT_POINTS_TABLE_TEXT);
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.rows).toHaveLength(16);
-    expect(r.rows[0]).toEqual({ place: 1, points: 100 });
-    expect(r.rows.find((x) => x.place === 7)).toEqual({ place: 7, points: 35 });
-    expect(r.rows.at(-1)).toEqual({ place: 16, points: 20 });
-  });
-
-  it("round-trips through the text form", () => {
-    const r = parsePointsTable(DEFAULT_POINTS_TABLE_TEXT);
-    if (!r.ok) throw new Error("parse failed");
-    expect(formatPointsTable(r.rows)).toBe(DEFAULT_POINTS_TABLE_TEXT);
-  });
-
-  it("accepts colons, en dashes and blank lines", () => {
-    const r = parsePointsTable("1: 10\n\n2–3 : 5");
-    expect(r.ok && r.rows).toEqual([
-      { place: 1, points: 10 },
-      { place: 2, points: 5 },
-      { place: 3, points: 5 },
-    ]);
-  });
-
-  it("reports the line of a bad, reversed or overlapping rule", () => {
-    expect(parsePointsTable("1 = 10\nfirst = 5")).toEqual({ ok: false, line: 2 });
-    expect(parsePointsTable("8-5 = 10")).toEqual({ ok: false, line: 1 });
-    expect(parsePointsTable("1-4 = 10\n3 = 5")).toEqual({ ok: false, line: 2 });
-    expect(parsePointsTable("0 = 5")).toEqual({ ok: false, line: 1 });
-    expect(parsePointsTable("   ")).toEqual({ ok: false, line: 1 });
-  });
-
-  it("groups consecutive equal places into bands", () => {
-    expect(pointsBands([{ place: 2, points: 5 }, { place: 1, points: 5 }, { place: 4, points: 5 }])).toEqual([
-      { from: 1, to: 2, points: 5 },
-      { from: 4, to: 4, points: 5 },
-    ]);
-  });
-});
 
 describe("tournament status transitions", () => {
   it("lists a rule for every status", () => {
@@ -99,49 +46,34 @@ describe("WIB date-times", () => {
   });
 });
 
-describe("slugs and multipliers", () => {
+describe("slugs", () => {
   it("slugifies names", () => {
     expect(slugify("Kokoh Masyarakat Open #5")).toBe("kokoh-masyarakat-open-5");
     expect(slugify("  Café — Final!! ")).toBe("cafe-final");
   });
-  it("parses multipliers to hundredths", () => {
-    expect(parseMultiplier("")).toBe(100);
-    expect(parseMultiplier("1.5")).toBe(150);
-    expect(parseMultiplier("2,0")).toBe(200);
-    expect(parseMultiplier("0")).toBeNull();
-    expect(parseMultiplier("11")).toBeNull();
-    expect(parseMultiplier("abc")).toBeNull();
-    expect(formatMultiplier(150)).toBe("1.5");
-    expect(formatMultiplier(200)).toBe("2");
-  });
 });
 
 describe("series form", () => {
-  const base = { name: "Series 2027", status: "active", pointsTable: DEFAULT_POINTS_TABLE_TEXT, countingRule: "all", tiebreaker1: "most_wins", tiebreaker2: "best_single_finish" };
-  it("fills the slug and keeps the chosen tiebreakers in order", () => {
+  const base = { name: "Series 2027", status: "active", bestNCount: "5", tiebreaker1: "best_single_finish", tiebreaker2: "most_wins" };
+  it("fills the slug, keeps the chosen tiebreakers in order and counts the best X", () => {
     const r = parseSeriesForm(fd(base));
     expect(r.success).toBe(true);
     if (!r.success) return;
     expect(r.data.slug).toBe("series-2027");
-    expect(r.data.tiebreakers).toEqual(["most_wins", "best_single_finish"]);
-    expect(r.data.participationPoints).toBe(0);
-    expect(r.data.bestNCount).toBeNull();
+    expect(r.data.tiebreakers).toEqual(["best_single_finish", "most_wins"]);
+    expect(r.data).toMatchObject({ countingRule: "best_n", bestNCount: 5 });
   });
-  it("needs a count for best N and refuses repeated tiebreakers", () => {
-    const a = parseSeriesForm(fd({ ...base, countingRule: "best_n" }));
-    expect(a.success).toBe(false);
+  it("needs X, and refuses repeated or retired tiebreakers", () => {
+    const a = parseSeriesForm(fd({ ...base, bestNCount: "" }));
     expect(a.error?.issues[0]?.path).toEqual(["bestNCount"]);
-    const b = parseSeriesForm(fd({ ...base, tiebreaker2: "most_wins" }));
-    expect(b.error?.issues[0]?.message).toBe("tiebreakers");
-  });
-  it("names the bad points line", () => {
-    const r = parseSeriesForm(fd({ ...base, pointsTable: "1 = 100\noops" }));
-    expect(r.error?.issues[0]?.message).toBe("pointsLine:2");
+    expect(parseSeriesForm(fd({ ...base, tiebreaker2: "best_single_finish" })).error?.issues[0]?.message).toBe("tiebreakers");
+    expect(parseSeriesForm(fd({ ...base, tiebreaker2: "most_events_played" })).error?.issues[0]?.message).toBe("tiebreakers");
   });
 });
 
 describe("tournament form", () => {
-  const base = { name: "Open #5", startsAt: "2027-03-01T19:00", pointsMultiplier: "1" };
+  const bonus = { bonus_champion: "150", bonus_runnerUp: "80", bonus_top4: "40", bonus_top8: "15", bonus_top16: "0" };
+  const base = { name: "Open #5", startsAt: "2027-03-01T19:00", ...bonus };
   it("parses a minimal tournament", () => {
     const r = parseTournamentForm(fd({ ...base, entryFeeAmount: "Rp 50.000", isOnline: "on" }));
     expect(r.success).toBe(true);
@@ -152,6 +84,7 @@ describe("tournament form", () => {
     expect(r.data.capacity).toBeNull();
     expect(r.data.seriesId).toBeNull();
     expect(r.data.startsAt.toISOString()).toBe("2027-03-01T12:00:00.000Z");
+    expect(r.data.bonusPoints).toEqual({ champion: 150, runnerUp: 80, top4: 40, top8: 15, top16: 0 });
   });
   it("checks the date order", () => {
     const paths = (v: Record<string, string>) => parseTournamentForm(fd({ ...base, ...v })).error?.issues.map((i) => i.message);
@@ -165,6 +98,7 @@ describe("tournament form", () => {
     expect(msgs({ venueMapUrl: "javascript:alert(1)" })).toContain("url");
     expect(msgs({ capacity: "0" })).toContain("range");
     expect(msgs({ capacity: "ten" })).toContain("number");
-    expect(msgs({ pointsMultiplier: "20" })).toContain("multiplier");
+    expect(msgs({ bonus_top8: "" })).toContain("required");
+    expect(msgs({ bonus_champion: "-5" })).toContain("number");
   });
 });

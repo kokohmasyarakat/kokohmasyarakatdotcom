@@ -1,6 +1,6 @@
-import type { series, tournaments } from "@/db/schema";
-import { formatMultiplier } from "./forms";
-import { DEFAULT_PARTICIPATION_POINTS, DEFAULT_POINTS_TABLE_TEXT, formatPointsTable } from "./points-table";
+import { DEFAULT_BONUS_POINTS, type series, type tournaments } from "@/db/schema";
+import { activeTiebreakers } from "@/lib/leaderboard";
+import { BONUS_KEYS } from "./forms";
 import { toWibLocal } from "./wib";
 
 type SeriesRow = typeof series.$inferSelect;
@@ -11,21 +11,16 @@ const box = (v: boolean) => (v ? "on" : "");
 
 /** The admin series form's starting values, as the strings the inputs hold. */
 export function seriesDefaults(row?: SeriesRow): Record<string, string> {
-  const tb = row?.tiebreakers ?? ["most_wins", "best_single_finish", "most_events_played", "earliest_registration"];
+  const tb = row ? activeTiebreakers(row.tiebreakers) : ["most_wins", "best_single_finish"];
   return {
     name: s(row?.name),
     slug: s(row?.slug),
     description: s(row?.description),
     seasonYear: s(row?.seasonYear ?? new Date().getFullYear() + 1),
     status: row?.status ?? "draft",
-    pointsTable: row ? formatPointsTable(row.pointsTable) : DEFAULT_POINTS_TABLE_TEXT,
-    participationPoints: s(row ? row.participationPoints : DEFAULT_PARTICIPATION_POINTS),
-    countingRule: row?.countingRule ?? "all",
     bestNCount: s(row?.bestNCount),
     tiebreaker1: s(tb[0]),
     tiebreaker2: s(tb[1]),
-    tiebreaker3: s(tb[2]),
-    tiebreaker4: s(tb[3]),
   };
 }
 
@@ -51,6 +46,6 @@ export function tournamentDefaults(row?: TournamentRow, seriesId?: string): Reco
     requiresApproval: box(row?.requiresApproval ?? false),
     entryFeeAmount: s(row?.entryFeeAmount),
     entryFeeNotes: s(row?.entryFeeNotes),
-    pointsMultiplier: formatMultiplier(row?.pointsMultiplier ?? 100),
+    ...Object.fromEntries(BONUS_KEYS.map((k) => [`bonus_${k}`, s((row?.bonusPoints ?? DEFAULT_BONUS_POINTS)[k])])),
   };
 }

@@ -191,21 +191,16 @@
       "descriptionHint": "Markdown is allowed.",
       "seasonYear": "Season year",
       "status": "Status",
-      "pointsTable": "Points table",
-      "pointsTableHint": "One rule per line: \"1 = 100\" or a range like \"5-8 = 35\".",
-      "participation": "Participation points",
-      "participationHint": "Points for players who finish outside the table.",
-      "countingRule": "Which results count",
-      "countAll": "All results",
-      "countBest": "Best N results",
-      "bestN": "N (number of best results)",
+      "bestN": "X: number of best tournaments that count",
       "tiebreakers": "Tiebreakers, in order",
       "tiebreaker": "Tiebreaker {n}",
       "none": "(none)",
       "tournamentsCount": "{count, plural, one {# tournament} other {# tournaments}}",
       "deleteTitle": "Delete series",
       "delete": "Delete series",
-      "deleteWarning": "This permanently removes the series and its leaderboard. Its {count, plural, one {# tournament stays} other {# tournaments stay}}, with entries and results, as standalone tournaments. This cannot be undone."
+      "deleteWarning": "This permanently removes the series and its leaderboard. Its {count, plural, one {# tournament stays} other {# tournaments stay}}, with entries and results, as standalone tournaments. This cannot be undone.",
+      "scoringNote": "Each tournament's score is (5 per win + 2 per loss + 1 per no-show loss + placement bonus) × number of participants. Bonus points are set on each tournament.",
+      "bestNHint": "A player who plays more than X tournaments in this series keeps only their X best scores."
     },
     "tournaments": {
       "listTitle": "Tournaments",
@@ -220,7 +215,7 @@
         "when": "Date and time (WIB)",
         "where": "Venue",
         "entry": "Registration and entry",
-        "points": "Points"
+        "points": "Bonus points"
       },
       "series": "Series",
       "noSeries": "No series (standalone)",
@@ -247,8 +242,6 @@
       "entryFeeHint": "Leave empty if free.",
       "entryFeeNotes": "Payment notes",
       "entryFeeNotesHint": "For example bank transfer details. Shown to players.",
-      "pointsMultiplier": "Points multiplier",
-      "pointsMultiplierHint": "1 for a normal event, 2 for a major worth double.",
       "statusTitle": "Status",
       "statusNow": "Current status: {status}",
       "changeTo": "Change to",
@@ -276,7 +269,15 @@
       "results": "Results",
       "deleteTitle": "Delete tournament",
       "delete": "Delete tournament",
-      "deleteWarning": "This permanently removes the tournament with its {entries, plural, one {# entry} other {# entries}} and {results, plural, one {# result} other {# results}}, and takes those points off the leaderboard. Players are not emailed; cancel the tournament first if they should be told. This cannot be undone."
+      "deleteWarning": "This permanently removes the tournament with its {entries, plural, one {# entry} other {# entries}} and {results, plural, one {# result} other {# results}}, and takes those points off the leaderboard. Players are not emailed; cancel the tournament first if they should be told. This cannot be undone.",
+      "bonusHint": "Bonus points for final placement in this tournament. The score is (5 per win + 2 per loss + 1 per no-show loss + bonus) × number of participants.",
+      "bonus": {
+        "champion": "Champion",
+        "runnerUp": "Runner-up",
+        "top4": "Top 4",
+        "top8": "Top 8",
+        "top16": "Top 16"
+      }
     },
     "saved": "Saved.",
     "save": "Save",
@@ -295,8 +296,6 @@
       "endsBeforeStart": "The end is before the start.",
       "closesBeforeOpens": "Registration closes before it opens.",
       "closesAfterStart": "Registration must close before the tournament starts.",
-      "multiplier": "Enter a number between 0.01 and 10.",
-      "pointsLine": "Line {line} of the points table is not valid.",
       "tiebreakers": "Pick each tiebreaker only once.",
       "transition": "That status change is not allowed.",
       "generic": "Something went wrong. Try again.",
@@ -384,9 +383,9 @@
         "place": "Place",
         "wins": "W",
         "losses": "L",
-        "draws": "D",
         "score": "Score",
-        "points": "Points"
+        "points": "Points",
+        "noShowLosses": "WO"
       },
       "saveDraft": "Save draft",
       "saveAndRecompute": "Save and recompute points",
@@ -394,7 +393,7 @@
       "publishConfirm": "Publish? Points are calculated, the tournament is marked completed and every player gets an email.",
       "publishYes": "Yes, publish",
       "cancel": "Cancel",
-      "recalculate": "Recalculate points with the current points table",
+      "recalculate": "Recalculate points with this tournament's current bonus points",
       "savedDraft": "Draft saved.",
       "savedPublished": "Saved. Points recomputed.",
       "publishedNow": "{count, plural, =0 {Results published.} one {Results published. # player emailed.} other {Results published. # players emailed.}}",
@@ -411,7 +410,7 @@
       },
       "paste": {
         "title": "Paste from a spreadsheet",
-        "hint": "One player per line: display_name, place, wins, losses, draws, score. Comma, semicolon or tab separated; a header line is skipped. Rows fill the grid below; save to keep them.",
+        "hint": "One player per line: display_name, place, wins, losses, wo (no-show losses), score. Comma, semicolon or tab separated; a header line is skipped. Rows fill the grid below; save to keep them.",
         "apply": "Fill the grid",
         "applied": "{count, plural, one {# row filled.} other {# rows filled.}} Check them, then save.",
         "columns": "Line {line}: needs at least a name and a place.",
@@ -581,7 +580,6 @@
     "online": "Online",
     "venueTba": "Venue to be announced",
     "free": "Free",
-    "multiplier": "Points ×{value}",
     "when": "Date and time",
     "ends": "Ends {date}",
     "where": "Venue",
@@ -607,12 +605,13 @@
     "col": {
       "place": "Place",
       "player": "Player",
-      "wld": "W / L / D",
+      "wld": "W / L / WO",
       "score": "Score",
       "points": "Points"
     },
     "cancelledNotice": "This tournament has been cancelled.",
-    "back": "All tournaments"
+    "back": "All tournaments",
+    "bonusLine": "Bonus points: Champion {champion} · Runner-up {runnerUp} · Top 4 {top4} · Top 8 {top8} · Top 16 {top16}"
   },
   "series": {
     "status": {
@@ -625,20 +624,17 @@
     "tournaments": "Tournaments",
     "tournamentsEmpty": "No tournaments announced in this series yet.",
     "pointsTitle": "How points work",
-    "place": "Place {place}: {points} points",
-    "band": "Places {from} to {to}: {points} points each",
-    "participation": "Everyone else who plays: {points} points",
-    "multiplierNote": "Some tournaments are worth more. Their points are multiplied, for example ×2 for a major.",
-    "countAll": "Every result counts toward the total.",
-    "countBest": "Only each player's best {count} results count toward the total.",
+    "countAll": "Every tournament's score counts toward the total.",
+    "countBest": "Only each player's best {count} tournament scores count toward the total.",
     "tiebreakTitle": "When players have the same total, the higher rank goes to:",
     "tiebreakers": {
-      "most_wins": "most tournament wins",
-      "best_single_finish": "best single finish",
-      "most_events_played": "most tournaments played",
-      "earliest_registration": "earliest registration"
+      "most_wins": "most 1st places",
+      "best_single_finish": "best single finish"
     },
-    "leaderboard": "Leaderboard"
+    "leaderboard": "Leaderboard",
+    "matchScore": "Match score: 5 points for each win, 2 for each loss and 1 for each no-show loss (WO).",
+    "bonusNote": "Bonus points for final placement (Champion, Runner-up, Top 4, Top 8, Top 16) are set for each tournament and shown on its page.",
+    "formula": "A tournament's score is (match score + bonus points) × number of participants."
   },
   "entry": {
     "status": {
@@ -744,7 +740,7 @@
     "noHistory": "No published results yet.",
     "tournament": "Tournament",
     "place": "Place",
-    "wld": "W / L / D",
+    "wld": "W / L / WO",
     "pointsCol": "Points"
   },
   "og": {
@@ -780,7 +776,7 @@
       },
       "points": {
         "q": "How are leaderboard points counted?",
-        "a": "Each tournament awards points by final place, following the series points table. Other players who took part get participation points, and some bigger tournaments are worth more. Each series page has the details."
+        "a": "Each tournament's score is your match score (5 points per win, 2 per loss, 1 per no-show loss) plus a bonus for your final placement, multiplied by the number of participants. In a series, only your best X tournament scores count. Each series page has the details."
       },
       "results": {
         "q": "When are results and the leaderboard updated?",

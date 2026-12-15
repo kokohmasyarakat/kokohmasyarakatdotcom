@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, Select, Textarea } from "@/components/ui/controls";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
+import { BONUS_KEYS } from "@/lib/domain/forms";
 import { FormStatus, Section, useAdminError } from "./form-bits";
 
 export type TournamentDefaults = Record<string, string>;
@@ -109,9 +110,14 @@ export function TournamentForm({
       </Section>
 
       <Section title={t("sections.points")}>
-        <Field label={t("pointsMultiplier")} hint={t("pointsMultiplierHint")} error={e("pointsMultiplier")}>
-          <Input name="pointsMultiplier" inputMode="decimal" className="max-w-32" defaultValue={v("pointsMultiplier") || "1"} />
-        </Field>
+        <p className="text-sm text-muted-foreground">{t("bonusHint")}</p>
+        <div className="grid gap-4 sm:grid-cols-5">
+          {BONUS_KEYS.map((k) => (
+            <Field key={k} label={t(`bonus.${k}`)} error={e(`bonus_${k}`)}>
+              <Input name={`bonus_${k}`} inputMode="numeric" defaultValue={v(`bonus_${k}`)} />
+            </Field>
+          ))}
+        </div>
       </Section>
 
       <Button type="submit" disabled={pending}>{id ? ta("save") : ta("create")}</Button>

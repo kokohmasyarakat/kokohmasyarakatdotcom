@@ -93,9 +93,9 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={t.status} />
           {seriesName && seriesSlug && <Link href={`/series/${seriesSlug}`} className="text-sm text-muted-foreground hover:underline">{seriesName}</Link>}
-          {t.pointsMultiplier !== 100 && <span className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand">{tr("multiplier", { value: t.pointsMultiplier / 100 })}</span>}
         </div>
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{t.name}</h1>
+        <p className="text-sm text-muted-foreground">{tr("bonusLine", t.bonusPoints)}</p>
         {t.status === "cancelled" && <p role="status" className="rounded-lg border border-danger/30 bg-danger/5 p-3 text-danger">{tr("cancelledNotice")}</p>}
       </header>
 
@@ -135,7 +135,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                         <tr key={s.displayName}>
                           <td className="px-5 py-2 font-semibold tabular-nums sm:px-6">{s.place}</td>
                           <td className="px-3 py-2"><PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} /></td>
-                          <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.draws].map((n) => n ?? "-").join(" / ")}</td>
+                          <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
                           <td className="px-3 py-2 text-right tabular-nums">{s.score ?? "-"}</td>
                           <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{s.pointsAwarded ?? "-"}</td>
                         </tr>

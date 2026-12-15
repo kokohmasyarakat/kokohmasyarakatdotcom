@@ -1,6 +1,6 @@
 import "server-only";
 import { and, eq, isNotNull, ne, sql } from "drizzle-orm";
-import { registrations, results, series, tournaments, users } from "@/db/schema";
+import { results, series, tournaments, users } from "@/db/schema";
 import { getEnv } from "@/lib/env";
 import { computeLeaderboard, type Standing } from "@/lib/leaderboard";
 import { getDb } from "@/lib/queries";
@@ -36,7 +36,6 @@ async function computeFromDb(seriesId: string): Promise<LeaderboardRow[]> {
       startsAt: tournaments.startsAt,
       place: results.place,
       pointsAwarded: results.pointsAwarded,
-      registeredAt: registrations.createdAt,
       displayName: users.displayName,
       image: users.image,
       city: users.city,
@@ -45,10 +44,9 @@ async function computeFromDb(seriesId: string): Promise<LeaderboardRow[]> {
     .from(results)
     .innerJoin(tournaments, eq(tournaments.id, results.tournamentId))
     .innerJoin(users, eq(users.id, results.userId))
-    .leftJoin(registrations, and(eq(registrations.tournamentId, results.tournamentId), eq(registrations.userId, results.userId)))
     .where(and(eq(tournaments.seriesId, seriesId), isNotNull(tournaments.resultsPublishedAt), ne(tournaments.status, "cancelled"), isNotNull(results.pointsAwarded)));
   const standings = computeLeaderboard(
-    rows.map((r) => ({ userId: r.userId, tournamentId: r.tournamentId, startsAt: r.startsAt.getTime(), place: r.place, pointsAwarded: r.pointsAwarded ?? 0, registeredAt: r.registeredAt?.getTime() ?? null })),
+    rows.map((r) => ({ userId: r.userId, tournamentId: r.tournamentId, startsAt: r.startsAt.getTime(), place: r.place, pointsAwarded: r.pointsAwarded ?? 0 })),
     { countingRule: s.countingRule, bestNCount: s.bestNCount, tiebreakers: s.tiebreakers },
   );
   const info = new Map(rows.map((r) => [r.userId, r]));

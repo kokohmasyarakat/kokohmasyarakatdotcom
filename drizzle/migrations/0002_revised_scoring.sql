@@ -1,0 +1,2 @@
+ALTER TABLE `results` ADD `no_show_losses` integer;--> statement-breakpoint
+ALTER TABLE `tournaments` ADD `bonus_points` text DEFAULT '{"champion":150,"runnerUp":80,"top4":40,"top8":15,"top16":0}' NOT NULL;
