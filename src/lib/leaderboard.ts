@@ -51,6 +51,14 @@ export const resultBonus = (r: Pick<MatchRecord, "place" | "placement">, bonus: 
   r.placement ? bonusOfPlacement(r.placement, bonus) : bonusFor(r.place, bonus);
 
 /**
+ * The bonus inside a stored final score, so the Bonus column always agrees with the score shown
+ * next to it even after the tournament's bonus table is edited without recalculating.
+ */
+export function storedBonus(r: Pick<MatchRecord, "wins" | "losses" | "noShowLosses"> & { pointsAwarded: number | null }, participants: number) {
+  return r.pointsAwarded == null || participants === 0 ? null : r.pointsAwarded / participants - matchScore(r);
+}
+
+/**
  * One player's final score for one tournament:
  * (5 x wins + 2 x losses + 1 x no-show losses + placement bonus) x number of participants.
  */
@@ -83,6 +91,8 @@ export type ResultInput = {
   tournamentId: string;
   startsAt: number;
   place: number;
+  /** The picked placement; older rows without one fall back to the band of their place. */
+  placement?: Placement | null;
   pointsAwarded: number;
 };
 
@@ -93,7 +103,8 @@ export type Standing = {
   total: number;
   eventsPlayed: number;
   firstPlaces: number;
-  bestFinish: number;
+  /** The best placement band reached in any tournament of the series. */
+  bestFinish: Placement;
   /** Positive = moved up since before the most recent tournament; null = new on the board. */
   rankChange: number | null;
 };
@@ -111,7 +122,7 @@ function aggregate(rows: ResultInput[], rules: SeriesRules): Agg[] {
       total: counted.reduce((s, p) => s + p, 0),
       eventsPlayed: rs.length,
       firstPlaces: rs.filter((r) => r.place === 1).length,
-      bestFinish: Math.min(...rs.map((r) => r.place)),
+      bestFinish: PLACEMENTS[Math.min(...rs.map((r) => PLACEMENTS.indexOf(r.placement ?? placementFromPlace(r.place))))]!,
     };
   });
 }
@@ -120,7 +131,7 @@ function aggregate(rows: ResultInput[], rules: SeriesRules): Agg[] {
 function compare(a: Agg, b: Agg, tiebreakers: Tiebreaker[]): number {
   if (a.total !== b.total) return b.total - a.total;
   for (const t of activeTiebreakers(tiebreakers)) {
-    const d = t === "most_wins" ? b.firstPlaces - a.firstPlaces : a.bestFinish - b.bestFinish;
+    const d = t === "most_wins" ? b.firstPlaces - a.firstPlaces : PLACEMENTS.indexOf(a.bestFinish) - PLACEMENTS.indexOf(b.bestFinish);
     if (d !== 0) return d;
   }
   return 0;

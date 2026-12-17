@@ -807,7 +807,7 @@
     "events": "Events",
     "wins": "Wins",
     "best": "Best",
-    "points": "Points",
+    "points": "Total score",
     "change": "Change",
     "up": "Up",
     "down": "Down",
@@ -822,13 +822,14 @@
     "best": "Best finish",
     "standings": "Series standings",
     "rankOf": "Rank {rank} of {size}",
-    "points": "{points} pts",
+    "points": "{points} total score",
     "history": "Tournament history",
     "noHistory": "No published results yet.",
     "tournament": "Tournament",
-    "place": "Place",
+    "place": "Placement",
     "wld": "W / L / WO",
-    "pointsCol": "Points"
+    "pointsCol": "Final score",
+    "fieldOf": "{count} players"
   },
   "og": {
     "siteKicker": "Tournament series",
@@ -885,6 +886,6 @@
     "top4": "Top 4",
     "top8": "Top 8",
     "top16": "Top 16",
-    "none": "No placement"
+    "none": "Participant"
   }
 }

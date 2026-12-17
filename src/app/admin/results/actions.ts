@@ -116,7 +116,7 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
     rows.map(async (r) => {
       const u = recipients.find((x) => x.id === r.userId);
       if (!u || u.deletedAt || u.email.endsWith(".invalid")) return;
-      await sendEmail(env, resultsPublishedMessage(u.email, ref, { place: r.place, points: points.get(r.id)! }));
+      await sendEmail(env, resultsPublishedMessage(u.email, ref, { placement: r.placement ?? placementFromPlace(r.place), points: points.get(r.id)! }));
       emailed++;
     }),
   );

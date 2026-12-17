@@ -35,6 +35,7 @@ async function computeFromDb(seriesId: string): Promise<LeaderboardRow[]> {
       tournamentId: results.tournamentId,
       startsAt: tournaments.startsAt,
       place: results.place,
+      placement: results.placement,
       pointsAwarded: results.pointsAwarded,
       displayName: users.displayName,
       image: users.image,
@@ -46,7 +47,7 @@ async function computeFromDb(seriesId: string): Promise<LeaderboardRow[]> {
     .innerJoin(users, eq(users.id, results.userId))
     .where(and(eq(tournaments.seriesId, seriesId), isNotNull(tournaments.resultsPublishedAt), ne(tournaments.status, "cancelled"), isNotNull(results.pointsAwarded)));
   const standings = computeLeaderboard(
-    rows.map((r) => ({ userId: r.userId, tournamentId: r.tournamentId, startsAt: r.startsAt.getTime(), place: r.place, pointsAwarded: r.pointsAwarded ?? 0 })),
+    rows.map((r) => ({ userId: r.userId, tournamentId: r.tournamentId, startsAt: r.startsAt.getTime(), place: r.place, placement: r.placement, pointsAwarded: r.pointsAwarded ?? 0 })),
     { countingRule: s.countingRule, bestNCount: s.bestNCount, tiebreakers: s.tiebreakers },
   );
   const info = new Map(rows.map((r) => [r.userId, r]));
@@ -59,7 +60,8 @@ async function computeFromDb(seriesId: string): Promise<LeaderboardRow[]> {
 /** Series leaderboard, cached in KV per version (BRIEF 5.5). Profile changes show within the TTL. */
 export async function getLeaderboard(seriesId: string): Promise<LeaderboardRow[]> {
   const env = await getEnv();
-  const key = `leaderboard:${seriesId}:v${await leaderboardVersion(seriesId)}`;
+  // "b2": bestFinish became a placement band, so rows cached before that are not reused.
+  const key = `leaderboard:b2:${seriesId}:v${await leaderboardVersion(seriesId)}`;
   const cached = env.CACHE ? await env.CACHE.get<LeaderboardRow[]>(key, "json").catch(() => null) : null;
   if (cached) return cached;
   const fresh = await computeFromDb(seriesId);

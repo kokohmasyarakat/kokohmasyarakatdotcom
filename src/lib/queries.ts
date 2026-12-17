@@ -229,6 +229,7 @@ export async function playerHistory(userId: string) {
       seriesSlug: series.slug,
       seriesStatus: series.status,
       place: results.place,
+      placement: results.placement,
       wins: results.wins,
       losses: results.losses,
       noShowLosses: results.noShowLosses,

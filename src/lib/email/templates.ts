@@ -1,3 +1,4 @@
+import type { Placement } from "@/db/schema";
 import type { Locale } from "@/lib/format";
 import type { EmailMessage } from "./send";
 
@@ -138,11 +139,21 @@ export function entryMessage(
 }
 
 /** Sent to every player in the results when they are first published. */
-export function resultsPublishedMessage(to: string, t: TournamentRef, r: { place: number; points: number }): EmailMessage {
+const PLACEMENT_COPY: Record<Placement, { id: string; en: string }> = {
+  champion: { id: "Kamu juara 1", en: "You are the champion" },
+  runnerUp: { id: "Kamu juara 2", en: "You finished runner-up" },
+  top4: { id: "Kamu masuk Top 4", en: "You made the Top 4" },
+  top8: { id: "Kamu masuk Top 8", en: "You made the Top 8" },
+  top16: { id: "Kamu masuk Top 16", en: "You made the Top 16" },
+  none: { id: "Terima kasih sudah bermain", en: "Thanks for playing" },
+};
+
+export function resultsPublishedMessage(to: string, t: TournamentRef, r: { placement: Placement; points: number }): EmailMessage {
+  const p = PLACEMENT_COPY[r.placement];
   return bilingual(
     to,
-    { title: `Hasil: ${t.name}`, lines: [`Hasil ${t.name} sudah diumumkan. Kamu finis di posisi ${r.place} dan mendapat ${r.points} poin.`, "Lihat hasil lengkap dan klasemen seri di situs."] },
-    { title: `Results: ${t.name}`, lines: [`The results of ${t.name} are out. You finished in place ${r.place} and earned ${r.points} points.`, "See the full results and the series leaderboard on the site."] },
+    { title: `Hasil: ${t.name}`, lines: [`Hasil ${t.name} sudah diumumkan. ${p.id}, dengan skor akhir ${r.points}.`, "Lihat hasil lengkap dan klasemen seri di situs."] },
+    { title: `Results: ${t.name}`, lines: [`The results of ${t.name} are out. ${p.en}, with a final score of ${r.points}.`, "See the full results and the series leaderboard on the site."] },
     { id: "Lihat hasil", en: "View results", url: t.url },
   );
 }

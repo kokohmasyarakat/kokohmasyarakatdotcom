@@ -28,6 +28,7 @@ function Change({ value, labels }: { value: number | null; labels: { up: string;
 /** Series leaderboard (BRIEF 5.5): rank, player, events, wins (1st places), best finish, points, rank change. */
 export async function LeaderboardTable({ rows, limit, compact, highlight }: { rows: LeaderboardRow[]; limit?: number; compact?: boolean; highlight?: string }) {
   const t = await getTranslations("leaderboard");
+  const tp = await getTranslations("placement");
   if (rows.length === 0) return <EmptyState>{t("empty")}</EmptyState>;
   const shown = limit ? rows.slice(0, limit) : rows;
   const labels = { up: t("up"), down: t("down"), new: t("new") };
@@ -63,7 +64,7 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
               </td>
               {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.eventsPlayed}</td>}
               {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.firstPlaces}</td>}
-              {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.bestFinish}</td>}
+              {!compact && <td className="whitespace-nowrap px-2 py-2 text-right">{tp(r.bestFinish)}</td>}
               <td className="px-2 py-2 text-right font-bold tabular-nums">{r.total}</td>
               <td className="px-5 py-2 text-right sm:px-6"><Change value={r.rankChange} labels={labels} /></td>
             </tr>

@@ -18,7 +18,7 @@ import { getSession } from "@/lib/session";
 import { breadcrumbLd, JsonLd, sportsEventLd } from "@/lib/json-ld";
 import { pageMetadata, plainText } from "@/lib/seo";
 import type { tournaments } from "@/db/schema";
-import { placementFromPlace, resultBonus } from "@/lib/leaderboard";
+import { placementFromPlace, resultBonus, storedBonus } from "@/lib/leaderboard";
 
 type Tournament = typeof tournaments.$inferSelect;
 
@@ -139,7 +139,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                           <td className="whitespace-nowrap px-5 py-2 font-semibold sm:px-6">{tp(s.placement ?? placementFromPlace(s.place))}</td>
                           <td className="px-3 py-2"><PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} /></td>
                           <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
-                          <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{resultBonus(s, t.bonusPoints)}</td>
+                          <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{storedBonus(s, standings.length) ?? resultBonus(s, t.bonusPoints)}</td>
                           <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{s.pointsAwarded ?? "-"}</td>
                         </tr>
                       ))}

@@ -807,7 +807,7 @@
     "events": "Turnamen",
     "wins": "Juara",
     "best": "Terbaik",
-    "points": "Poin",
+    "points": "Skor total",
     "change": "Perubahan",
     "up": "Naik",
     "down": "Turun",
@@ -822,13 +822,14 @@
     "best": "Finis terbaik",
     "standings": "Klasemen seri",
     "rankOf": "Peringkat {rank} dari {size}",
-    "points": "{points} poin",
+    "points": "Skor total {points}",
     "history": "Riwayat turnamen",
     "noHistory": "Belum ada hasil yang diumumkan.",
     "tournament": "Turnamen",
-    "place": "Posisi",
+    "place": "Peringkat",
     "wld": "M / K / WO",
-    "pointsCol": "Poin"
+    "pointsCol": "Skor akhir",
+    "fieldOf": "{count} pemain"
   },
   "og": {
     "siteKicker": "Seri turnamen",
@@ -885,6 +886,6 @@
     "top4": "Top 4",
     "top8": "Top 8",
     "top16": "Top 16",
-    "none": "Tanpa peringkat"
+    "none": "Peserta"
   }
 }

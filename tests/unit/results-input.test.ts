@@ -2,7 +2,7 @@ import { deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_BONUS_POINTS } from "@/db/schema";
 import { checkResults, parsePlacement, parseResultsTable, splitDelimited } from "@/lib/domain/results-input";
-import { placeOfPlacement, pointsFor } from "@/lib/leaderboard";
+import { computeLeaderboard, placeOfPlacement, pointsFor, storedBonus } from "@/lib/leaderboard";
 import { readXlsxRows } from "@/lib/xlsx";
 
 const players = [
@@ -60,6 +60,18 @@ describe("placement points", () => {
     expect(all.map((p) => placeOfPlacement(p, all))).toEqual([1, 2, 3, 3, 5]);
     // (5×3 + 2×2 + 1×0 + 40) × 5 players
     expect(pointsFor({ place: 3, placement: "top4", wins: 3, losses: 2, noShowLosses: 0 }, DEFAULT_BONUS_POINTS, 5)).toBe(295);
+  });
+});
+
+describe("stored scores", () => {
+  it("reads the bonus back out of a stored final score", () => {
+    expect(storedBonus({ wins: 4, losses: 1, noShowLosses: null, pointsAwarded: (20 + 2 + 80) * 29 }, 29)).toBe(80);
+    expect(storedBonus({ wins: 1, losses: 0, noShowLosses: 0, pointsAwarded: null }, 29)).toBeNull();
+  });
+  it("ranks the best single finish by placement band", () => {
+    const row = (userId: string, placement: "top4" | "top8" | "none", place: number) => ({ userId, tournamentId: "t", startsAt: 0, place, placement, pointsAwarded: 100 });
+    const board = computeLeaderboard([row("a", "top8", 5), row("b", "top4", 3), row("c", "none", 9)], { countingRule: "all", bestNCount: null, tiebreakers: ["best_single_finish"] });
+    expect(board.map((s) => [s.userId, s.bestFinish, s.rank])).toEqual([["b", "top4", 1], ["a", "top8", 2], ["c", "none", 3]]);
   });
 });
 

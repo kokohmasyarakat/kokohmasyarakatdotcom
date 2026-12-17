@@ -29,6 +29,13 @@
       "when": 1797461338002,
       "tag": "0003_sponsors_placement_season",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797476451604,
+      "tag": "0004_fix_top16_and_tiebreakers",
+      "breakpoints": true
     }
   ]
 }
