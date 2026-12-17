@@ -22,7 +22,7 @@ export function AdminNav({ labels }: { labels: { dashboard: string; series: stri
           key={i.href}
           href={i.href}
           aria-current={i.active ? "page" : undefined}
-          className={cn("min-h-9 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium", i.active ? "bg-foreground text-white" : "hover:bg-muted")}
+          className={cn("min-h-9 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium", i.active ? "bg-brand text-white" : "hover:bg-muted")}
         >
           {i.label}
         </Link>

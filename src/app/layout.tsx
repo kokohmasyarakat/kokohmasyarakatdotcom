@@ -2,13 +2,18 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Anton, Barlow_Condensed, Inter } from "next/font/google";
+import { ViewTransition, type ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { VerifyBanner } from "@/components/verify-banner";
 import { getEnv } from "@/lib/env";
 import { SITE_ALT_LOCALE, SITE_LOCALE, SITE_NAME } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import "./globals.css";
+
+const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
+const barlow = Barlow_Condensed({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-barlow", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -32,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#b91c1c" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07080c" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale();
@@ -41,15 +46,15 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const env = await getEnv();
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={`${anton.variable} ${barlow.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <SiteHeader />
           {session && !session.user.emailVerified && <VerifyBanner email={session.user.email} />}
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
-          <footer className="border-t border-border bg-surface">
-            <div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
-              <span>© {new Date().getFullYear()} Kokoh Masyarakat</span>
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8"><ViewTransition>{children}</ViewTransition></main>
+          <footer className="border-t border-border bg-surface/60">
+            <div className="mx-auto flex max-w-6xl items-center flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
+              <span className="font-cond font-semibold uppercase">© {new Date().getFullYear()} Kokoh <span className="text-brand-hover">Masyarakat</span></span>
               <Link href="/rules" className="hover:underline">{t("rules")}</Link>
               <Link href="/privacy" className="hover:underline">{t("privacy")}</Link>
               <Link href="/terms" className="hover:underline">{t("terms")}</Link>

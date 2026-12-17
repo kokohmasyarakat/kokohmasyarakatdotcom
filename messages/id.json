@@ -57,7 +57,18 @@
     "partners": "Partner",
     "leaguePlayed": "Selesai dimainkan",
     "leagueBestOf": "{count} turnamen terbaik setiap pemain yang dihitung.",
-    "pts": "{points} poin"
+    "pts": "{points} poin",
+    "live": "Live",
+    "startsIn": "Mulai dalam",
+    "days": "Hari",
+    "hours": "Jam",
+    "minutes": "Menit",
+    "seconds": "Detik",
+    "champion": "Juara",
+    "leader": "{name} memimpin dengan {points} poin",
+    "resultLine": "{tournament}: {name} juara",
+    "openLine": "Pendaftaran dibuka: {tournament}",
+    "stageTitle": "3 besar liga"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",

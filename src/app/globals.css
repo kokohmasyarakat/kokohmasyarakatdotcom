@@ -1,31 +1,179 @@
 @import "tailwindcss";
 
-/* Brand theme: change these values to restyle the whole site (BRIEF 14.8). */
+/* Brand theme: change these values to restyle the whole site (BRIEF 14.8). "Arena" broadcast look. */
 @theme {
-  --color-brand: #b91c1c;
-  --color-brand-hover: #991b1b;
+  --color-brand: #e11d2e;
+  --color-brand-hover: #ff4255;
   --color-brand-foreground: #ffffff;
-  --color-surface: #ffffff;
-  --color-muted: #f5f5f4;
-  --color-muted-foreground: #57534e;
-  --color-border: #e7e5e4;
-  --color-foreground: #1c1917;
-  --color-danger: #b91c1c;
-  --color-success: #15803d;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --radius-card: 0.75rem;
+  --color-surface: #10121a;
+  --color-muted: #181b26;
+  --color-muted-foreground: #9aa1b5;
+  --color-border: #272b3a;
+  --color-foreground: #f3f4f8;
+  --color-danger: #ff4255;
+  --color-success: #22c55e;
+  --color-arena: #07080c;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-anton), Impact, "Arial Narrow", sans-serif;
+  --font-cond: var(--font-barlow), "Arial Narrow", ui-sans-serif, sans-serif;
+  --radius-card: 0.5rem;
 }
 
 html {
-  color-scheme: light;
+  color-scheme: dark;
 }
 body {
-  background: var(--color-muted);
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgb(225 29 46 / 0.16), transparent 60%),
+    radial-gradient(900px 400px at -10% 30%, rgb(80 90 255 / 0.06), transparent 60%),
+    var(--color-arena);
+  background-attachment: fixed;
   color: var(--color-foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 :focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--color-brand-hover);
   outline-offset: 2px;
+}
+::selection {
+  background: var(--color-brand);
+  color: #fff;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+@utility font-cond {
+  font-family: var(--font-cond);
+  letter-spacing: 0.04em;
+}
+/* Full-width band inside the centred main column. */
+@utility bleed {
+  margin-inline: calc(50% - 50vw);
+}
+/* Angled broadcast panel. */
+@utility skew-panel {
+  clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+}
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-brand-hover);
+}
+
+/* Gold, silver and bronze with a moving shine. */
+.metal-1, .metal-2, .metal-3 {
+  background-size: 250% 100%;
+  animation: metal-shine 4s linear infinite;
+  color: #0b0b0b;
+}
+.metal-1 { background-image: linear-gradient(110deg, #b8860b 0%, #ffe27a 25%, #fff6c9 32%, #e8b420 45%, #b8860b 60%, #ffe27a 85%, #b8860b 100%); }
+.metal-2 { background-image: linear-gradient(110deg, #8e96a3 0%, #e7ebf1 25%, #ffffff 32%, #b9c0cb 45%, #8e96a3 60%, #e7ebf1 85%, #8e96a3 100%); }
+.metal-3 { background-image: linear-gradient(110deg, #8a4a1f 0%, #e7a065 25%, #ffd2a8 32%, #c06a2f 45%, #8a4a1f 60%, #e7a065 85%, #8a4a1f 100%); }
+@keyframes metal-shine {
+  to { background-position: -250% 0; }
+}
+
+/* LIVE ticker. */
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+.live-dot {
+  animation: live-pulse 1.4s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  50% { opacity: 0.25; }
+}
+
+/* 3D stage: spinning logo, podium cards, moving grid floor. */
+.stage {
+  perspective: 1100px;
+}
+.stage-scene {
+  transform-style: preserve-3d;
+  transform: rotateX(calc(8deg + var(--ry, 0deg))) rotateY(var(--rx, 0deg));
+  transition: transform 0.25s ease-out;
+}
+.stage-floor {
+  background-image:
+    linear-gradient(rgb(255 66 85 / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 66 85 / 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: rotateX(78deg);
+  transform-origin: 50% 0;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+  animation: floor-run 2.2s linear infinite;
+}
+@keyframes floor-run {
+  to { background-position: 0 48px; }
+}
+.stage-logo {
+  animation: logo-spin 9s linear infinite;
+  transform-style: preserve-3d;
+}
+@keyframes logo-spin {
+  to { transform: rotateY(360deg); }
+}
+.stage-card {
+  animation: card-float 5s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes card-float {
+  50% { translate: 0 -10px; }
+}
+.sheen {
+  background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.18) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: sheen 3.6s ease-in-out infinite;
+}
+@keyframes sheen {
+  from { background-position: 150% 0; }
+  to { background-position: -100% 0; }
+}
+
+/* Podium bars on result cards grow in. */
+.podium-bar {
+  transform-origin: bottom;
+  animation: bar-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--delay, 0s);
+}
+@keyframes bar-grow {
+  from { transform: scaleY(0); }
+}
+
+/* Sections rise in as they scroll into view (no script; browsers without support just show them). */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+  @keyframes reveal {
+    from { opacity: 0; translate: 0 40px; }
+  }
+}
+
+::view-transition-old(root) {
+  animation: 0.18s ease-in both vt-out;
+}
+::view-transition-new(root) {
+  animation: 0.28s ease-out both vt-in;
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(12px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .stage-scene { transform: rotateX(8deg); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }

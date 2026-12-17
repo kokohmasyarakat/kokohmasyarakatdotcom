@@ -19,6 +19,7 @@ import { breadcrumbLd, JsonLd, sportsEventLd } from "@/lib/json-ld";
 import { pageMetadata, plainText } from "@/lib/seo";
 import type { tournaments } from "@/db/schema";
 import { placementFromPlace, resultBonus, storedBonus } from "@/lib/leaderboard";
+import { cn } from "@/lib/utils";
 
 type Tournament = typeof tournaments.$inferSelect;
 
@@ -95,9 +96,9 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={t.status} />
           {seriesName && seriesSlug && <Link href={`/series/${seriesSlug}`} className="text-sm text-muted-foreground hover:underline">{seriesName}</Link>}
-          {t.format && <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">{t.format}</span>}
+          {t.format && <span className="skew-panel bg-white/10 px-3 py-0.5 font-cond text-xs font-bold uppercase tracking-wider">{t.format}</span>}
         </div>
-        <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{t.name}</h1>
+        <h1 className="font-display text-4xl leading-[0.95] sm:text-6xl">{t.name}</h1>
         <p className="text-sm text-muted-foreground">{tr("bonusLine", t.bonusPoints)}</p>
         {t.status === "cancelled" && <p role="status" className="rounded-lg border border-danger/30 bg-danger/5 p-3 text-danger">{tr("cancelledNotice")}</p>}
       </header>
@@ -123,26 +124,34 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                 <EmptyState>{tr("resultsPending")}</EmptyState>
               ) : (
                 <div className="-mx-5 overflow-x-auto sm:-mx-6">
-                  <table className="w-full min-w-[480px] text-left text-sm">
-                    <thead className="border-y border-border bg-muted text-xs uppercase text-muted-foreground">
+                  <table className="w-full text-left text-sm sm:min-w-[480px]">
+                    <thead className="border-y border-border bg-white/[0.04] font-cond text-xs uppercase tracking-wider text-muted-foreground">
                       <tr>
                         <th scope="col" className="px-5 py-2 sm:px-6">{tr("col.placement")}</th>
                         <th scope="col" className="px-3 py-2">{tr("col.player")}</th>
-                        <th scope="col" className="px-3 py-2 text-center">{tr("col.wld")}</th>
-                        <th scope="col" className="px-3 py-2 text-right">{tr("col.bonus")}</th>
+                        <th scope="col" className="hidden px-3 py-2 text-center sm:table-cell">{tr("col.wld")}</th>
+                        <th scope="col" className="hidden px-3 py-2 text-right sm:table-cell">{tr("col.bonus")}</th>
                         <th scope="col" className="px-5 py-2 text-right sm:px-6">{tr("col.finalScore")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
-                      {standings.map((s) => (
-                        <tr key={s.displayName}>
-                          <td className="whitespace-nowrap px-5 py-2 font-semibold sm:px-6">{tp(s.placement ?? placementFromPlace(s.place))}</td>
-                          <td className="px-3 py-2"><PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} /></td>
-                          <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
-                          <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{storedBonus(s, standings.length) ?? resultBonus(s, t.bonusPoints)}</td>
-                          <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{s.pointsAwarded ?? "-"}</td>
+                      {standings.map((s) => {
+                        const wld = [s.wins, s.losses, s.noShowLosses].map((n) => n ?? "-").join(" / ");
+                        const bonus = storedBonus(s, standings.length) ?? resultBonus(s, t.bonusPoints);
+                        return (
+                        <tr key={s.displayName} className={cn("transition-colors hover:bg-white/[0.03]", s.place != null && s.place <= 3 && "bg-[linear-gradient(90deg,rgb(225_29_46/0.12),transparent_60%)]")}>
+                          <td className="whitespace-nowrap px-5 py-2.5 sm:px-6"><span className={cn("inline-block -skew-x-12 rounded-sm px-2 py-0.5 font-cond text-xs font-bold uppercase tracking-wider", s.place != null && s.place <= 3 ? `metal-${s.place}` : "bg-white/10")}>{tp(s.placement ?? placementFromPlace(s.place))}</span></td>
+                          <td className="px-3 py-2">
+                            <PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} />
+                            {/* Phones fold W / L / WO and bonus under the name so the final score always fits. */}
+                            <span className="block text-xs tabular-nums text-muted-foreground sm:hidden">{tr("col.wld")} {wld} · {tr("col.bonus")} {bonus}</span>
+                          </td>
+                          <td className="hidden px-3 py-2 text-center tabular-nums text-muted-foreground sm:table-cell">{wld}</td>
+                          <td className="hidden px-3 py-2 text-right tabular-nums text-muted-foreground sm:table-cell">{bonus}</td>
+                          <td className="px-5 py-2 text-right font-cond text-lg font-bold tabular-nums sm:px-6">{s.pointsAwarded?.toLocaleString("en-US") ?? "-"}</td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

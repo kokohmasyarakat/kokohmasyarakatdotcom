@@ -12,12 +12,12 @@ export async function SiteHeader() {
   const user = session?.user;
 
   return (
-    <header className="border-b border-border bg-surface">
-      <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-        <Link href="/" className="mr-auto flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg">
+    <header className="sticky top-0 z-30 border-b border-border bg-arena/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+        <Link href="/" className="mr-auto flex min-w-0 items-center gap-2 font-display text-base sm:gap-2.5 sm:text-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo-kokoh.png" alt="" width={36} height={45} className="h-11 w-auto" />
-          <span>Kokoh <span className="text-brand">Masyarakat</span></span>
+          <img src="/logo-kokoh.png" alt="" width={36} height={45} className="h-11 w-auto invert sm:h-12" />
+          <span className="leading-none">Kokoh <span className="text-brand-hover max-[400px]:sr-only">Masyarakat</span></span>
         </Link>
         <nav aria-label="Main" className="hidden gap-1 sm:flex">
           <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("home")}</Link>
@@ -58,7 +58,7 @@ export async function SiteHeader() {
           </div>
         )}
       </div>
-      <nav aria-label="Main" className="mx-auto flex max-w-5xl gap-1 overflow-x-auto px-2 pb-2 sm:hidden">
+      <nav aria-label="Main" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-2 pb-2 sm:hidden">
         <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("home")}</Link>
         <Link href="/tournaments" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("tournaments")}</Link>
         <Link href="/about" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("about")}</Link>

@@ -21,7 +21,7 @@ export function LocaleSwitch() {
           aria-pressed={locale === l}
           disabled={pending}
           onClick={() => start(async () => { await setLocale(l); router.refresh(); })}
-          className={cn("min-h-9 min-w-9 px-2 uppercase first:rounded-l-lg last:rounded-r-lg", locale === l ? "bg-foreground text-white" : "hover:bg-muted")}
+          className={cn("min-h-9 min-w-9 px-2 uppercase first:rounded-l-lg last:rounded-r-lg", locale === l ? "bg-brand text-white" : "hover:bg-muted")}
         >
           {l}
         </button>

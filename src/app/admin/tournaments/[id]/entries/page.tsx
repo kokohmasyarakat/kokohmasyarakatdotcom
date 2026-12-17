@@ -76,7 +76,7 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
       <Card className="space-y-4">
         <div className="flex flex-wrap gap-1.5">
           {FILTERS.map((f) => (
-            <Link key={f} href={href(f)} className={cn("rounded-full px-3 py-1 text-sm", f === filter ? "bg-foreground text-background" : "bg-muted hover:bg-border")}>
+            <Link key={f} href={href(f)} className={cn("rounded-full px-3 py-1 text-sm", f === filter ? "bg-brand text-white" : "bg-muted hover:bg-border")}>
               {f === "active" || f === "all" ? tr(`filters.${f}`) : ts(f)}
             </Link>
           ))}

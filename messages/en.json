@@ -57,7 +57,18 @@
     "partners": "Partners",
     "leaguePlayed": "Played",
     "leagueBestOf": "Each player's best {count} tournaments count.",
-    "pts": "{points} pts"
+    "pts": "{points} pts",
+    "live": "Live",
+    "startsIn": "Starts in",
+    "days": "Days",
+    "hours": "Hrs",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "champion": "Champion",
+    "leader": "{name} leads with {points} pts",
+    "resultLine": "{tournament}: {name} wins",
+    "openLine": "Registration open: {tournament}",
+    "stageTitle": "Top 3 of the league"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",

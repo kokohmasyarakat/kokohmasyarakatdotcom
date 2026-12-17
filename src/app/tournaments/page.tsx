@@ -47,7 +47,7 @@ export default async function TournamentsPage({ searchParams }: PageProps<"/tour
             key={f}
             href={href(f, selected?.slug)}
             aria-current={f === filter ? "page" : undefined}
-            className={cn("min-h-9 rounded-full border px-4 py-2 text-sm font-medium", f === filter ? "border-foreground bg-foreground text-white" : "border-border bg-surface hover:bg-muted")}
+            className={cn("min-h-9 rounded-full border px-4 py-2 text-sm font-medium", f === filter ? "border-brand bg-brand text-white" : "border-border bg-surface hover:bg-muted")}
           >
             {t(`filters.${f}`)}
           </Link>
