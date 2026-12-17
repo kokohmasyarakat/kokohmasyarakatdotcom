@@ -17,10 +17,11 @@ async function signIn(browser: Browser, email: string, password: string): Promis
   await context.addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
   const page = await context.newPage();
   await page.goto("/login");
+  // Turnstile's test key passes without interaction once the page's scripts run, so waiting for its token
+  // first also means the form is live: typing earlier can be lost when the page finishes loading.
+  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^Password$/).fill(password);
-  // Turnstile's test key passes without interaction; the form refuses to submit until the token is in.
-  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
   await page.getByRole("button", { name: /^Log in$/ }).last().click();
   await expect(page).not.toHaveURL(/\/login/);
   return page;
