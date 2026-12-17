@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { userAction } from "@/app/admin/users/actions";
+import { inviteUser, userAction } from "@/app/admin/users/actions";
 import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-export function UserControls({ userId, role, banned, self }: { userId: string; role: "player" | "admin"; banned: boolean; self: boolean }) {
+export function UserControls({ userId, role, banned, self, canBeAdmin }: { userId: string; role: "player" | "admin"; banned: boolean; self: boolean; canBeAdmin: boolean }) {
   const t = useTranslations("admin.users");
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -28,9 +28,11 @@ export function UserControls({ userId, role, banned, self }: { userId: string; r
     <div className="space-y-3">
       {error && <FormMessage kind="error">{error}</FormMessage>}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "role", role: role === "admin" ? "player" : "admin" })}>
-          {role === "admin" ? t("demote") : t("promote")}
-        </Button>
+        {(role === "admin" || canBeAdmin) && (
+          <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "role", role: role === "admin" ? "player" : "admin" })}>
+            {role === "admin" ? t("demote") : t("promote")}
+          </Button>
+        )}
         {banned ? (
           <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "unban" })}>{t("unban")}</Button>
         ) : (
@@ -49,5 +51,35 @@ export function UserControls({ userId, role, banned, self }: { userId: string; r
         </div>
       )}
     </div>
+  );
+}
+
+/** For a walk-in player: add their email and send a link to set a password (claims the account). */
+export function InviteForm({ userId, email }: { userId: string; email: string | null }) {
+  const t = useTranslations("admin.users.invite");
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [value, setValue] = useState(email ?? "");
+  const [msg, setMsg] = useState<{ kind: "error" | "success"; text: string } | null>(null);
+  return (
+    <form
+      className="space-y-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        start(async () => {
+          setMsg(null);
+          const r = await inviteUser(userId, value);
+          setMsg(r.ok ? { kind: "success", text: t("sent", { email: value.trim() }) } : { kind: "error", text: t(`errors.${r.error}`) });
+          if (r.ok) router.refresh();
+        });
+      }}
+    >
+      <p className="text-sm text-muted-foreground">{t("hint")}</p>
+      <div className="flex flex-wrap gap-2">
+        <Input type="email" required aria-label={t("email")} placeholder={t("email")} value={value} onChange={(e) => setValue(e.target.value)} className="max-w-xs" />
+        <Button type="submit" size="sm" disabled={pending}>{email ? t("resend") : t("send")}</Button>
+      </div>
+      {msg && <FormMessage kind={msg.kind}>{msg.text}</FormMessage>}
+    </form>
   );
 }

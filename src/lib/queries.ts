@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, inArray, isNotNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import { cache } from "react";
 import { createDb, type Db } from "@/db";
 import { registrations, results, series, sponsors, tournaments, users } from "@/db/schema";
@@ -70,7 +70,7 @@ export async function confirmedEntrants(tournamentId: string) {
     .select({ displayName: users.displayName, image: users.image, city: users.city })
     .from(registrations)
     .innerJoin(users, eq(users.id, registrations.userId))
-    .where(and(eq(registrations.tournamentId, tournamentId), eq(registrations.status, "confirmed")))
+    .where(and(eq(registrations.tournamentId, tournamentId), eq(registrations.status, "confirmed"), isNull(users.deletedAt)))
     .orderBy(asc(registrations.createdAt));
 }
 
@@ -80,6 +80,7 @@ export async function tournamentResults(tournamentId: string) {
   return db
     .select({
       place: results.place,
+      placement: results.placement,
       displayName: users.displayName,
       wins: results.wins,
       losses: results.losses,
@@ -91,7 +92,7 @@ export async function tournamentResults(tournamentId: string) {
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
     .where(eq(results.tournamentId, tournamentId))
-    .orderBy(asc(results.place), asc(users.displayName));
+    .orderBy(asc(results.place), desc(results.pointsAwarded), asc(users.displayName));
 }
 
 export async function getSeriesBySlug(slug: string) {
@@ -135,12 +136,12 @@ export async function latestResultTournaments(limit = 3) {
 export async function podium(tournamentId: string) {
   const db = await getDb();
   return db
-    .select({ place: results.place, displayName: users.displayName })
+    .select({ place: results.place, displayName: users.displayName, points: results.pointsAwarded, deleted: sql<boolean>`${users.deletedAt} is not null` })
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
     .where(and(eq(results.tournamentId, tournamentId), sql`${results.place} <= 3`))
-    .orderBy(asc(results.place))
-    .limit(5);
+    .orderBy(asc(results.place), desc(results.pointsAwarded))
+    .limit(4);
 }
 
 /** The signed-in player's entry for one tournament, with their live waitlist place. */
@@ -228,6 +229,7 @@ export async function playerHistory(userId: string) {
       seriesSlug: series.slug,
       seriesStatus: series.status,
       place: results.place,
+      placement: results.placement,
       wins: results.wins,
       losses: results.losses,
       noShowLosses: results.noShowLosses,
@@ -245,8 +247,8 @@ export async function playerHistory(userId: string) {
 export async function activeSponsors() {
   const db = await getDb();
   return db
-    .select({ id: sponsors.id, name: sponsors.name, websiteUrl: sponsors.websiteUrl, logoUrl: sponsors.logoUrl })
+    .select({ id: sponsors.id, name: sponsors.name, websiteUrl: sponsors.websiteUrl, logoUrl: sponsors.logoUrl, level: sponsors.level, weight: sponsors.weight })
     .from(sponsors)
     .where(eq(sponsors.active, true))
-    .orderBy(asc(sponsors.sortOrder), asc(sponsors.name));
+    .orderBy(desc(sponsors.weight), asc(sponsors.sortOrder), asc(sponsors.name));
 }

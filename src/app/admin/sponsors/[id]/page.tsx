@@ -24,7 +24,7 @@ export default async function EditSponsorPage({ params, searchParams }: PageProp
   return (
     <PageShell title={t("editTitle")} actions={<Link href="/admin/sponsors" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("back")}</Link>}>
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <SponsorForm id={row.id} created={created} defaults={{ name: row.name, websiteUrl: row.websiteUrl ?? "", sortOrder: String(row.sortOrder), active: row.active }} />
+        <SponsorForm id={row.id} created={created} defaults={{ name: row.name, websiteUrl: row.websiteUrl ?? "", level: row.level, weight: String(row.weight), sortOrder: String(row.sortOrder), active: row.active, logoUrl: row.logoUrl }} />
         <Card className="space-y-3">
           <CardTitle>{t("cover")}</CardTitle>
           <CoverUpload endpoint={`/api/admin/sponsors/${row.id}/logo`} image={row.logoUrl} ns="admin.sponsors" logo />

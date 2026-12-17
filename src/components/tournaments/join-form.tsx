@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { trackConversion } from "@/components/consent/consent-client";
 import { joinTournament, withdrawFromTournament } from "@/app/tournaments/actions";
 import { Button } from "@/components/ui/button";
 import { Checkbox, Textarea } from "@/components/ui/controls";
@@ -31,6 +32,7 @@ export function JoinForm({ tournamentId, outcome, fee, feeNotes, hasRules }: { t
       setError(null);
       const r = await joinTournament({ tournamentId, acceptRules: accept, note: note || undefined });
       if (!r.ok) return setError(t(`errors.${r.error}`));
+      trackConversion("tournament_entry", r.eventId);
       router.refresh();
     });
 

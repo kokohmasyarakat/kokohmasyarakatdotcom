@@ -8,7 +8,7 @@
     "privacyDescription": "What Kokoh Masyarakat stores and what is shown publicly.",
     "termsDescription": "Terms of use for the Kokoh Masyarakat website.",
     "registerDescription": "Create a free account to enter Kokoh Masyarakat tournaments and join the series leaderboard.",
-    "playerDescription": "{name}: {events} tournaments, {wins} wins in the Kokoh Masyarakat tournament series.",
+    "playerDescription": "{name}: {events, plural, one {# tournament} other {# tournaments}}, {wins, plural, one {# win} other {# wins}} in the Kokoh Masyarakat tournament series.",
     "seriesDescription": "{name}: tournament schedule, how points are counted, and the current leaderboard."
   },
   "nav": {
@@ -29,7 +29,12 @@
   "footer": {
     "rules": "General rules",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "about": "About",
+    "faq": "FAQ",
+    "news": "News",
+    "contact": "Contact",
+    "cookies": "Cookie settings"
   },
   "home": {
     "heroTitle": "Kokoh Masyarakat tournament series",
@@ -53,7 +58,25 @@
     "leagueTournaments": "Tournaments",
     "leaguePlayers": "Ranked players",
     "emptyLeague": "No league is running yet. Check back soon.",
-    "sponsors": "Our sponsors"
+    "sponsors": "Sponsors",
+    "partners": "Partners",
+    "leaguePlayed": "Played",
+    "leagueBestOf": "Each player's best {count} tournaments count.",
+    "pts": "{points} pts",
+    "live": "Live",
+    "startsIn": "Starts in",
+    "days": "Days",
+    "hours": "Hrs",
+    "minutes": "Min",
+    "seconds": "Sec",
+    "champion": "Champion",
+    "leader": "{name} leads with {points} pts",
+    "resultLine": "{tournament}: {name} wins",
+    "openLine": "Registration open: {tournament}",
+    "stageTitle": "Top 3 of the league",
+    "details": "Details",
+    "backToPodium": "Back to podium",
+    "players": "Players"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",
@@ -84,7 +107,8 @@
       "haveAccount": "Already have an account?",
       "login": "Log in",
       "doneTitle": "Check your email",
-      "doneBody": "We sent a confirmation link to {email}. You can browse now; confirm your email to join tournaments."
+      "doneBody": "We sent a confirmation link to {email}. You can browse now; confirm your email to join tournaments.",
+      "consent": "I am 18 or older, or my parent or guardian has agreed to this account. I accept the <terms>terms of use</terms> and <privacy>privacy policy</privacy>."
     },
     "verify": {
       "title": "Email confirmation",
@@ -102,7 +126,8 @@
       "title": "Set a new password",
       "submit": "Save password",
       "done": "Password changed. Log in with your new password.",
-      "invalid": "This link is invalid or has expired. Ask for a new one."
+      "invalid": "This link is invalid or has expired. Ask for a new one.",
+      "inviteTitle": "Set your password"
     },
     "errors": {
       "required": "This field is required.",
@@ -119,7 +144,8 @@
       "captchaPending": "Wait for the security check to finish. If a \"Verify you are human\" box appears, tick it first, then press the button again.",
       "phone": "Enter a valid phone number, for example 0812 3456 7890.",
       "wrongPassword": "Your current password is wrong.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "agree": "Tick this box to create an account."
     }
   },
   "me": {
@@ -155,7 +181,11 @@
     "deleteConfirmLabel": "Type DELETE to confirm",
     "deleteSubmit": "Delete my account",
     "upcoming": "Upcoming",
-    "past": "Past"
+    "past": "Past",
+    "dataTitle": "Your data",
+    "dataBody": "Download everything we hold about you (account, entries, results, consent choices and the visits linked to your account), or change your cookie choices. Deleting your account below also deletes your visit history.",
+    "dataDownload": "Download my data",
+    "dataCookies": "Cookie settings"
   },
   "admin": {
     "title": "Admin",
@@ -165,8 +195,13 @@
       "tournaments": "Tournaments",
       "users": "Users",
       "audit": "Audit log",
-      "sponsors": "Sponsors",
-      "content": "Site text"
+      "sponsors": "Sponsors and partners",
+      "content": "Site text",
+      "pages": "Pages",
+      "analytics": "Analytics",
+      "audiences": "Audiences",
+      "seo": "SEO",
+      "settings": "Settings"
     },
     "dashboard": {
       "upcoming": "Upcoming tournaments",
@@ -189,7 +224,6 @@
       "slugHint": "Lowercase letters, numbers and dashes. Leave empty to make one from the name.",
       "description": "Description",
       "descriptionHint": "Markdown is allowed.",
-      "seasonYear": "Season year",
       "status": "Status",
       "bestN": "X: number of best tournaments that count",
       "tiebreakers": "Tiebreakers, in order",
@@ -200,7 +234,10 @@
       "delete": "Delete series",
       "deleteWarning": "This permanently removes the series and its leaderboard. Its {count, plural, one {# tournament stays} other {# tournaments stay}}, with entries and results, as standalone tournaments. This cannot be undone.",
       "scoringNote": "Each tournament's score is (5 per win + 2 per loss + 1 per no-show loss + placement bonus) × number of participants. Bonus points are set on each tournament.",
-      "bestNHint": "A player who plays more than X tournaments in this series keeps only their X best scores."
+      "bestNHint": "A player who plays more than X tournaments in this series keeps only their X best scores.",
+      "season": "Season",
+      "seasonHint": "For example 2026 or 2026/2027.",
+      "leaderboardSection": "Leaderboard rules (points are set on each tournament)"
     },
     "tournaments": {
       "listTitle": "Tournaments",
@@ -215,7 +252,7 @@
         "when": "Date and time (WIB)",
         "where": "Venue",
         "entry": "Registration and entry",
-        "points": "Bonus points"
+        "points": "Placement points (set per tournament)"
       },
       "series": "Series",
       "noSeries": "No series (standalone)",
@@ -245,7 +282,6 @@
       "statusTitle": "Status",
       "statusNow": "Current status: {status}",
       "changeTo": "Change to",
-      "moveTo": "Set to \"{status}\"",
       "cancel": "Cancel tournament",
       "cancelConfirm": "Cancel this tournament? Every registered player gets an email. Type CANCEL to confirm.",
       "duplicate": "Duplicate",
@@ -277,7 +313,13 @@
         "top4": "Top 4",
         "top8": "Top 8",
         "top16": "Top 16"
-      }
+      },
+      "bonusPlacement": "Placement",
+      "bonusPoints": "Bonus points",
+      "statusChange": "Change status to",
+      "statusChoose": "Choose a status…",
+      "statusApply": "Apply status",
+      "statusConfirm": "Change the status to \"{status}\"? Players may get an email."
     },
     "saved": "Saved.",
     "save": "Save",
@@ -299,7 +341,12 @@
       "tiebreakers": "Pick each tiebreaker only once.",
       "transition": "That status change is not allowed.",
       "generic": "Something went wrong. Try again.",
-      "form": "Check the highlighted fields."
+      "form": "Check the highlighted fields.",
+      "season": "Use a year like 2026, or two years like 2026/2027.",
+      "fileTooLarge": "The logo is larger than 2 MB.",
+      "notAnImage": "Use a JPEG, PNG or WebP image.",
+      "faq": "Write each question as \"Q: …\" with its answer on the next line as \"A: …\".",
+      "faqCount": "English and Indonesian need the same number of questions (or leave one empty)."
     },
     "entries": {
       "title": "Entries: {name}",
@@ -349,21 +396,47 @@
         "title": "Add a player",
         "existing": "Player with an account",
         "walkin": "Walk-in without an account",
-        "email": "Email",
-        "emailPlaceholder": "player@email.com",
         "name": "Full name",
         "namePlaceholder": "Full name",
         "displayName": "Display name",
         "displayNamePlaceholder": "display_name",
         "existingHint": "Added as confirmed, even if the tournament is full. The player gets an email.",
-        "walkinHint": "Creates a player profile without login so their results count. Added as confirmed.",
+        "walkinHint": "Added as confirmed right away. With an email, the player also gets a link to create their account.",
         "submit": "Add player",
         "added": "Player added.",
         "errors": {
-          "noUser": "No account with that email.",
+          "noUser": "That player no longer exists.",
           "already": "This player already has an active entry.",
           "displayNameTaken": "That display name is taken.",
-          "invalid": "Check the details and try again."
+          "invalid": "Check the details and try again.",
+          "emailTaken": "Another account already uses that email. Search for that player instead."
+        },
+        "search": "Search players",
+        "searchPlaceholder": "Type a name, display name or email",
+        "noMatches": "No players found.",
+        "alreadyIn": "Already entered",
+        "walkinEmail": "Email (optional)",
+        "walkinEmailPlaceholder": "Email (optional)",
+        "addedInvited": "Player added and invited to create an account."
+      },
+      "bulk": {
+        "selectAll": "Select all",
+        "select": "Select {name}",
+        "selected": "{count} selected",
+        "action": "Bulk action",
+        "choose": "Choose an action…",
+        "apply": "Apply to selected",
+        "confirm": "{action} for {count, plural, one {# entry} other {# entries}}? Players may get an email.",
+        "result": "{done} updated{failed, plural, =0 {.} other {, # not possible.}}",
+        "actions": {
+          "confirm": "Confirm",
+          "waitlist": "Move to waitlist",
+          "reject": "Reject",
+          "noShow": "Mark no-show",
+          "checkIn": "Check in",
+          "undoCheckIn": "Undo check-in",
+          "paid": "Mark paid",
+          "unpaid": "Mark unpaid"
         }
       }
     },
@@ -371,21 +444,21 @@
       "title": "Results: {name}",
       "back": "Back to tournament",
       "entries": "Entries",
-      "statusNone": "No results yet. Enter a place for each player, save as a draft, then publish.",
+      "statusNone": "No results yet. Pick a placement and enter W, L and WO for each player, save as a draft, then publish.",
       "statusDraft": "Draft saved. Players and the leaderboard do not see it until you publish.",
       "statusPublished": "Published {date}. Changes you save now recompute this tournament's points and are recorded in the audit log.",
       "notYet": "Results can be entered once registration has closed.",
       "noPlayers": "No confirmed players. Confirm or add players on the entries page first.",
       "notCheckedIn": "not checked in",
-      "emptyRowHint": "Leave a row completely empty for a player who did not play. Ties share a place, and the next place is skipped (1, 2, 3, 3, 5).",
+      "emptyRowHint": "Leave a row completely empty for a player who did not play.",
       "col": {
         "player": "Player",
-        "place": "Place",
         "wins": "W",
         "losses": "L",
-        "score": "Score",
-        "points": "Points",
-        "noShowLosses": "WO"
+        "noShowLosses": "WO",
+        "placement": "Placement",
+        "bonus": "Bonus points",
+        "finalScore": "Final score"
       },
       "saveDraft": "Save draft",
       "saveAndRecompute": "Save and recompute points",
@@ -399,24 +472,34 @@
       "publishedNow": "{count, plural, =0 {Results published.} one {Results published. # player emailed.} other {Results published. # players emailed.}}",
       "recalculated": "Points recalculated.",
       "errors": {
-        "missingPlace": "{player} has no place.",
+        "missingPlace": "{player} has no placement.",
         "unknownPlayer": "{player} is not a confirmed player in this tournament.",
-        "places": "Places do not add up: expected {expected}, found {got}. Ties share a place and skip the next ones (1, 2, 3, 3, 5).",
         "empty": "Enter at least one result.",
         "status": "Not possible in this tournament's current status. Reload the page.",
         "noResults": "Save results before publishing.",
         "invalid": "Something is wrong with the values. Check and try again.",
-        "number": "{player}: use whole numbers (score may have decimals)."
+        "number": "{player}: W, L and WO must be whole numbers.",
+        "tooMany": "Too many players in {placement}: at most {max}."
       },
       "paste": {
-        "title": "Paste from a spreadsheet",
-        "hint": "One player per line: display_name, place, wins, losses, wo (no-show losses), score. Comma, semicolon or tab separated; a header line is skipped. Rows fill the grid below; save to keep them.",
-        "apply": "Fill the grid",
+        "title": "Or paste from a spreadsheet",
+        "hint": "One player per line: display name, placement (champion, runner-up, top 4, top 8, top 16 or empty), wins, losses, WO.",
+        "apply": "Fill the table",
         "applied": "{count, plural, one {# row filled.} other {# rows filled.}} Check them, then save.",
-        "columns": "Line {line}: needs at least a name and a place.",
-        "unknownPlayer": "Line {line}: no confirmed player with that display name.",
-        "number": "Line {line}: place must be a whole number from 1, and the other values numbers.",
-        "duplicate": "Line {line}: this player is already listed."
+        "columns": "Line {line}: not enough columns.",
+        "unknownPlayer": "Line {line}: no confirmed player with that name.",
+        "number": "Line {line}: W, L and WO must be whole numbers.",
+        "duplicate": "Line {line}: this player is listed twice.",
+        "placement": "Line {line}: unknown placement."
+      },
+      "choosePlacement": "Choose…",
+      "sort": "Sort by placement",
+      "formula": "Final score = (5 × W + 2 × L + 1 × WO + bonus points) × {participants, plural, one {# participant} other {# participants}}. It updates as you type.",
+      "savedScore": "saved: {points}",
+      "upload": {
+        "button": "Upload spreadsheet",
+        "hint": "Excel (.xlsx) or CSV. Columns: player, placement, W, L, WO. A header row is optional.",
+        "unreadable": "That file could not be read. Save it as .xlsx or .csv and try again."
       }
     },
     "users": {
@@ -461,7 +544,20 @@
         "self": "You cannot do that to your own account.",
         "invalid": "Not possible for this user."
       },
-      "editProfile": "Edit profile"
+      "editProfile": "Edit profile",
+      "invite": {
+        "title": "Invite to create an account",
+        "hint": "This player has no login yet. Add their email and they get a link to set a password. Their results stay with them.",
+        "email": "Email",
+        "send": "Send invite",
+        "resend": "Send invite again",
+        "sent": "Invite sent to {email}.",
+        "errors": {
+          "emailTaken": "Another account already uses that email.",
+          "hasLogin": "This player can already log in.",
+          "invalid": "Enter a valid email address."
+        }
+      }
     },
     "audit": {
       "title": "Audit log",
@@ -485,16 +581,16 @@
       }
     },
     "sponsors": {
-      "listTitle": "Sponsors",
-      "new": "New sponsor",
-      "newTitle": "New sponsor",
-      "editTitle": "Edit sponsor",
-      "empty": "No sponsors yet. Add the first one; it shows on the home page.",
-      "back": "All sponsors",
+      "listTitle": "Sponsors and partners",
+      "new": "New sponsor or partner",
+      "newTitle": "New sponsor or partner",
+      "editTitle": "Edit sponsor or partner",
+      "empty": "No sponsors or partners yet. Add the first one; it shows on the home page.",
+      "back": "All sponsors and partners",
       "details": "Sponsor",
       "name": "Name",
       "websiteUrl": "Website",
-      "websiteUrlHint": "Optional. The logo links here.",
+      "websiteUrlHint": "Optional, for example marvel.co.id. The logo links here.",
       "sortOrder": "Order",
       "sortOrderHint": "Lower numbers show first.",
       "active": "Show on the home page",
@@ -507,7 +603,27 @@
       "cover": "Logo",
       "coverUpload": "Upload logo",
       "coverRemove": "Remove logo",
-      "coverHint": "PNG with a transparent background works best. JPEG, PNG or WebP, up to 2 MB."
+      "coverHint": "PNG with a transparent background works best. JPEG, PNG or WebP, up to 2 MB.",
+      "level": "Level",
+      "levelHint": "Partners (for example TCG publishers) are listed apart from sponsors.",
+      "levels": {
+        "title": "Title sponsor",
+        "gold": "Gold sponsor",
+        "silver": "Silver sponsor",
+        "sponsor": "Sponsor",
+        "partner": "Partner"
+      },
+      "weight": "Logo size",
+      "weightHint": "Bigger logos show first.",
+      "weights": {
+        "1": "Extra small",
+        "2": "Small",
+        "3": "Medium",
+        "4": "Large",
+        "5": "Extra large"
+      },
+      "logo": "Logo",
+      "logoHint": "Optional. JPEG, PNG or WebP, up to 2 MB. A transparent PNG works best."
     },
     "content": {
       "title": "Site text",
@@ -529,17 +645,310 @@
       "typeToConfirm": "Type DELETE to confirm.",
       "failed": "Could not delete. Reload the page and try again.",
       "cancel": "Keep it"
+    },
+    "pages": {
+      "listTitle": "Pages and posts",
+      "new": "New page or post",
+      "newTitle": "New page or post",
+      "back": "All pages",
+      "view": "View",
+      "delete": "Delete page",
+      "deleteWarning": "The page is removed. A built-in page (privacy, terms, rules, about, FAQ) goes back to its default text.",
+      "empty": "No pages yet.",
+      "builtinTitle": "Built-in pages still on default text",
+      "builtinHint": "These pages show placeholder text until you publish your own version here.",
+      "noindex": "hidden from search",
+      "missingId": "Indonesian missing",
+      "basics": "Page",
+      "slug": "Web address",
+      "slugHint": "about, rules, privacy, terms and faq replace those pages. Posts appear under /news/.",
+      "kind": "Type",
+      "kinds": {
+        "page": "Page",
+        "post": "News or recap post"
+      },
+      "status": "Status",
+      "statuses": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "pageTitle": "Title",
+      "body": "Text",
+      "bodyHint": "Markdown: ## heading, **bold**, - list, [link](/tournaments).",
+      "faq": "Questions and answers",
+      "faqHint": "Optional. One block per question: \"Q: …\" then \"A: …\". Shown on the page and given to search and AI engines as FAQ data.",
+      "seo": "Search and sharing",
+      "seoTitle": "Search title",
+      "seoTitleHint": "Up to about 60 characters. Empty uses the page title.",
+      "seoDescription": "Search description",
+      "seoDescriptionHint": "120 to 160 characters that make someone click.",
+      "ogImage": "Social image",
+      "ogImageHint": "Link to a 1200×630 image (https:// or /media/…). Empty uses the site image.",
+      "indexable": "Show in search engines",
+      "indexableHint": "Off adds noindex and leaves the page out of the sitemap.",
+      "lang": {
+        "En": "English",
+        "Id": "Indonesian"
+      }
+    },
+    "analytics": {
+      "title": "Analytics",
+      "intro": "First-party, stored in the site's own database. Visitors who did not accept analytics are counted anonymously per day; only consenting visitors are followed across days and linked to their account.",
+      "days": "{n} days",
+      "visitors": "Visitors",
+      "sessions": "Sessions",
+      "pageviews": "Page views",
+      "perVisitor": "{n} per visitor",
+      "consented": "Accepted analytics",
+      "consentedHint": "{n} visitors",
+      "daily": "Visitors per day",
+      "dayTooltip": "{day}: {visitors} visitors, {pageviews} page views",
+      "funnel": "Funnel",
+      "funnelHint": "Visitors in the period, then the players who signed up in the period: how many entered a tournament, and how many have a result.",
+      "steps": {
+        "visit": "Visited",
+        "signup": "Signed up",
+        "entry": "Entered",
+        "result": "Got a result"
+      },
+      "lists": {
+        "source": "Sources",
+        "campaign": "UTM campaigns",
+        "referrer": "Referring sites",
+        "landing": "Landing pages",
+        "page": "Pages",
+        "device": "Devices",
+        "browser": "Browsers and apps",
+        "country": "Countries",
+        "city": "Cities (consented only)"
+      },
+      "empty": "No data yet.",
+      "tournaments": "Tournament pages",
+      "tournament": "Tournament",
+      "entries": "Entries",
+      "conversion": "Entries per visitor",
+      "tournamentsHint": "Entries count every active entry, also those made before the period."
+    },
+    "audiences": {
+      "title": "Remarketing audiences",
+      "intro": "Players grouped by what they did, for ads and reminders. Only visits of people who accepted analytics are linked to accounts, and the CSV holds only players who accepted marketing. Every export is written to the audit log.",
+      "players": "players",
+      "exportable": "with marketing consent",
+      "export": "Download CSV",
+      "nothingToExport": "Nobody in this group has accepted marketing.",
+      "footnote": "Upload the CSV as a customer list in Meta Ads, Google Ads or TikTok Ads; they match it to their own users. Delete the file after the upload. Players under 18 should not be targeted: the site does not ask for age yet.",
+      "items": {
+        "viewed_no_entry": {
+          "name": "Looked at a tournament but did not enter",
+          "description": "Viewed an announced or open tournament in the last 30 days and has no entry in it."
+        },
+        "lapsed_30d": {
+          "name": "Played before, not in the last 30 days",
+          "description": "At least one entry, but none in the last 30 days."
+        },
+        "signed_up_no_entry": {
+          "name": "Signed up, never entered",
+          "description": "Has an account but has never entered a tournament."
+        },
+        "all_consented": {
+          "name": "Everyone with marketing consent",
+          "description": "All players whose latest choice allows marketing."
+        }
+      }
+    },
+    "settings": {
+      "title": "Tracking and integrations",
+      "pixels": "Ad pixels",
+      "pixelsIntro": "Pixels load only for visitors who accept marketing. Leave a field empty to turn that pixel off.",
+      "fields": {
+        "metaPixelId": "Meta pixel ID",
+        "tiktokPixelId": "TikTok pixel ID",
+        "ga4Id": "Google Analytics 4 measurement ID",
+        "googleAdsId": "Google Ads ID",
+        "googleAdsSignupLabel": "Google Ads sign-up conversion label",
+        "googleAdsEntryLabel": "Google Ads entry conversion label",
+        "verification": "Search Console verification",
+        "property": "Search Console property",
+        "primaryKeyword": "Main search phrase",
+        "contactEmail": "Public contact email",
+        "sameAs": "Official profiles"
+      },
+      "hints": {
+        "verification": "Paste the HTML tag from Search Console → Settings → Ownership verification.",
+        "property": "As Search Console shows it, for example sc-domain:kokohmasyarakat.com.",
+        "primaryKeyword": "For example the game's name. The SEO check looks for it in the home title and llms.txt.",
+        "sameAs": "Instagram, TikTok, YouTube … one link per line. Added to the Organization data."
+      },
+      "secretSet": "set",
+      "secretMissing": "not set",
+      "secrets": {
+        "META_CAPI_TOKEN": "Meta Conversions API token; sends tournament entries server-side for consenting players.",
+        "GSC_SERVICE_ACCOUNT_JSON": "Google service account key with read access to the Search Console property."
+      },
+      "searchConsole": "Google Search Console",
+      "seo": "Brand facts for search and AI engines"
+    },
+    "seo": {
+      "title": "SEO, GEO and AEO",
+      "intro": "Checks every public page in the sitemap the way a search engine sees it (player profiles are sampled), plus robots.txt, the sitemap, llms.txt and the facts AI answer engines need.",
+      "run": "Run check",
+      "running": "Checking…",
+      "runFailed": "The check failed. Try again.",
+      "never": "No check yet. Press \"Run check\".",
+      "lastRun": "Last check {at}: {pages} pages, {skipped} similar player pages skipped.",
+      "crawl": "Crawling",
+      "robots": "robots.txt answers ({status}) and allows crawling",
+      "robotsSitemap": "robots.txt points to the sitemap",
+      "sitemap": "Sitemap lists {n} pages",
+      "gscVerified": "Search Console verification tag set",
+      "gscVerifiedHint": "Add it in Settings.",
+      "geo": "Entity facts (GEO)",
+      "llms": "llms.txt is live ({words} words)",
+      "llmsKeyword": "llms.txt names the game",
+      "setKeyword": "Set the main search phrase in Settings.",
+      "organization": "Organization data on the home page",
+      "sameAs": "Official profiles linked (sameAs)",
+      "contact": "Public contact email",
+      "keywordTitle": "Home title names the game",
+      "aeo": "Answer readiness (AEO)",
+      "aeoHint": "Average over indexable pages: FAQ data, question headings, enough text, a description, structured data and links.",
+      "faqSchema": "At least one page has FAQ data",
+      "faqPage": "/faq answers 3 or more questions",
+      "hreflang": "Indonesian has its own URLs (hreflang)",
+      "hreflangHint": "Language is a cookie today, so search engines only see English. A separate change.",
+      "issues": "Issues and fixes",
+      "noIssues": "No issues found.",
+      "severity": {
+        "error": "Error",
+        "warning": "Warning",
+        "notice": "Notice"
+      },
+      "onPages": "on {n, plural, one {# page} other {# pages}}",
+      "issueText": {
+        "status": {
+          "title": "Page does not load",
+          "fix": "Fix or remove the page, and take it out of the sitemap."
+        },
+        "titleMissing": {
+          "title": "No title",
+          "fix": "Give the page a title (Pages → Search title)."
+        },
+        "titleLong": {
+          "title": "Title too long",
+          "fix": "Keep titles under about 60 characters so they are not cut off."
+        },
+        "titleShort": {
+          "title": "Title too short",
+          "fix": "Say what the page is and name the game or city."
+        },
+        "descriptionMissing": {
+          "title": "No description",
+          "fix": "Write a 120 to 160 character description (Pages → Search description, or the tournament or series description)."
+        },
+        "descriptionLong": {
+          "title": "Description too long",
+          "fix": "Shorten to 160 characters; Google cuts the rest."
+        },
+        "descriptionShort": {
+          "title": "Description too short",
+          "fix": "Write 120 to 160 characters that make someone click."
+        },
+        "canonicalMissing": {
+          "title": "No canonical link",
+          "fix": "Pages built with pageMetadata() get one; check the route."
+        },
+        "canonicalOther": {
+          "title": "Canonical points elsewhere",
+          "fix": "Fine for duplicates; otherwise the canonical should be the page itself."
+        },
+        "hreflangMissing": {
+          "title": "No hreflang",
+          "fix": "Indonesian needs its own URLs (/id/…) with hreflang links. Planned as a separate change."
+        },
+        "ogImageMissing": {
+          "title": "No social image",
+          "fix": "Add a social image so links shared on WhatsApp and Instagram show a picture."
+        },
+        "ldInvalid": {
+          "title": "Broken structured data",
+          "fix": "A JSON-LD block does not parse; check the text that feeds it."
+        },
+        "ldMissing": {
+          "title": "No structured data",
+          "fix": "Add schema.org data (FAQ, Article, Event) so search and AI engines understand the page."
+        },
+        "h1Missing": {
+          "title": "No main heading",
+          "fix": "Every page needs one H1 heading."
+        },
+        "h1Multiple": {
+          "title": "Several main headings",
+          "fix": "Keep one H1; make the others H2."
+        },
+        "altMissing": {
+          "title": "Images without alt text",
+          "fix": "Describe each meaningful image; decorative images get alt=\"\"."
+        },
+        "fewInternalLinks": {
+          "title": "Few internal links",
+          "fix": "Link to related tournaments, the series, the FAQ or news posts."
+        },
+        "thinContent": {
+          "title": "Thin content",
+          "fix": "Add useful text: a recap, the format, how to join, or noindex pages with little to say."
+        },
+        "noindex": {
+          "title": "Hidden from search",
+          "fix": "Intended for login and draft pages; check that it is wanted."
+        }
+      },
+      "pages": "Pages",
+      "cols": {
+        "page": "Page",
+        "title": "Title",
+        "description": "Description",
+        "data": "Structured data",
+        "words": "Words",
+        "links": "Links",
+        "aeo": "AEO",
+        "issues": "Issues"
+      },
+      "gsc": "Google Search Console",
+      "gscSetup": "Not connected. Set the property in Settings and add the Worker secret GSC_SERVICE_ACCOUNT_JSON (a service account added as a user of the property) to see clicks, impressions and queries here.",
+      "gscError": "Search Console did not answer. Check the property name and that the service account has access.",
+      "gscRange": "{from} to {to}",
+      "clicks": "Clicks",
+      "impressions": "Impressions",
+      "position": "Average position",
+      "query": "Query"
+    },
+    "activity": {
+      "title": "Visits and consent",
+      "consent": "Consent",
+      "analyticsOn": "analytics on",
+      "analyticsOff": "analytics off",
+      "marketingOn": "marketing on",
+      "marketingOff": "marketing off",
+      "noConsent": "No choice while logged in",
+      "firstTouch": "First visit from",
+      "direct": "direct",
+      "pageviews": "Linked page views",
+      "sessions": "{n} sessions",
+      "browsers": "Linked browsers",
+      "empty": "No linked visits. Visits are linked only after the player accepts analytics and logs in.",
+      "hint": "Kept 13 months, deleted with the account.",
+      "export": "Export data"
     }
   },
   "pages": {
     "aboutTitle": "About",
-    "aboutBody": "Kokoh Masyarakat runs a series of tournaments. The organizer will add more about the community here.",
+    "aboutBody": "Kokoh Masyarakat is a community that runs a trading card game league, Liga Marvel Koko(H), in Indonesia. We organise tournaments at partner venues, publish the results and keep a league leaderboard.\n\nAnyone can see the schedule, results and standings. To play, create a free account and sign up for a tournament.\n\nKokoh Masyarakat is a community league. It is not affiliated with or endorsed by Marvel or any game publisher.\n\nContact: kokoh.masyarakat@gmail.com",
     "rulesTitle": "General rules",
-    "rulesBody": "General rules for every tournament in the series. Each tournament page lists its own format and rules. The organizer will add the full text here.",
+    "rulesBody": "These rules apply to every tournament. Each tournament page lists its own date, venue, format, entry fee and any extra rules. If they differ, the tournament page applies.\n\n1. Taking part\nYou need your own account with a confirmed email. One account per person. If you are under 18, you need permission from a parent or guardian.\n\n2. Registration\nSign up on the tournament page while registration is open. The organizer may need to approve your entry. When a tournament is full you may join the waitlist, and you move up automatically if a place opens. If you cannot come, withdraw before registration closes, or tell the organizer.\n\n3. Entry fees\nIf there is a fee, the tournament page shows the amount and how to pay.\n\n4. Scoring\nMatch score is 5 points per win, 2 per loss and 1 per no-show loss (WO). A bonus for final placement is added. The result is multiplied by the number of participants. Each series page says how many scores count and how ties are decided.\n\n5. Conduct\nPlay fairly and treat other players, staff and venues with respect. Cheating, abuse or harassment can lead to disqualification or a ban.\n\n6. Decisions\nThe organizer decides disputes. If you think a result is wrong, contact us at kokoh.masyarakat@gmail.com.",
     "privacyTitle": "Privacy policy",
-    "privacyBody": "Placeholder text. The organizer will replace it with the full privacy policy. We store your name, email, display name and optional phone and city to run tournaments. Your email and phone are never shown publicly.",
+    "privacyBody": "Last updated: 17 December 2026\n\nKokoh Masyarakat runs this website and decides how your data is used. Contact: kokoh.masyarakat@gmail.com\n\nWhat we store\nFull name, display name, email, password (stored only in hashed form), and, if you add them, phone number, city and profile photo. Also your tournament entries, payment status, notes about entries, results, and technical data such as IP address and browser type. The organizer can add a player who has no account, using a name and, optionally, an email.\n\nWhat is public\nDisplay name, city, profile photo, tournament entries and results. Your full name, email and phone number are not shown.\n\nWhy we use it\nTo run accounts and tournaments, send account, registration, reminder and result emails, keep the leaderboard, and protect the site against abuse.\n\nWho processes it\nCloudflare (hosting, database, files, security check and visit statistics) and Resend (email). They may process data outside Indonesia. We do not sell your data.\n\nHow long\nWhile your account exists. When you delete your account in Settings, your name, email, phone, city, photo and login are removed and you appear as \"Former player\". Past results stay. Some records of organizer changes and notes may still contain your details; ask us if you want them removed.\n\nYour rights\nYou can ask to see, copy, correct or delete your data, or withdraw your consent. Email kokoh.masyarakat@gmail.com.\n\nUnder 18\nPlayers under 18 need permission from a parent or guardian. A parent or guardian can ask us to remove a child's data.\n\nCookies\nWe use cookies needed to keep you logged in and remember your language. We use no advertising cookies.\n\nSecurity\nIf a data breach affects you, we will tell you as the law requires.",
     "termsTitle": "Terms of use",
-    "termsBody": "Placeholder text. The organizer will replace it with the full terms of use."
+    "termsBody": "Last updated: 17 December 2026\n\nBy creating an account or joining a tournament you agree to these terms, the general rules and the privacy policy.\n\nYour account\nGive correct details, keep your password safe and use one account per person. If you are under 18, a parent or guardian must agree first.\n\nDisplay names and photos\nDo not use offensive content or pretend to be someone else. We may change or remove it.\n\nTournaments\nDates, venues, formats and fees may change, and a tournament may be cancelled. We try to tell registered players by email. Venues have their own rules.\n\nResults\nThe organizer publishes results and may correct mistakes, which can change the leaderboard.\n\nSuspension\nWe may suspend or ban accounts that cheat, abuse others or break these terms.\n\nNo affiliation\nThis is a community league, not affiliated with or endorsed by Marvel or any game publisher.\n\nContact: kokoh.masyarakat@gmail.com"
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -606,8 +1015,12 @@
       "place": "Place",
       "player": "Player",
       "wld": "W / L / WO",
+      "wldShort": "{w} W · {l} L · {wo} WO",
       "score": "Score",
-      "points": "Points"
+      "points": "Points",
+      "bonus": "Bonus",
+      "finalScore": "Final score",
+      "placement": "Placement"
     },
     "cancelledNotice": "This tournament has been cancelled.",
     "back": "All tournaments",
@@ -720,7 +1133,7 @@
     "events": "Events",
     "wins": "Wins",
     "best": "Best",
-    "points": "Points",
+    "points": "Total score",
     "change": "Change",
     "up": "Up",
     "down": "Down",
@@ -735,13 +1148,14 @@
     "best": "Best finish",
     "standings": "Series standings",
     "rankOf": "Rank {rank} of {size}",
-    "points": "{points} pts",
+    "points": "{points} total score",
     "history": "Tournament history",
     "noHistory": "No published results yet.",
     "tournament": "Tournament",
-    "place": "Place",
+    "place": "Placement",
     "wld": "W / L / WO",
-    "pointsCol": "Points"
+    "pointsCol": "Final score",
+    "fieldOf": "{count, plural, one {# player} other {# players}}"
   },
   "og": {
     "siteKicker": "Tournament series",
@@ -750,7 +1164,7 @@
     "playerKicker": "Player",
     "nextUp": "Next up: {name}, {date}",
     "currentSeries": "Leaderboard: {name}",
-    "spotsLeft": "{count} spots left",
+    "spotsLeft": "{count, plural, one {# spot left} other {# spots left}}",
     "full": "Full",
     "tournaments": "Tournaments",
     "players": "Players",
@@ -768,7 +1182,7 @@
     "items": {
       "join": {
         "q": "How do I enter a Kokoh Masyarakat tournament?",
-        "a": "Create a free account and verify your email. Open the tournament page while registration is open and press Register. If the organizer approves each entry, your entry stays pending until it is approved."
+        "a": "Create a free account and verify your email. Open the tournament page while registration is open and press Join tournament. If the organizer approves each entry, your entry stays pending until it is approved."
       },
       "full": {
         "q": "What happens when a tournament is full?",
@@ -776,7 +1190,7 @@
       },
       "points": {
         "q": "How are leaderboard points counted?",
-        "a": "Each tournament's score is your match score (5 points per win, 2 per loss, 1 per no-show loss) plus a bonus for your final placement, multiplied by the number of participants. In a series, only your best X tournament scores count. Each series page has the details."
+        "a": "Each tournament's score is your match score (5 points per win, 2 per loss, 1 per no-show loss) plus a bonus for your final placement, multiplied by the number of participants. Each series page says how many of your tournament scores count."
       },
       "results": {
         "q": "When are results and the leaderboard updated?",
@@ -790,6 +1204,38 @@
         "q": "What is shown publicly?",
         "a": "Only your display name, your city (if you add it), your profile photo, and your tournament results. Your email and phone number are never shown."
       }
-    }
+    },
+    "description": "Answers to the questions players ask most about Kokoh Masyarakat tournaments: joining, fees, points and results."
+  },
+  "placement": {
+    "champion": "Champion",
+    "runnerUp": "Runner-up",
+    "top4": "Top 4",
+    "top8": "Top 8",
+    "top16": "Top 16",
+    "none": "Participant"
+  },
+  "consent": {
+    "title": "Your privacy choices",
+    "body": "We count visits anonymously to keep the site running. With your permission we also remember your visits to improve the site (analytics) and show you our tournament ads on Meta, Google and TikTok (marketing). You can change this any time from \"Cookie settings\" at the bottom of every page.",
+    "privacyLink": "Privacy policy",
+    "necessary": "Necessary",
+    "necessaryHint": "Login, language and this choice. Always on.",
+    "analytics": "Analytics",
+    "analyticsHint": "Remember this browser to see how visitors use the site, linked to your account if you log in.",
+    "marketing": "Marketing",
+    "marketingHint": "Meta, Google and TikTok pixels, and tournament reminders in their ads.",
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "settings": "Settings",
+    "save": "Save choices",
+    "error": "Could not save your choice. Try again."
+  },
+  "content": {
+    "draftNotice": "Draft: only admins see this page. Publish it in Admin → Pages.",
+    "faqTitle": "Questions and answers",
+    "newsTitle": "News and tournament reports",
+    "newsDescription": "Tournament reports, results and news from the Kokoh Masyarakat league.",
+    "newsEmpty": "No news yet."
   }
 }

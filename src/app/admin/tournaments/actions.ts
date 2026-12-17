@@ -57,7 +57,8 @@ export async function saveTournament(id: string | null, _prev: FormState, fd: Fo
   const before = await db.select().from(tournaments).where(eq(tournaments.id, id)).get();
   if (!before) return { ok: false, errors: { form: "generic" }, values };
   await db.batch([
-    db.update(tournaments).set(input).where(eq(tournaments.id, id)),
+    // A new start time needs a new 24-hour reminder.
+    db.update(tournaments).set(before.startsAt.getTime() === input.startsAt.getTime() ? input : { ...input, reminderSentAt: null }).where(eq(tournaments.id, id)),
     auditEntry(db, { actorUserId: user.id, action: "tournament.updated", entityType: "tournament", entityId: id, before, after: input }),
   ]);
   refresh(before.slug);

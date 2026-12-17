@@ -32,8 +32,8 @@ export function SeriesForm({ id, defaults, created }: { id: string | null; defau
           <Input name="slug" autoCapitalize="none" spellCheck={false} defaultValue={v("slug")} />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t("seasonYear")} error={e("seasonYear")}>
-            <Input name="seasonYear" inputMode="numeric" defaultValue={v("seasonYear")} />
+          <Field label={t("season")} hint={t("seasonHint")} error={e("season")}>
+            <Input name="season" defaultValue={v("season")} />
           </Field>
           <Field label={t("status")} error={e("status")}>
             <Select name="status" defaultValue={v("status") || "draft"}>
@@ -45,7 +45,7 @@ export function SeriesForm({ id, defaults, created }: { id: string | null; defau
           <Textarea name="description" rows={4} defaultValue={v("description")} />
         </Field>
       </Section>
-      <Section title={ts("pointsTitle")}>
+      <Section title={t("leaderboardSection")}>
         <p className="text-sm text-muted-foreground">{t("scoringNote")}</p>
         <Field label={t("bestN")} hint={t("bestNHint")} error={e("bestNCount")}>
           <Input name="bestNCount" inputMode="numeric" className="max-w-32" defaultValue={v("bestNCount")} />

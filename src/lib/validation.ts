@@ -23,6 +23,8 @@ export const registerSchema = z.object({
   displayName: displayNameSchema,
   email: emailSchema,
   password: passwordSchema,
+  /** 18 or older (or parent's permission) and accepts the terms and privacy policy. */
+  agree: z.boolean().refine(Boolean),
 });
 
 export const loginSchema = z.object({ email: emailSchema, password: z.string().min(1) });

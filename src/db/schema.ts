@@ -128,6 +128,9 @@ export type PointsTableRow = { place: number; points: number };
 /** Bonus points by placement, set on each tournament: 1st, 2nd, 3rd-4th, 5th-8th, 9th-16th. */
 export type BonusPoints = { champion: number; runnerUp: number; top4: number; top8: number; top16: number };
 export const DEFAULT_BONUS_POINTS: BonusPoints = { champion: 150, runnerUp: 80, top4: 40, top8: 15, top16: 0 };
+/** The placement an admin picks for a result; "none" earns no placement bonus. */
+export const PLACEMENTS = ["champion", "runnerUp", "top4", "top8", "top16", "none"] as const;
+export type Placement = (typeof PLACEMENTS)[number];
 
 export const series = sqliteTable(
   "series",
@@ -137,6 +140,8 @@ export const series = sqliteTable(
     slug: text("slug").notNull().unique(),
     description: text("description"),
     seasonYear: integer("season_year"),
+    /** Free text such as "2026" or "2026/2027"; seasonYear keeps its first year for sorting. */
+    season: text("season"),
     status: text("status").$type<(typeof SERIES_STATUSES)[number]>().notNull().default("draft"),
     // Retired by the revised scoring (bonus points now live on each tournament); kept so old rows load.
     pointsTable: text("points_table", { mode: "json" }).$type<PointsTableRow[]>().notNull().$defaultFn(() => []),
@@ -278,6 +283,7 @@ export const results = sqliteTable(
     wins: integer("wins"),
     losses: integer("losses"),
     draws: integer("draws"),
+    placement: text("placement").$type<Placement>(),
     noShowLosses: integer("no_show_losses"),
     score: real("score"),
     pointsAwarded: integer("points_awarded"),
@@ -311,6 +317,10 @@ export const auditLog = sqliteTable(
   ],
 );
 
+/** Sponsor levels, most prominent first. Partners (such as TCG publishers) are listed apart. */
+export const SPONSOR_LEVELS = ["title", "gold", "silver", "sponsor", "partner"] as const;
+export type SponsorLevel = (typeof SPONSOR_LEVELS)[number];
+
 // Sponsors shown on the home page; managed by admins. Logos live in R2 under sponsors/<id>/.
 export const sponsors = sqliteTable(
   "sponsors",
@@ -320,6 +330,9 @@ export const sponsors = sqliteTable(
     websiteUrl: text("website_url"),
     logoUrl: text("logo_url"),
     sortOrder: integer("sort_order").notNull().default(0),
+    level: text("level").$type<SponsorLevel>().notNull().default("sponsor"),
+    /** 1 (smallest) to 5 (largest): how big the logo is shown. */
+    weight: integer("weight").notNull().default(2),
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
@@ -339,6 +352,121 @@ export const siteTexts = sqliteTable(
   },
   (t) => [primaryKey({ columns: [t.locale, t.key] })],
 );
+
+// ---------------------------------------------------------------------------
+// Admin dashboard: content pages, first-party analytics, consent and settings
+// ---------------------------------------------------------------------------
+
+export const CONTENT_KINDS = ["page", "post"] as const;
+export const CONTENT_STATUSES = ["draft", "published"] as const;
+export type FaqItem = { qEn: string; aEn: string; qId: string; aId: string };
+
+/**
+ * Pages (privacy, terms, rules, about, faq) and news or recap posts, in English and Indonesian.
+ * A published page replaces the default text of the route with the same slug.
+ */
+export const contentPages = sqliteTable(
+  "content_pages",
+  {
+    id: id(),
+    slug: text("slug").notNull().unique(),
+    kind: text("kind").$type<(typeof CONTENT_KINDS)[number]>().notNull().default("page"),
+    status: text("status").$type<(typeof CONTENT_STATUSES)[number]>().notNull().default("draft"),
+    titleEn: text("title_en").notNull(),
+    titleId: text("title_id").notNull(),
+    bodyEn: text("body_en").notNull().default(""),
+    bodyId: text("body_id").notNull().default(""),
+    seoTitleEn: text("seo_title_en"),
+    seoTitleId: text("seo_title_id"),
+    seoDescriptionEn: text("seo_description_en"),
+    seoDescriptionId: text("seo_description_id"),
+    ogImageUrl: text("og_image_url"),
+    indexable: integer("indexable", { mode: "boolean" }).notNull().default(true),
+    faq: text("faq", { mode: "json" }).$type<FaqItem[]>().notNull().$defaultFn(() => []),
+    publishedAt: integer("published_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index("content_pages_kind_status_idx").on(t.kind, t.status, t.publishedAt),
+    check("content_pages_kind_check", inList("kind", CONTENT_KINDS)),
+    check("content_pages_status_check", inList("status", CONTENT_STATUSES)),
+  ],
+);
+
+export const DEVICES = ["mobile", "tablet", "desktop"] as const;
+
+/**
+ * One row per page view. Without consent `visitorKey` and `sessionKey` hold the same salted daily
+ * hash (the salt is deleted after two days), and `visitorId`, `userId` stay empty. With analytics
+ * consent they hold the first-party visitor and session ids. Raw IP addresses are never stored.
+ */
+export const analyticsEvents = sqliteTable(
+  "analytics_events",
+  {
+    id: id(),
+    ts: integer("ts", { mode: "timestamp_ms" }).notNull(),
+    type: text("type").notNull().default("pageview"),
+    path: text("path").notNull(),
+    referrerHost: text("referrer_host"),
+    utmSource: text("utm_source"),
+    utmMedium: text("utm_medium"),
+    utmCampaign: text("utm_campaign"),
+    utmContent: text("utm_content"),
+    utmTerm: text("utm_term"),
+    device: text("device").$type<(typeof DEVICES)[number]>(),
+    browser: text("browser"),
+    country: text("country"),
+    city: text("city"),
+    consented: integer("consented", { mode: "boolean" }).notNull().default(false),
+    visitorKey: text("visitor_key").notNull(),
+    sessionKey: text("session_key").notNull(),
+    visitorId: text("visitor_id"),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    isLanding: integer("is_landing", { mode: "boolean" }).notNull().default(false),
+  },
+  (t) => [
+    index("analytics_events_ts_idx").on(t.ts),
+    index("analytics_events_path_ts_idx").on(t.path, t.ts),
+    index("analytics_events_visitor_idx").on(t.visitorId),
+    index("analytics_events_user_idx").on(t.userId, t.ts),
+  ],
+);
+
+/** A consented first-party visitor id linked to the account that signed in on that browser. */
+export const visitorLinks = sqliteTable(
+  "visitor_links",
+  {
+    visitorId: text("visitor_id").primaryKey(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [index("visitor_links_user_idx").on(t.userId)],
+);
+
+/** Every consent choice, newest wins. `id` is also stored in the visitor's consent cookie. */
+export const consents = sqliteTable(
+  "consents",
+  {
+    id: id(),
+    consentId: text("consent_id").notNull(),
+    userId: text("user_id").references(() => users.id, { onDelete: "cascade" }),
+    analytics: integer("analytics", { mode: "boolean" }).notNull(),
+    marketing: integer("marketing", { mode: "boolean" }).notNull(),
+    version: text("version").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("consents_consent_id_idx").on(t.consentId, t.createdAt), index("consents_user_idx").on(t.userId, t.createdAt)],
+);
+
+/** Admin settings (pixel ids, Search Console, SEO keywords, last SEO check), one JSON value per key. */
+export const siteSettings = sqliteTable("site_settings", {
+  key: text("key").primaryKey(),
+  value: text("value", { mode: "json" }).notNull(),
+  updatedAt: updatedAt(),
+});
 
 // Development and test only: emails captured when EMAIL_PROVIDER=log, so e2e tests can
 // read verification links. Never written in preview or production.
@@ -364,5 +492,10 @@ export const schema = {
   auditLog,
   sponsors,
   siteTexts,
+  contentPages,
+  analyticsEvents,
+  visitorLinks,
+  consents,
+  siteSettings,
   devEmailOutbox,
 };

@@ -111,13 +111,25 @@ export function TournamentForm({
 
       <Section title={t("sections.points")}>
         <p className="text-sm text-muted-foreground">{t("bonusHint")}</p>
-        <div className="grid gap-4 sm:grid-cols-5">
-          {BONUS_KEYS.map((k) => (
-            <Field key={k} label={t(`bonus.${k}`)} error={e(`bonus_${k}`)}>
-              <Input name={`bonus_${k}`} inputMode="numeric" defaultValue={v(`bonus_${k}`)} />
-            </Field>
-          ))}
-        </div>
+        <table className="w-full max-w-md text-sm">
+          <thead className="border-b border-border text-left text-xs text-muted-foreground">
+            <tr>
+              <th scope="col" className="py-2 pr-4 font-medium">{t("bonusPlacement")}</th>
+              <th scope="col" className="py-2 font-medium">{t("bonusPoints")}</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-border">
+            {BONUS_KEYS.map((k) => (
+              <tr key={k}>
+                <th scope="row" className="py-2 pr-4 text-left font-medium"><label htmlFor={`bonus_${k}`}>{t(`bonus.${k}`)}</label></th>
+                <td className="py-2">
+                  <Input id={`bonus_${k}`} name={`bonus_${k}`} inputMode="numeric" className="max-w-32" defaultValue={v(`bonus_${k}`)} aria-invalid={Boolean(e(`bonus_${k}`))} />
+                  {e(`bonus_${k}`) && <p role="alert" className="mt-1 text-xs text-danger">{e(`bonus_${k}`)}</p>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </Section>
 
       <Button type="submit" disabled={pending}>{id ? ta("save") : ta("create")}</Button>

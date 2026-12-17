@@ -22,7 +22,10 @@ describe("parseSponsorForm", () => {
     return f;
   };
   it("accepts a minimal sponsor", () => {
-    expect(parseSponsorForm(fd({ name: "Toko A", websiteUrl: "", sortOrder: "" })).data).toEqual({ name: "Toko A", websiteUrl: null, sortOrder: 0, active: false });
+    expect(parseSponsorForm(fd({ name: "Toko A", websiteUrl: "", sortOrder: "" })).data).toEqual({ name: "Toko A", websiteUrl: null, level: "sponsor", weight: 2, sortOrder: 0, active: false });
+  });
+  it("adds https:// to a bare domain and keeps the level and weight", () => {
+    expect(parseSponsorForm(fd({ name: "Marvel", websiteUrl: "marvel.co.id", level: "partner", weight: "4", sortOrder: "" })).data).toMatchObject({ websiteUrl: "https://marvel.co.id", level: "partner", weight: 4 });
   });
   it("rejects a non-http link and a missing name", () => {
     const r = parseSponsorForm(fd({ name: "", websiteUrl: "javascript:alert(1)", sortOrder: "1", active: "on" }));

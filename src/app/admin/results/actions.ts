@@ -3,14 +3,14 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { registrations, results, tournaments, users } from "@/db/schema";
+import { PLACEMENTS, registrations, results, tournaments, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { checkResults, type ResultsProblem } from "@/lib/domain/results-input";
 import { resultsPublishedMessage } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/send";
 import { tournamentRef } from "@/lib/entry-notify";
 import { getEnv } from "@/lib/env";
-import { pointsFor } from "@/lib/leaderboard";
+import { placeOfPlacement, placementFromPlace, pointsFor } from "@/lib/leaderboard";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 
@@ -18,7 +18,7 @@ export type ResultsActionResult = { ok: true; emailed?: number } | { ok: false; 
 
 const n = z.number().int().min(0).max(10000).nullable();
 const rowsSchema = z
-  .array(z.object({ userId: z.string().min(1), place: z.number().int().min(1).max(10000).nullable(), wins: n, losses: n, noShowLosses: n, score: z.number().min(0).max(1e9).nullable() }))
+  .array(z.object({ userId: z.string().min(1), placement: z.enum(PLACEMENTS).nullable(), wins: n, losses: n, noShowLosses: n }))
   .max(1000);
 
 /** Players allowed in a tournament's results: confirmed entries plus anyone already in its results. */
@@ -59,10 +59,12 @@ export async function saveResults(tournamentId: string, input: unknown): Promise
   const now = new Date();
   // D1 allows at most 100 bound values per statement, so removed rows are deleted one by one.
   const keep = new Set(parsed.data.map((r) => r.userId));
+  const placements = parsed.data.map((r) => r.placement!);
   const batch = [
     ...before.filter((r) => !keep.has(r.userId)).map((r) => db.delete(results).where(eq(results.id, r.id))),
     ...parsed.data.map((r) => {
-      const values = { place: r.place!, wins: r.wins, losses: r.losses, noShowLosses: r.noShowLosses, score: r.score, pointsAwarded: published ? pointsFor({ ...r, place: r.place! }, t.bonusPoints, parsed.data.length) : null, updatedAt: now };
+      const record = { place: placeOfPlacement(r.placement!, placements), placement: r.placement!, wins: r.wins, losses: r.losses, noShowLosses: r.noShowLosses };
+      const values = { ...record, pointsAwarded: published ? pointsFor(record, t.bonusPoints, parsed.data.length) : null, updatedAt: now };
       return db.insert(results).values({ id: crypto.randomUUID(), tournamentId, userId: r.userId, ...values }).onConflictDoUpdate({ target: [results.tournamentId, results.userId], set: values });
     }),
     db.update(tournaments).set({ updatedAt: now }).where(eq(tournaments.id, tournamentId)),
@@ -83,7 +85,7 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
   if (t.resultsPublishedAt || !["registration_closed", "in_progress", "completed"].includes(t.status)) return { ok: false, error: { kind: "status" } };
   const rows = await db.select().from(results).where(eq(results.tournamentId, tournamentId));
   if (rows.length === 0) return { ok: false, error: { kind: "noResults" } };
-  const problem = checkResults(rows, new Set(rows.map((r) => r.userId)));
+  const problem = checkResults(rows.map((r) => ({ userId: r.userId, placement: r.placement ?? placementFromPlace(r.place) })), new Set(rows.map((r) => r.userId)));
   if (problem) return { ok: false, error: problem };
 
   const now = new Date();
@@ -114,7 +116,7 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
     rows.map(async (r) => {
       const u = recipients.find((x) => x.id === r.userId);
       if (!u || u.deletedAt || u.email.endsWith(".invalid")) return;
-      await sendEmail(env, resultsPublishedMessage(u.email, ref, { place: r.place, points: points.get(r.id)! }));
+      await sendEmail(env, resultsPublishedMessage(u.email, ref, { placement: r.placement ?? placementFromPlace(r.place), points: points.get(r.id)! }));
       emailed++;
     }),
   );

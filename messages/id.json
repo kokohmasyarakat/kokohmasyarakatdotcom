@@ -29,7 +29,12 @@
   "footer": {
     "rules": "Peraturan umum",
     "privacy": "Privasi",
-    "terms": "Ketentuan"
+    "terms": "Ketentuan",
+    "about": "Tentang",
+    "faq": "Tanya jawab",
+    "news": "Berita",
+    "contact": "Kontak",
+    "cookies": "Pengaturan cookie"
   },
   "home": {
     "heroTitle": "Seri turnamen Kokoh Masyarakat",
@@ -53,7 +58,25 @@
     "leagueTournaments": "Turnamen",
     "leaguePlayers": "Pemain di klasemen",
     "emptyLeague": "Belum ada liga yang berjalan. Cek lagi nanti.",
-    "sponsors": "Sponsor kami"
+    "sponsors": "Sponsor",
+    "partners": "Partner",
+    "leaguePlayed": "Selesai dimainkan",
+    "leagueBestOf": "{count} turnamen terbaik setiap pemain yang dihitung.",
+    "pts": "{points} poin",
+    "live": "Live",
+    "startsIn": "Mulai dalam",
+    "days": "Hari",
+    "hours": "Jam",
+    "minutes": "Menit",
+    "seconds": "Detik",
+    "champion": "Juara",
+    "leader": "{name} memimpin dengan {points} poin",
+    "resultLine": "{tournament}: {name} juara",
+    "openLine": "Pendaftaran dibuka: {tournament}",
+    "stageTitle": "3 besar liga",
+    "details": "Detail",
+    "backToPodium": "Kembali ke podium",
+    "players": "Pemain"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",
@@ -84,7 +107,8 @@
       "haveAccount": "Sudah punya akun?",
       "login": "Masuk",
       "doneTitle": "Cek email kamu",
-      "doneBody": "Kami mengirim tautan konfirmasi ke {email}. Kamu sudah bisa melihat-lihat; konfirmasi email untuk ikut turnamen."
+      "doneBody": "Kami mengirim tautan konfirmasi ke {email}. Kamu sudah bisa melihat-lihat; konfirmasi email untuk ikut turnamen.",
+      "consent": "Saya berusia 18 tahun atau lebih, atau orang tua/wali saya menyetujui akun ini. Saya menerima <terms>ketentuan penggunaan</terms> dan <privacy>kebijakan privasi</privacy>."
     },
     "verify": {
       "title": "Konfirmasi email",
@@ -102,7 +126,8 @@
       "title": "Buat kata sandi baru",
       "submit": "Simpan kata sandi",
       "done": "Kata sandi diganti. Masuk dengan kata sandi baru.",
-      "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru."
+      "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+      "inviteTitle": "Buat kata sandi"
     },
     "errors": {
       "required": "Wajib diisi.",
@@ -119,7 +144,8 @@
       "captchaPending": "Tunggu pemeriksaan keamanan selesai. Jika muncul kotak \"Verifikasi bahwa Anda adalah manusia\", centang dulu, lalu tekan tombol lagi.",
       "phone": "Masukkan nomor telepon yang valid, misalnya 0812 3456 7890.",
       "wrongPassword": "Kata sandi saat ini salah.",
-      "generic": "Terjadi kesalahan. Coba lagi."
+      "generic": "Terjadi kesalahan. Coba lagi.",
+      "agree": "Centang kotak ini untuk membuat akun."
     }
   },
   "me": {
@@ -155,7 +181,11 @@
     "deleteConfirmLabel": "Ketik HAPUS untuk konfirmasi",
     "deleteSubmit": "Hapus akun saya",
     "upcoming": "Akan datang",
-    "past": "Sudah lewat"
+    "past": "Sudah lewat",
+    "dataTitle": "Data Anda",
+    "dataBody": "Unduh semua data kami tentang Anda (akun, pendaftaran, hasil, pilihan persetujuan dan kunjungan yang tertaut ke akun Anda), atau ubah pilihan cookie. Menghapus akun di bawah juga menghapus riwayat kunjungan Anda.",
+    "dataDownload": "Unduh data saya",
+    "dataCookies": "Pengaturan cookie"
   },
   "admin": {
     "title": "Admin",
@@ -165,8 +195,13 @@
       "tournaments": "Turnamen",
       "users": "Pengguna",
       "audit": "Log audit",
-      "sponsors": "Sponsor",
-      "content": "Teks situs"
+      "sponsors": "Sponsor dan partner",
+      "content": "Teks situs",
+      "pages": "Halaman",
+      "analytics": "Analitik",
+      "audiences": "Audiens",
+      "seo": "SEO",
+      "settings": "Pengaturan"
     },
     "dashboard": {
       "upcoming": "Turnamen mendatang",
@@ -189,7 +224,6 @@
       "slugHint": "Huruf kecil, angka dan tanda hubung. Kosongkan untuk dibuat dari nama.",
       "description": "Deskripsi",
       "descriptionHint": "Boleh memakai Markdown.",
-      "seasonYear": "Tahun musim",
       "status": "Status",
       "bestN": "X: jumlah turnamen terbaik yang dihitung",
       "tiebreakers": "Penentu jika seri, berurutan",
@@ -200,7 +234,10 @@
       "delete": "Hapus seri",
       "deleteWarning": "Ini menghapus seri dan klasemennya secara permanen. {count} turnamennya tetap ada, beserta pendaftaran dan hasilnya, sebagai turnamen tersendiri. Tindakan ini tidak bisa dibatalkan.",
       "scoringNote": "Skor setiap turnamen adalah (5 per menang + 2 per kalah + 1 per kalah WO + bonus posisi) × jumlah peserta. Poin bonus diatur di setiap turnamen.",
-      "bestNHint": "Pemain yang ikut lebih dari X turnamen di seri ini hanya dihitung X skor terbaiknya."
+      "bestNHint": "Pemain yang ikut lebih dari X turnamen di seri ini hanya dihitung X skor terbaiknya.",
+      "season": "Musim",
+      "seasonHint": "Misalnya 2026 atau 2026/2027.",
+      "leaderboardSection": "Aturan klasemen (poin diatur di setiap turnamen)"
     },
     "tournaments": {
       "listTitle": "Turnamen",
@@ -215,7 +252,7 @@
         "when": "Tanggal dan waktu (WIB)",
         "where": "Lokasi",
         "entry": "Pendaftaran",
-        "points": "Poin bonus"
+        "points": "Poin peringkat (diatur per turnamen)"
       },
       "series": "Seri",
       "noSeries": "Tanpa seri (berdiri sendiri)",
@@ -245,7 +282,6 @@
       "statusTitle": "Status",
       "statusNow": "Status sekarang: {status}",
       "changeTo": "Ubah ke",
-      "moveTo": "Ubah ke \"{status}\"",
       "cancel": "Batalkan turnamen",
       "cancelConfirm": "Batalkan turnamen ini? Semua pemain terdaftar akan menerima email. Ketik BATAL untuk konfirmasi.",
       "duplicate": "Duplikat",
@@ -277,7 +313,13 @@
         "top4": "Top 4",
         "top8": "Top 8",
         "top16": "Top 16"
-      }
+      },
+      "bonusPlacement": "Peringkat",
+      "bonusPoints": "Poin bonus",
+      "statusChange": "Ubah status ke",
+      "statusChoose": "Pilih status…",
+      "statusApply": "Terapkan status",
+      "statusConfirm": "Ubah status ke \"{status}\"? Pemain bisa menerima email."
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -299,7 +341,12 @@
       "tiebreakers": "Pilih setiap penentu satu kali saja.",
       "transition": "Perubahan status itu tidak diizinkan.",
       "generic": "Terjadi kesalahan. Coba lagi.",
-      "form": "Periksa kolom yang ditandai."
+      "form": "Periksa kolom yang ditandai.",
+      "season": "Gunakan tahun seperti 2026, atau dua tahun seperti 2026/2027.",
+      "fileTooLarge": "Logo lebih besar dari 2 MB.",
+      "notAnImage": "Gunakan gambar JPEG, PNG atau WebP.",
+      "faq": "Tulis setiap pertanyaan sebagai \"Q: …\" dan jawabannya di baris berikutnya sebagai \"A: …\".",
+      "faqCount": "Bahasa Inggris dan Indonesia perlu jumlah pertanyaan yang sama (atau kosongkan salah satunya)."
     },
     "entries": {
       "title": "Peserta: {name}",
@@ -349,21 +396,47 @@
         "title": "Tambah pemain",
         "existing": "Pemain dengan akun",
         "walkin": "Walk-in tanpa akun",
-        "email": "Email",
-        "emailPlaceholder": "pemain@email.com",
         "name": "Nama lengkap",
         "namePlaceholder": "Nama lengkap",
         "displayName": "Nama tampilan",
         "displayNamePlaceholder": "nama_tampilan",
         "existingHint": "Ditambahkan sebagai terkonfirmasi, walaupun turnamen penuh. Pemain mendapat email.",
-        "walkinHint": "Membuat profil pemain tanpa login supaya hasilnya tercatat. Ditambahkan sebagai terkonfirmasi.",
+        "walkinHint": "Langsung ditambahkan sebagai terkonfirmasi. Kalau ada email, pemain juga menerima tautan untuk membuat akun.",
         "submit": "Tambah pemain",
         "added": "Pemain ditambahkan.",
         "errors": {
-          "noUser": "Tidak ada akun dengan email itu.",
+          "noUser": "Pemain itu sudah tidak ada.",
           "already": "Pemain ini sudah punya pendaftaran aktif.",
           "displayNameTaken": "Nama tampilan itu sudah dipakai.",
-          "invalid": "Periksa isian lalu coba lagi."
+          "invalid": "Periksa isian lalu coba lagi.",
+          "emailTaken": "Email itu sudah dipakai akun lain. Cari pemain itu saja."
+        },
+        "search": "Cari pemain",
+        "searchPlaceholder": "Ketik nama, nama tampilan atau email",
+        "noMatches": "Pemain tidak ditemukan.",
+        "alreadyIn": "Sudah terdaftar",
+        "walkinEmail": "Email (opsional)",
+        "walkinEmailPlaceholder": "Email (opsional)",
+        "addedInvited": "Pemain ditambahkan dan diundang membuat akun."
+      },
+      "bulk": {
+        "selectAll": "Pilih semua",
+        "select": "Pilih {name}",
+        "selected": "{count} dipilih",
+        "action": "Aksi massal",
+        "choose": "Pilih aksi…",
+        "apply": "Terapkan ke yang dipilih",
+        "confirm": "{action} untuk {count} pendaftaran? Pemain bisa menerima email.",
+        "result": "{done} diperbarui{failed, plural, =0 {.} other {, # tidak bisa.}}",
+        "actions": {
+          "confirm": "Konfirmasi",
+          "waitlist": "Pindah ke daftar tunggu",
+          "reject": "Tolak",
+          "noShow": "Tandai tidak hadir",
+          "checkIn": "Check-in",
+          "undoCheckIn": "Batalkan check-in",
+          "paid": "Tandai lunas",
+          "unpaid": "Tandai belum bayar"
         }
       }
     },
@@ -371,21 +444,21 @@
       "title": "Hasil: {name}",
       "back": "Kembali ke turnamen",
       "entries": "Peserta",
-      "statusNone": "Belum ada hasil. Isi posisi setiap pemain, simpan sebagai draf, lalu umumkan.",
+      "statusNone": "Belum ada hasil. Pilih peringkat dan isi M, K dan WO setiap pemain, simpan sebagai draf, lalu umumkan.",
       "statusDraft": "Draf tersimpan. Pemain dan klasemen belum melihatnya sampai kamu mengumumkan.",
       "statusPublished": "Diumumkan {date}. Perubahan yang kamu simpan sekarang menghitung ulang poin turnamen ini dan tercatat di log audit.",
       "notYet": "Hasil bisa diisi setelah pendaftaran ditutup.",
       "noPlayers": "Belum ada pemain terkonfirmasi. Konfirmasi atau tambah pemain di halaman peserta dulu.",
       "notCheckedIn": "belum check-in",
-      "emptyRowHint": "Kosongkan seluruh baris untuk pemain yang tidak bermain. Posisi seri berbagi tempat, dan posisi berikutnya dilewati (1, 2, 3, 3, 5).",
+      "emptyRowHint": "Kosongkan seluruh baris untuk pemain yang tidak bermain.",
       "col": {
         "player": "Pemain",
-        "place": "Posisi",
         "wins": "M",
         "losses": "K",
-        "score": "Skor",
-        "points": "Poin",
-        "noShowLosses": "WO"
+        "noShowLosses": "WO",
+        "placement": "Peringkat",
+        "bonus": "Poin bonus",
+        "finalScore": "Skor akhir"
       },
       "saveDraft": "Simpan draf",
       "saveAndRecompute": "Simpan dan hitung ulang poin",
@@ -399,24 +472,34 @@
       "publishedNow": "{count, plural, =0 {Hasil diumumkan.} other {Hasil diumumkan. # pemain dikirimi email.}}",
       "recalculated": "Poin dihitung ulang.",
       "errors": {
-        "missingPlace": "{player} belum punya posisi.",
+        "missingPlace": "{player} belum punya peringkat.",
         "unknownPlayer": "{player} bukan pemain terkonfirmasi di turnamen ini.",
-        "places": "Posisi tidak cocok: seharusnya {expected}, tertulis {got}. Posisi seri berbagi tempat dan melewati posisi berikutnya (1, 2, 3, 3, 5).",
         "empty": "Isi setidaknya satu hasil.",
         "status": "Tidak bisa pada status turnamen saat ini. Muat ulang halaman.",
         "noResults": "Simpan hasil sebelum mengumumkan.",
         "invalid": "Ada isian yang salah. Periksa lalu coba lagi.",
-        "number": "{player}: gunakan bilangan bulat (skor boleh desimal)."
+        "number": "{player}: M, K dan WO harus bilangan bulat.",
+        "tooMany": "Terlalu banyak pemain di {placement}: paling banyak {max}."
       },
       "paste": {
-        "title": "Tempel dari spreadsheet",
-        "hint": "Satu pemain per baris: display_name, posisi, menang, kalah, wo (kalah WO), skor. Dipisah koma, titik koma atau tab; baris judul dilewati. Baris mengisi tabel di bawah; simpan agar tersimpan.",
+        "title": "Atau tempel dari spreadsheet",
+        "hint": "Satu pemain per baris: nama tampilan, peringkat (juara 1, juara 2, top 4, top 8, top 16 atau kosong), menang, kalah, WO.",
         "apply": "Isi tabel",
         "applied": "{count} baris terisi. Periksa, lalu simpan.",
-        "columns": "Baris {line}: perlu setidaknya nama dan posisi.",
-        "unknownPlayer": "Baris {line}: tidak ada pemain terkonfirmasi dengan nama tampilan itu.",
-        "number": "Baris {line}: posisi harus bilangan bulat mulai 1, dan nilai lain berupa angka.",
-        "duplicate": "Baris {line}: pemain ini sudah ada."
+        "columns": "Baris {line}: kolom kurang.",
+        "unknownPlayer": "Baris {line}: tidak ada pemain terkonfirmasi dengan nama itu.",
+        "number": "Baris {line}: M, K dan WO harus bilangan bulat.",
+        "duplicate": "Baris {line}: pemain ini tercantum dua kali.",
+        "placement": "Baris {line}: peringkat tidak dikenal."
+      },
+      "choosePlacement": "Pilih…",
+      "sort": "Urutkan menurut peringkat",
+      "formula": "Skor akhir = (5 × M + 2 × K + 1 × WO + poin bonus) × {participants} peserta. Berubah langsung saat kamu mengetik.",
+      "savedScore": "tersimpan: {points}",
+      "upload": {
+        "button": "Unggah spreadsheet",
+        "hint": "Excel (.xlsx) atau CSV. Kolom: pemain, peringkat, M, K, WO. Baris judul boleh ada atau tidak.",
+        "unreadable": "File itu tidak bisa dibaca. Simpan sebagai .xlsx atau .csv lalu coba lagi."
       }
     },
     "users": {
@@ -461,7 +544,20 @@
         "self": "Kamu tidak bisa melakukan itu pada akunmu sendiri.",
         "invalid": "Tidak bisa untuk pengguna ini."
       },
-      "editProfile": "Ubah profil"
+      "editProfile": "Ubah profil",
+      "invite": {
+        "title": "Undang untuk membuat akun",
+        "hint": "Pemain ini belum punya login. Tambahkan emailnya dan dia akan menerima tautan untuk membuat kata sandi. Hasilnya tetap tersimpan.",
+        "email": "Email",
+        "send": "Kirim undangan",
+        "resend": "Kirim ulang undangan",
+        "sent": "Undangan terkirim ke {email}.",
+        "errors": {
+          "emailTaken": "Email itu sudah dipakai akun lain.",
+          "hasLogin": "Pemain ini sudah bisa login.",
+          "invalid": "Masukkan alamat email yang valid."
+        }
+      }
     },
     "audit": {
       "title": "Log audit",
@@ -485,16 +581,16 @@
       }
     },
     "sponsors": {
-      "listTitle": "Sponsor",
-      "new": "Sponsor baru",
-      "newTitle": "Sponsor baru",
-      "editTitle": "Ubah sponsor",
-      "empty": "Belum ada sponsor. Tambahkan yang pertama; akan tampil di beranda.",
-      "back": "Semua sponsor",
+      "listTitle": "Sponsor dan partner",
+      "new": "Sponsor atau partner baru",
+      "newTitle": "Sponsor atau partner baru",
+      "editTitle": "Ubah sponsor atau partner",
+      "empty": "Belum ada sponsor atau partner. Tambahkan yang pertama; tampil di beranda.",
+      "back": "Semua sponsor dan partner",
       "details": "Sponsor",
       "name": "Nama",
       "websiteUrl": "Situs web",
-      "websiteUrlHint": "Opsional. Logo akan menautkan ke sini.",
+      "websiteUrlHint": "Opsional, misalnya marvel.co.id. Logo menautkan ke sini.",
       "sortOrder": "Urutan",
       "sortOrderHint": "Angka lebih kecil tampil lebih dulu.",
       "active": "Tampilkan di beranda",
@@ -507,7 +603,27 @@
       "cover": "Logo",
       "coverUpload": "Unggah logo",
       "coverRemove": "Hapus logo",
-      "coverHint": "PNG dengan latar transparan paling bagus. JPEG, PNG atau WebP, maksimal 2 MB."
+      "coverHint": "PNG dengan latar transparan paling bagus. JPEG, PNG atau WebP, maksimal 2 MB.",
+      "level": "Tingkat",
+      "levelHint": "Partner (misalnya penerbit TCG) ditampilkan terpisah dari sponsor.",
+      "levels": {
+        "title": "Sponsor utama",
+        "gold": "Sponsor emas",
+        "silver": "Sponsor perak",
+        "sponsor": "Sponsor",
+        "partner": "Partner"
+      },
+      "weight": "Ukuran logo",
+      "weightHint": "Logo yang lebih besar tampil lebih dulu.",
+      "weights": {
+        "1": "Sangat kecil",
+        "2": "Kecil",
+        "3": "Sedang",
+        "4": "Besar",
+        "5": "Sangat besar"
+      },
+      "logo": "Logo",
+      "logoHint": "Opsional. JPEG, PNG atau WebP, maksimal 2 MB. PNG transparan paling bagus."
     },
     "content": {
       "title": "Teks situs",
@@ -529,17 +645,310 @@
       "typeToConfirm": "Ketik HAPUS untuk konfirmasi.",
       "failed": "Gagal menghapus. Muat ulang halaman lalu coba lagi.",
       "cancel": "Batal"
+    },
+    "pages": {
+      "listTitle": "Halaman dan tulisan",
+      "new": "Halaman atau tulisan baru",
+      "newTitle": "Halaman atau tulisan baru",
+      "back": "Semua halaman",
+      "view": "Lihat",
+      "delete": "Hapus halaman",
+      "deleteWarning": "Halaman dihapus. Halaman bawaan (privasi, ketentuan, peraturan, tentang, tanya jawab) kembali ke teks bawaan.",
+      "empty": "Belum ada halaman.",
+      "builtinTitle": "Halaman bawaan yang masih memakai teks bawaan",
+      "builtinHint": "Halaman ini menampilkan teks sementara sampai Anda menerbitkan versi Anda di sini.",
+      "noindex": "disembunyikan dari pencarian",
+      "missingId": "bahasa Indonesia belum ada",
+      "basics": "Halaman",
+      "slug": "Alamat web",
+      "slugHint": "about, rules, privacy, terms dan faq menggantikan halaman itu. Tulisan muncul di /news/.",
+      "kind": "Jenis",
+      "kinds": {
+        "page": "Halaman",
+        "post": "Berita atau laporan"
+      },
+      "status": "Status",
+      "statuses": {
+        "draft": "Draf",
+        "published": "Terbit"
+      },
+      "pageTitle": "Judul",
+      "body": "Teks",
+      "bodyHint": "Markdown: ## judul, **tebal**, - daftar, [tautan](/tournaments).",
+      "faq": "Tanya jawab",
+      "faqHint": "Opsional. Satu blok per pertanyaan: \"Q: …\" lalu \"A: …\". Ditampilkan di halaman dan diberikan ke mesin pencari dan AI sebagai data FAQ.",
+      "seo": "Pencarian dan berbagi",
+      "seoTitle": "Judul pencarian",
+      "seoTitleHint": "Sekitar 60 karakter. Kosong memakai judul halaman.",
+      "seoDescription": "Deskripsi pencarian",
+      "seoDescriptionHint": "120 sampai 160 karakter yang membuat orang mengeklik.",
+      "ogImage": "Gambar media sosial",
+      "ogImageHint": "Tautan ke gambar 1200×630 (https:// atau /media/…). Kosong memakai gambar situs.",
+      "indexable": "Tampilkan di mesin pencari",
+      "indexableHint": "Mati menambahkan noindex dan mengeluarkan halaman dari sitemap.",
+      "lang": {
+        "En": "Inggris",
+        "Id": "Indonesia"
+      }
+    },
+    "analytics": {
+      "title": "Analitik",
+      "intro": "Milik sendiri, disimpan di database situs. Pengunjung yang tidak menerima analitik dihitung secara anonim per hari; hanya pengunjung yang setuju yang diikuti antar hari dan ditautkan ke akunnya.",
+      "days": "{n} hari",
+      "visitors": "Pengunjung",
+      "sessions": "Sesi",
+      "pageviews": "Tampilan halaman",
+      "perVisitor": "{n} per pengunjung",
+      "consented": "Menerima analitik",
+      "consentedHint": "{n} pengunjung",
+      "daily": "Pengunjung per hari",
+      "dayTooltip": "{day}: {visitors} pengunjung, {pageviews} tampilan halaman",
+      "funnel": "Corong",
+      "funnelHint": "Pengunjung dalam periode, lalu pemain yang mendaftar akun dalam periode: berapa yang ikut turnamen, dan berapa yang punya hasil.",
+      "steps": {
+        "visit": "Berkunjung",
+        "signup": "Buat akun",
+        "entry": "Ikut turnamen",
+        "result": "Punya hasil"
+      },
+      "lists": {
+        "source": "Sumber",
+        "campaign": "Kampanye UTM",
+        "referrer": "Situs perujuk",
+        "landing": "Halaman pendaratan",
+        "page": "Halaman",
+        "device": "Perangkat",
+        "browser": "Browser dan aplikasi",
+        "country": "Negara",
+        "city": "Kota (hanya yang setuju)"
+      },
+      "empty": "Belum ada data.",
+      "tournaments": "Halaman turnamen",
+      "tournament": "Turnamen",
+      "entries": "Pendaftaran",
+      "conversion": "Pendaftaran per pengunjung",
+      "tournamentsHint": "Pendaftaran menghitung semua pendaftaran aktif, termasuk yang sebelum periode."
+    },
+    "audiences": {
+      "title": "Audiens pemasaran ulang",
+      "intro": "Pemain dikelompokkan menurut apa yang mereka lakukan, untuk iklan dan pengingat. Hanya kunjungan orang yang menerima analitik yang ditautkan ke akun, dan CSV hanya berisi pemain yang menerima pemasaran. Setiap ekspor dicatat di log audit.",
+      "players": "pemain",
+      "exportable": "dengan persetujuan pemasaran",
+      "export": "Unduh CSV",
+      "nothingToExport": "Belum ada di grup ini yang menerima pemasaran.",
+      "footnote": "Unggah CSV sebagai daftar pelanggan di Meta Ads, Google Ads atau TikTok Ads; mereka mencocokkannya dengan pengguna mereka. Hapus file setelah diunggah. Pemain di bawah 18 tahun tidak boleh ditargetkan: situs belum menanyakan usia.",
+      "items": {
+        "viewed_no_entry": {
+          "name": "Melihat turnamen tapi tidak daftar",
+          "description": "Melihat turnamen yang diumumkan atau dibuka dalam 30 hari terakhir dan belum mendaftar."
+        },
+        "lapsed_30d": {
+          "name": "Pernah main, tidak dalam 30 hari terakhir",
+          "description": "Minimal satu pendaftaran, tapi tidak ada dalam 30 hari terakhir."
+        },
+        "signed_up_no_entry": {
+          "name": "Punya akun, belum pernah daftar",
+          "description": "Sudah punya akun tapi belum pernah ikut turnamen."
+        },
+        "all_consented": {
+          "name": "Semua dengan persetujuan pemasaran",
+          "description": "Semua pemain yang pilihan terakhirnya mengizinkan pemasaran."
+        }
+      }
+    },
+    "settings": {
+      "title": "Pelacakan dan integrasi",
+      "pixels": "Piksel iklan",
+      "pixelsIntro": "Piksel hanya dimuat untuk pengunjung yang menerima pemasaran. Kosongkan kolom untuk mematikan piksel itu.",
+      "fields": {
+        "metaPixelId": "ID piksel Meta",
+        "tiktokPixelId": "ID piksel TikTok",
+        "ga4Id": "ID pengukuran Google Analytics 4",
+        "googleAdsId": "ID Google Ads",
+        "googleAdsSignupLabel": "Label konversi daftar akun Google Ads",
+        "googleAdsEntryLabel": "Label konversi pendaftaran turnamen Google Ads",
+        "verification": "Verifikasi Search Console",
+        "property": "Properti Search Console",
+        "primaryKeyword": "Frasa pencarian utama",
+        "contactEmail": "Email kontak publik",
+        "sameAs": "Profil resmi"
+      },
+      "hints": {
+        "verification": "Tempel tag HTML dari Search Console → Setelan → Verifikasi kepemilikan.",
+        "property": "Seperti yang ditampilkan Search Console, misalnya sc-domain:kokohmasyarakat.com.",
+        "primaryKeyword": "Misalnya nama game. Pemeriksaan SEO mencarinya di judul beranda dan llms.txt.",
+        "sameAs": "Instagram, TikTok, YouTube … satu tautan per baris. Ditambahkan ke data Organization."
+      },
+      "secretSet": "terpasang",
+      "secretMissing": "belum dipasang",
+      "secrets": {
+        "META_CAPI_TOKEN": "Token Meta Conversions API; mengirim pendaftaran turnamen dari server untuk pemain yang setuju.",
+        "GSC_SERVICE_ACCOUNT_JSON": "Kunci service account Google dengan akses baca ke properti Search Console."
+      },
+      "searchConsole": "Google Search Console",
+      "seo": "Fakta merek untuk mesin pencari dan AI"
+    },
+    "seo": {
+      "title": "SEO, GEO dan AEO",
+      "intro": "Memeriksa setiap halaman publik di sitemap seperti yang dilihat mesin pencari (profil pemain diambil sampelnya), ditambah robots.txt, sitemap, llms.txt dan fakta yang dibutuhkan mesin jawaban AI.",
+      "run": "Jalankan pemeriksaan",
+      "running": "Memeriksa…",
+      "runFailed": "Pemeriksaan gagal. Coba lagi.",
+      "never": "Belum pernah diperiksa. Tekan \"Jalankan pemeriksaan\".",
+      "lastRun": "Pemeriksaan terakhir {at}: {pages} halaman, {skipped} halaman pemain serupa dilewati.",
+      "crawl": "Perayapan",
+      "robots": "robots.txt menjawab ({status}) dan mengizinkan perayapan",
+      "robotsSitemap": "robots.txt menunjuk ke sitemap",
+      "sitemap": "Sitemap berisi {n} halaman",
+      "gscVerified": "Tag verifikasi Search Console terpasang",
+      "gscVerifiedHint": "Tambahkan di Pengaturan.",
+      "geo": "Fakta entitas (GEO)",
+      "llms": "llms.txt aktif ({words} kata)",
+      "llmsKeyword": "llms.txt menyebut nama game",
+      "setKeyword": "Isi frasa pencarian utama di Pengaturan.",
+      "organization": "Data Organization di beranda",
+      "sameAs": "Profil resmi ditautkan (sameAs)",
+      "contact": "Email kontak publik",
+      "keywordTitle": "Judul beranda menyebut nama game",
+      "aeo": "Kesiapan jawaban (AEO)",
+      "aeoHint": "Rata-rata halaman yang diindeks: data FAQ, judul berupa pertanyaan, teks yang cukup, deskripsi, data terstruktur dan tautan.",
+      "faqSchema": "Minimal satu halaman punya data FAQ",
+      "faqPage": "/faq menjawab 3 pertanyaan atau lebih",
+      "hreflang": "Bahasa Indonesia punya URL sendiri (hreflang)",
+      "hreflangHint": "Saat ini bahasa disimpan di cookie, jadi mesin pencari hanya melihat bahasa Inggris. Perubahan terpisah.",
+      "issues": "Masalah dan perbaikan",
+      "noIssues": "Tidak ada masalah.",
+      "severity": {
+        "error": "Galat",
+        "warning": "Peringatan",
+        "notice": "Catatan"
+      },
+      "onPages": "di {n} halaman",
+      "issueText": {
+        "status": {
+          "title": "Halaman tidak terbuka",
+          "fix": "Perbaiki atau hapus halaman, dan keluarkan dari sitemap."
+        },
+        "titleMissing": {
+          "title": "Tanpa judul",
+          "fix": "Beri judul halaman (Halaman → Judul pencarian)."
+        },
+        "titleLong": {
+          "title": "Judul terlalu panjang",
+          "fix": "Buat judul di bawah sekitar 60 karakter agar tidak terpotong."
+        },
+        "titleShort": {
+          "title": "Judul terlalu pendek",
+          "fix": "Sebutkan isi halaman dan nama game atau kota."
+        },
+        "descriptionMissing": {
+          "title": "Tanpa deskripsi",
+          "fix": "Tulis deskripsi 120 sampai 160 karakter (Halaman → Deskripsi pencarian, atau deskripsi turnamen atau seri)."
+        },
+        "descriptionLong": {
+          "title": "Deskripsi terlalu panjang",
+          "fix": "Persingkat jadi 160 karakter; Google memotong sisanya."
+        },
+        "descriptionShort": {
+          "title": "Deskripsi terlalu pendek",
+          "fix": "Tulis 120 sampai 160 karakter yang membuat orang mengeklik."
+        },
+        "canonicalMissing": {
+          "title": "Tanpa tautan kanonis",
+          "fix": "Halaman yang memakai pageMetadata() mendapatkannya; periksa rutenya."
+        },
+        "canonicalOther": {
+          "title": "Kanonis menunjuk halaman lain",
+          "fix": "Wajar untuk duplikat; selain itu kanonis harus halaman itu sendiri."
+        },
+        "hreflangMissing": {
+          "title": "Tanpa hreflang",
+          "fix": "Bahasa Indonesia perlu URL sendiri (/id/…) dengan tautan hreflang. Direncanakan sebagai perubahan terpisah."
+        },
+        "ogImageMissing": {
+          "title": "Tanpa gambar media sosial",
+          "fix": "Tambahkan gambar agar tautan yang dibagikan di WhatsApp dan Instagram menampilkan gambar."
+        },
+        "ldInvalid": {
+          "title": "Data terstruktur rusak",
+          "fix": "Satu blok JSON-LD tidak bisa dibaca; periksa teks sumbernya."
+        },
+        "ldMissing": {
+          "title": "Tanpa data terstruktur",
+          "fix": "Tambahkan data schema.org (FAQ, Article, Event) agar mesin pencari dan AI memahami halaman."
+        },
+        "h1Missing": {
+          "title": "Tanpa judul utama",
+          "fix": "Setiap halaman butuh satu judul H1."
+        },
+        "h1Multiple": {
+          "title": "Beberapa judul utama",
+          "fix": "Pertahankan satu H1; jadikan yang lain H2."
+        },
+        "altMissing": {
+          "title": "Gambar tanpa teks alt",
+          "fix": "Jelaskan setiap gambar penting; gambar hiasan diberi alt=\"\"."
+        },
+        "fewInternalLinks": {
+          "title": "Sedikit tautan internal",
+          "fix": "Tautkan ke turnamen terkait, seri, tanya jawab atau berita."
+        },
+        "thinContent": {
+          "title": "Konten tipis",
+          "fix": "Tambahkan teks yang berguna: laporan, format, cara daftar, atau beri noindex pada halaman yang isinya sedikit."
+        },
+        "noindex": {
+          "title": "Disembunyikan dari pencarian",
+          "fix": "Wajar untuk halaman login dan draf; pastikan memang diinginkan."
+        }
+      },
+      "pages": "Halaman",
+      "cols": {
+        "page": "Halaman",
+        "title": "Judul",
+        "description": "Deskripsi",
+        "data": "Data terstruktur",
+        "words": "Kata",
+        "links": "Tautan",
+        "aeo": "AEO",
+        "issues": "Masalah"
+      },
+      "gsc": "Google Search Console",
+      "gscSetup": "Belum terhubung. Isi properti di Pengaturan dan tambahkan secret Worker GSC_SERVICE_ACCOUNT_JSON (service account yang ditambahkan sebagai pengguna properti) untuk melihat klik, tayangan dan kueri di sini.",
+      "gscError": "Search Console tidak menjawab. Periksa nama properti dan akses service account.",
+      "gscRange": "{from} sampai {to}",
+      "clicks": "Klik",
+      "impressions": "Tayangan",
+      "position": "Posisi rata-rata",
+      "query": "Kueri"
+    },
+    "activity": {
+      "title": "Kunjungan dan persetujuan",
+      "consent": "Persetujuan",
+      "analyticsOn": "analitik aktif",
+      "analyticsOff": "analitik mati",
+      "marketingOn": "pemasaran aktif",
+      "marketingOff": "pemasaran mati",
+      "noConsent": "Belum memilih saat login",
+      "firstTouch": "Kunjungan pertama dari",
+      "direct": "langsung",
+      "pageviews": "Tampilan halaman tertaut",
+      "sessions": "{n} sesi",
+      "browsers": "Browser tertaut",
+      "empty": "Belum ada kunjungan tertaut. Kunjungan ditautkan hanya setelah pemain menerima analitik dan login.",
+      "hint": "Disimpan 13 bulan, dihapus bersama akun.",
+      "export": "Ekspor data"
     }
   },
   "pages": {
     "aboutTitle": "Tentang",
-    "aboutBody": "Kokoh Masyarakat menyelenggarakan seri turnamen. Penyelenggara akan menambahkan cerita tentang komunitas di sini.",
+    "aboutBody": "Kokoh Masyarakat adalah komunitas yang menyelenggarakan liga trading card game, Liga Marvel Koko(H), di Indonesia. Kami mengadakan turnamen di tempat mitra, memublikasikan hasilnya, dan mengelola klasemen liga.\n\nSiapa pun bisa melihat jadwal, hasil, dan klasemen. Untuk bermain, buat akun gratis lalu daftar turnamen.\n\nKokoh Masyarakat adalah liga komunitas. Kami tidak berafiliasi dengan dan tidak didukung oleh Marvel atau penerbit game mana pun.\n\nKontak: kokoh.masyarakat@gmail.com",
     "rulesTitle": "Peraturan umum",
-    "rulesBody": "Peraturan umum untuk setiap turnamen dalam seri. Setiap halaman turnamen mencantumkan format dan peraturannya sendiri. Penyelenggara akan menambahkan teks lengkapnya di sini.",
+    "rulesBody": "Peraturan ini berlaku untuk setiap turnamen. Halaman setiap turnamen mencantumkan tanggal, tempat, format, biaya, dan peraturan tambahannya. Jika berbeda, yang berlaku adalah halaman turnamen.\n\n1. Peserta\nKamu perlu akun sendiri dengan email yang sudah dikonfirmasi. Satu akun per orang. Jika berusia di bawah 18 tahun, kamu perlu izin orang tua atau wali.\n\n2. Pendaftaran\nDaftar di halaman turnamen saat pendaftaran dibuka. Penyelenggara mungkin perlu menyetujui pendaftaranmu. Jika turnamen penuh, kamu bisa masuk daftar tunggu dan otomatis naik saat ada tempat. Jika tidak bisa hadir, batalkan sebelum pendaftaran ditutup atau beri tahu penyelenggara.\n\n3. Biaya pendaftaran\nJika berbayar, halaman turnamen menampilkan jumlah dan cara bayarnya.\n\n4. Poin\nSkor pertandingan adalah 5 poin per menang, 2 per kalah, dan 1 per kalah WO. Ditambah bonus posisi akhir, lalu dikali jumlah peserta. Halaman setiap seri menjelaskan berapa skor yang dihitung dan penentuan jika seri.\n\n5. Perilaku\nBermainlah dengan jujur dan hormati pemain lain, panitia, serta tempat acara. Curang, kasar, atau melecehkan bisa berakibat diskualifikasi atau pemblokiran.\n\n6. Keputusan\nPenyelenggara memutuskan sengketa. Jika menurutmu ada hasil yang salah, hubungi kami di kokoh.masyarakat@gmail.com.",
     "privacyTitle": "Kebijakan privasi",
-    "privacyBody": "Teks sementara. Penyelenggara akan menggantinya dengan kebijakan privasi lengkap. Kami menyimpan nama, email, nama tampilan, serta telepon dan kota (opsional) untuk menjalankan turnamen. Email dan telepon kamu tidak pernah ditampilkan untuk umum.",
+    "privacyBody": "Terakhir diperbarui: 17 Desember 2026\n\nKokoh Masyarakat mengelola situs ini dan menentukan penggunaan datamu. Kontak: kokoh.masyarakat@gmail.com\n\nData yang kami simpan\nNama lengkap, nama tampilan, email, kata sandi (hanya dalam bentuk hash), serta nomor telepon, kota, dan foto profil jika kamu mengisinya. Juga pendaftaran turnamen, status pembayaran, catatan pendaftaran, hasil, dan data teknis seperti alamat IP dan jenis peramban. Penyelenggara dapat menambahkan pemain tanpa akun, memakai nama dan, jika ada, email.\n\nYang tampil untuk umum\nNama tampilan, kota, foto profil, pendaftaran turnamen, dan hasil. Nama lengkap, email, dan nomor telepon tidak ditampilkan.\n\nTujuan\nMenjalankan akun dan turnamen, mengirim email akun, pendaftaran, pengingat, dan hasil, mengelola klasemen, serta melindungi situs dari penyalahgunaan.\n\nPihak yang memproses\nCloudflare (hosting, basis data, berkas, pemeriksaan keamanan, dan statistik kunjungan) dan Resend (email). Mereka dapat memproses data di luar Indonesia. Kami tidak menjual datamu.\n\nLama penyimpanan\nSelama akunmu ada. Jika kamu menghapus akun di Pengaturan, nama, email, telepon, kota, foto, dan login dihapus dan kamu tampil sebagai \"Former player\". Hasil yang lalu tetap ada. Sebagian catatan perubahan oleh penyelenggara mungkin masih memuat datamu; hubungi kami jika ingin dihapus.\n\nHakmu\nKamu bisa meminta akses, salinan, perbaikan, atau penghapusan data, serta menarik persetujuan. Kirim email ke kokoh.masyarakat@gmail.com.\n\nDi bawah 18 tahun\nPemain di bawah 18 tahun perlu izin orang tua atau wali. Orang tua atau wali bisa meminta kami menghapus data anak.\n\nCookie\nKami memakai cookie yang diperlukan agar kamu tetap masuk dan untuk mengingat bahasa. Kami tidak memakai cookie iklan.\n\nKeamanan\nJika terjadi kebocoran data yang menyangkut kamu, kami akan memberi tahu sesuai ketentuan hukum.",
     "termsTitle": "Ketentuan penggunaan",
-    "termsBody": "Teks sementara. Penyelenggara akan menggantinya dengan ketentuan penggunaan lengkap."
+    "termsBody": "Terakhir diperbarui: 17 Desember 2026\n\nDengan membuat akun atau mengikuti turnamen, kamu menyetujui ketentuan ini, peraturan umum, dan kebijakan privasi.\n\nAkunmu\nIsi data dengan benar, jaga kata sandimu, dan gunakan satu akun per orang. Jika di bawah 18 tahun, orang tua atau wali harus setuju lebih dulu.\n\nNama tampilan dan foto\nJangan memakai konten yang menyinggung atau menyamar sebagai orang lain. Kami dapat mengubah atau menghapusnya.\n\nTurnamen\nTanggal, tempat, format, dan biaya dapat berubah, dan turnamen dapat dibatalkan. Kami berusaha memberi tahu peserta terdaftar lewat email. Tempat acara punya peraturannya sendiri.\n\nHasil\nPenyelenggara memublikasikan hasil dan dapat memperbaiki kesalahan, yang bisa mengubah klasemen.\n\nPenangguhan\nKami dapat menangguhkan atau memblokir akun yang curang, mengganggu orang lain, atau melanggar ketentuan ini.\n\nTanpa afiliasi\nIni liga komunitas, tidak berafiliasi dengan dan tidak didukung oleh Marvel atau penerbit game mana pun.\n\nKontak: kokoh.masyarakat@gmail.com"
   },
   "errors": {
     "notFoundTitle": "Halaman tidak ditemukan",
@@ -606,8 +1015,12 @@
       "place": "Peringkat",
       "player": "Pemain",
       "wld": "M / K / WO",
+      "wldShort": "{w} M · {l} K · {wo} WO",
       "score": "Skor",
-      "points": "Poin"
+      "points": "Poin",
+      "bonus": "Bonus",
+      "finalScore": "Skor akhir",
+      "placement": "Peringkat"
     },
     "cancelledNotice": "Turnamen ini dibatalkan.",
     "back": "Semua turnamen",
@@ -720,7 +1133,7 @@
     "events": "Turnamen",
     "wins": "Juara",
     "best": "Terbaik",
-    "points": "Poin",
+    "points": "Skor total",
     "change": "Perubahan",
     "up": "Naik",
     "down": "Turun",
@@ -735,13 +1148,14 @@
     "best": "Finis terbaik",
     "standings": "Klasemen seri",
     "rankOf": "Peringkat {rank} dari {size}",
-    "points": "{points} poin",
+    "points": "Skor total {points}",
     "history": "Riwayat turnamen",
     "noHistory": "Belum ada hasil yang diumumkan.",
     "tournament": "Turnamen",
-    "place": "Posisi",
+    "place": "Peringkat",
     "wld": "M / K / WO",
-    "pointsCol": "Poin"
+    "pointsCol": "Skor akhir",
+    "fieldOf": "{count} pemain"
   },
   "og": {
     "siteKicker": "Seri turnamen",
@@ -768,7 +1182,7 @@
     "items": {
       "join": {
         "q": "Bagaimana cara ikut turnamen Kokoh Masyarakat?",
-        "a": "Buat akun gratis dan verifikasi email kamu. Buka halaman turnamen saat pendaftaran dibuka, lalu tekan Daftar. Kalau penyelenggara menyetujui setiap pendaftaran, statusmu menunggu sampai disetujui."
+        "a": "Buat akun gratis dan verifikasi email kamu. Buka halaman turnamen saat pendaftaran dibuka, lalu tekan Ikut turnamen. Kalau penyelenggara menyetujui setiap pendaftaran, statusmu menunggu sampai disetujui."
       },
       "full": {
         "q": "Apa yang terjadi kalau turnamen sudah penuh?",
@@ -776,7 +1190,7 @@
       },
       "points": {
         "q": "Bagaimana poin klasemen dihitung?",
-        "a": "Skor setiap turnamen adalah skor pertandinganmu (5 poin per menang, 2 per kalah, 1 per kalah WO) ditambah bonus posisi akhir, lalu dikali jumlah peserta. Di sebuah seri, hanya X skor turnamen terbaikmu yang dihitung. Detailnya ada di halaman setiap seri."
+        "a": "Skor setiap turnamen adalah skor pertandinganmu (5 poin per menang, 2 per kalah, 1 per kalah WO) ditambah bonus posisi akhir, lalu dikali jumlah peserta. Halaman setiap seri menjelaskan berapa skor turnamenmu yang dihitung."
       },
       "results": {
         "q": "Kapan hasil dan klasemen diperbarui?",
@@ -790,6 +1204,38 @@
         "q": "Data apa yang ditampilkan untuk umum?",
         "a": "Hanya nama tampilan, kota (kalau kamu mengisinya), foto profil, dan hasil turnamenmu. Email dan nomor telepon tidak pernah ditampilkan."
       }
-    }
+    },
+    "description": "Jawaban untuk pertanyaan yang paling sering ditanyakan pemain tentang turnamen Kokoh Masyarakat: cara daftar, biaya, poin dan hasil."
+  },
+  "placement": {
+    "champion": "Juara 1",
+    "runnerUp": "Juara 2",
+    "top4": "Top 4",
+    "top8": "Top 8",
+    "top16": "Top 16",
+    "none": "Peserta"
+  },
+  "consent": {
+    "title": "Pilihan privasi Anda",
+    "body": "Kami menghitung kunjungan secara anonim agar situs tetap berjalan. Dengan izin Anda, kami juga mengingat kunjungan Anda untuk memperbaiki situs (analitik) dan menampilkan iklan turnamen kami di Meta, Google dan TikTok (pemasaran). Anda bisa mengubahnya kapan saja lewat \"Pengaturan cookie\" di bagian bawah setiap halaman.",
+    "privacyLink": "Kebijakan privasi",
+    "necessary": "Wajib",
+    "necessaryHint": "Login, bahasa dan pilihan ini. Selalu aktif.",
+    "analytics": "Analitik",
+    "analyticsHint": "Mengingat browser ini untuk melihat cara pengunjung memakai situs, dan menautkannya ke akun Anda saat login.",
+    "marketing": "Pemasaran",
+    "marketingHint": "Piksel Meta, Google dan TikTok, serta pengingat turnamen lewat iklan mereka.",
+    "accept": "Terima semua",
+    "reject": "Tolak semua",
+    "settings": "Pengaturan",
+    "save": "Simpan pilihan",
+    "error": "Pilihan Anda gagal disimpan. Coba lagi."
+  },
+  "content": {
+    "draftNotice": "Draf: hanya admin yang melihat halaman ini. Terbitkan di Admin → Halaman.",
+    "faqTitle": "Tanya jawab",
+    "newsTitle": "Berita dan laporan turnamen",
+    "newsDescription": "Laporan turnamen, hasil dan berita dari liga Kokoh Masyarakat.",
+    "newsEmpty": "Belum ada berita."
   }
 }

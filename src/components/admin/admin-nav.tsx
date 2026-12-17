@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
-export function AdminNav({ labels }: { labels: { dashboard: string; series: string; tournaments: string; users: string; sponsors: string; content: string; audit: string } }) {
+type Labels = Record<"dashboard" | "series" | "tournaments" | "users" | "sponsors" | "pages" | "content" | "analytics" | "audiences" | "seo" | "settings" | "audit", string>;
+
+export function AdminNav({ labels }: { labels: Labels }) {
   const path = usePathname();
   const items = [
     { href: "/admin", label: labels.dashboard, active: path === "/admin" },
@@ -12,7 +14,12 @@ export function AdminNav({ labels }: { labels: { dashboard: string; series: stri
     { href: "/admin/series", label: labels.series, active: path.startsWith("/admin/series") },
     { href: "/admin/users", label: labels.users, active: path.startsWith("/admin/users") },
     { href: "/admin/sponsors", label: labels.sponsors, active: path.startsWith("/admin/sponsors") },
+    { href: "/admin/pages", label: labels.pages, active: path.startsWith("/admin/pages") },
     { href: "/admin/content", label: labels.content, active: path.startsWith("/admin/content") },
+    { href: "/admin/analytics", label: labels.analytics, active: path.startsWith("/admin/analytics") },
+    { href: "/admin/audiences", label: labels.audiences, active: path.startsWith("/admin/audiences") },
+    { href: "/admin/seo", label: labels.seo, active: path.startsWith("/admin/seo") },
+    { href: "/admin/settings", label: labels.settings, active: path.startsWith("/admin/settings") },
     { href: "/admin/audit", label: labels.audit, active: path.startsWith("/admin/audit") },
   ];
   return (
@@ -22,7 +29,7 @@ export function AdminNav({ labels }: { labels: { dashboard: string; series: stri
           key={i.href}
           href={i.href}
           aria-current={i.active ? "page" : undefined}
-          className={cn("min-h-9 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium", i.active ? "bg-foreground text-white" : "hover:bg-muted")}
+          className={cn("min-h-9 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium", i.active ? "bg-brand text-white" : "hover:bg-muted")}
         >
           {i.label}
         </Link>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageShell } from "@/components/page";
+import { LiveSearch } from "@/components/admin/live-search";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, EmptyState } from "@/components/ui/card";
 import { registrations, users } from "@/db/schema";
@@ -33,7 +34,7 @@ export default async function UsersPage({ searchParams }: PageProps<"/admin/user
   return (
     <PageShell wide title={t("title")}>
       <form className="flex gap-2">
-        <input name="q" defaultValue={q} placeholder={t("search")} aria-label={t("search")} className="h-10 w-full max-w-sm rounded-lg border border-border bg-surface px-3 text-sm" />
+        <LiveSearch defaultValue={q} placeholder={t("search")} />
         <button className={buttonVariants({ variant: "outline", size: "sm" })}>{t("searchButton")}</button>
       </form>
       <Card className="p-0 sm:p-0">

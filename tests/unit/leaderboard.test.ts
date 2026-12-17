@@ -87,7 +87,7 @@ describe("leaderboard", () => {
 
   it("shows first places and best finish", () => {
     const [a] = computeLeaderboard([r("a", "t1", 1, 100), r("a", "t2", 1, 100), r("a", "t3", 3, 60)], all);
-    expect(a).toMatchObject({ firstPlaces: 2, bestFinish: 1, eventsPlayed: 3 });
+    expect(a).toMatchObject({ firstPlaces: 2, bestFinish: "champion", eventsPlayed: 3 });
   });
 
   it("rank change compares with the board before the most recent tournament", () => {

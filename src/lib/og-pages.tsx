@@ -89,7 +89,7 @@ export async function seriesOg(slug: string): Promise<Response> {
   if (leader) stats.push({ label: t("leader"), value: leader.displayName });
   const description = plainText(s.description, 90);
   return ogImage({
-    kicker: s.seasonYear ? `${t("seriesKicker")} · ${st("season", { year: s.seasonYear })}` : t("seriesKicker"),
+    kicker: (s.season ?? s.seasonYear) ? `${t("seriesKicker")} · ${st("season", { year: String(s.season ?? s.seasonYear) })}` : t("seriesKicker"),
     title: s.name,
     lines: description ? [description] : [],
     stats,

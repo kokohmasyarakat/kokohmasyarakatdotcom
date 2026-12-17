@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { BASE_URL, CONSENT_DECIDED } from "./env";
 
 // BRIEF 11, end-to-end flows 2 and 3 (and the join half of flow 1). Runs against a seeded local
 // D1; the interface is switched to English with the `locale` cookie so labels are stable.
@@ -14,13 +15,14 @@ const wib = (offsetHours: number) => new Date(Date.now() + offsetHours * 3_600_0
 
 async function signIn(browser: Browser, email: string, password: string): Promise<Page> {
   const context = await browser.newContext();
-  await context.addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
+  await context.addCookies([{ name: "locale", value: "en", url: BASE_URL }, CONSENT_DECIDED]);
   const page = await context.newPage();
   await page.goto("/login");
+  // Turnstile's test key passes without interaction once the page's scripts run, so waiting for its token
+  // first also means the form is live: typing earlier can be lost when the page finishes loading.
+  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^Password$/).fill(password);
-  // Turnstile's test key passes without interaction; the form refuses to submit until the token is in.
-  await expect(page.locator('input[name="cf-turnstile-response"]')).toHaveValue(/.+/, { timeout: 20_000 });
   await page.getByRole("button", { name: /^Log in$/ }).last().click();
   await expect(page).not.toHaveURL(/\/login/);
   return page;
@@ -50,10 +52,17 @@ async function createTournament(admin: Page, opts: { seriesId?: string; capacity
   // Wait for the redirect to the new tournament's id; /admin/tournaments/new itself also matches [\w-]+.
   await expect(admin).toHaveURL(/\/admin\/tournaments\/[0-9a-f]{8}-[0-9a-f-]{27}/);
   const id = admin.url().match(/tournaments\/([0-9a-f-]{36})/)![1]!;
-  await admin.getByRole("button", { name: 'Set to "Registration open"' }).click();
-  await expect(admin.getByText(/Current status: Registration open/)).toBeVisible();
+  await setStatus(admin, "Registration open");
   const slug = await admin.locator("[name=slug]").inputValue();
   return { id, name, slug };
+}
+
+/** The status dropdown plus Apply, with its confirm dialog accepted. */
+async function setStatus(admin: Page, status: string) {
+  await admin.getByLabel("Change status to").selectOption({ label: status });
+  admin.once("dialog", (d) => d.accept());
+  await admin.getByRole("button", { name: "Apply status" }).click();
+  await expect(admin.getByText(`Current status: ${status}`)).toBeVisible();
 }
 
 async function join(page: Page, slug: string) {
@@ -100,15 +109,17 @@ test("the admin runs a tournament from entries to a published leaderboard", asyn
   }
 
   await admin.goto(`/admin/tournaments/${t.id}/entries`);
-  for (let i = 0; i < 3; i++) {
-    await admin.getByRole("button", { name: "Confirm", exact: true }).first().click();
-    await expect(admin.getByRole("button", { name: "Confirm", exact: true })).toHaveCount(2 - i);
-  }
+  // Bulk action: select every entry and confirm them in one go.
+  await admin.getByLabel("Select all").check();
+  await expect(admin.getByText("3 selected")).toBeVisible();
+  await admin.getByLabel("Bulk action").selectOption({ label: "Confirm" });
+  admin.once("dialog", (d) => d.accept());
+  await admin.getByRole("button", { name: "Apply to selected" }).click();
+  await expect(admin.getByText("3 updated.")).toBeVisible();
   await expect(admin.getByText("3 / 3")).toBeVisible();
 
   await admin.goto(`/admin/tournaments/${t.id}`);
-  await admin.getByRole("button", { name: 'Set to "Registration closed"' }).click();
-  await expect(admin.getByText(/Current status: Registration closed/)).toBeVisible();
+  await setStatus(admin, "Registration closed");
 
   await admin.goto(`/admin/tournaments/${t.id}/results`);
   const rows = admin.locator("tbody tr");
@@ -116,20 +127,22 @@ test("the admin runs a tournament from entries to a published leaderboard", asyn
   const names: string[] = [];
   for (let i = 0; i < 3; i++) {
     names.push((await rows.nth(i).locator("td").first().locator("span").first().innerText()).trim());
-    await rows.nth(i).getByRole("textbox").first().fill(String(i + 1));
+    await rows.nth(i).getByRole("combobox").selectOption({ label: ["Champion", "Runner-up", "Top 4"][i]! });
   }
+  // The final score is shown live: (0 + bonus) x 3 participants.
+  await expect(rows.nth(0).locator("td").last()).toHaveText("450");
   await admin.getByRole("button", { name: "Publish results" }).click();
   await admin.getByRole("button", { name: "Yes, publish" }).click();
   await expect(admin.getByText(/Results published\. 3 players emailed\./)).toBeVisible();
 
   const visitor = await browser.newPage();
-  await visitor.context().addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
+  await visitor.context().addCookies([{ name: "locale", value: "en", url: BASE_URL }, CONSENT_DECIDED]);
   await visitor.goto(`/tournaments/${t.slug}`);
   await expect(visitor.getByRole("link", { name: names[0] }).first()).toBeVisible(); // in the results and the player list
   await visitor.goto(`/series/${s.slug}`);
   const board = visitor.locator("#leaderboard tbody tr");
   await expect(board).toHaveCount(3);
-  // No wins or losses entered, so each score is the default placement bonus (150 / 80 / 40) x 3 participants.
+  // No wins or losses entered, so each score is the default bonus (champion 150 / runner-up 80 / top 4 40) x 3 participants.
   for (let i = 0; i < 3; i++) {
     await expect(board.nth(i)).toContainText(names[i]!);
     await expect(board.nth(i)).toContainText(String([450, 240, 120][i]));

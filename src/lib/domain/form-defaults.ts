@@ -16,7 +16,7 @@ export function seriesDefaults(row?: SeriesRow): Record<string, string> {
     name: s(row?.name),
     slug: s(row?.slug),
     description: s(row?.description),
-    seasonYear: s(row?.seasonYear ?? new Date().getFullYear() + 1),
+    season: s(row ? (row.season ?? row.seasonYear) : new Date().getFullYear() + 1),
     status: row?.status ?? "draft",
     bestNCount: s(row?.bestNCount),
     tiebreaker1: s(tb[0]),

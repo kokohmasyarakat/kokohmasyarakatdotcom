@@ -48,14 +48,15 @@ export type JoinBlocker = "login" | "unverified" | "banned" | "not_open" | "not_
 /** Why the Join button is not offered, or null when it is. */
 export function joinBlocker(args: {
   user: { emailVerified: boolean; banned: boolean | null } | null;
-  tournament: { status: string; registrationOpensAt: Date | null; registrationClosesAt: Date | null; capacity: number | null; requiresApproval: boolean; waitlistEnabled: boolean };
+  tournament: { status: string; startsAt: Date; registrationOpensAt: Date | null; registrationClosesAt: Date | null; capacity: number | null; requiresApproval: boolean; waitlistEnabled: boolean };
   confirmed: number;
   now: Date;
 }): JoinBlocker | null {
   const { user, tournament: t, now } = args;
   if (t.status !== "registration_open") return "not_open";
   if (t.registrationOpensAt && now < t.registrationOpensAt) return "not_yet";
-  if (t.registrationClosesAt && now >= t.registrationClosesAt) return "closed";
+  // Matches joinStatement: once the event starts, only an admin can add a player.
+  if ((t.registrationClosesAt && now >= t.registrationClosesAt) || now >= t.startsAt) return "closed";
   if (joinOutcome({ ...t, confirmed: args.confirmed }) === "full") return "full";
   if (!user) return "login";
   if (user.banned) return "banned";
@@ -63,7 +64,10 @@ export function joinBlocker(args: {
   return null;
 }
 
-/** Whether a player may still withdraw: registration must still be open (BRIEF 5.3). */
-export function withdrawOpen(t: { status: string; registrationClosesAt: Date | null }, now: Date) {
-  return t.status === "registration_open" && (!t.registrationClosesAt || now < t.registrationClosesAt);
+/** Whether a player may still withdraw: registration must still be open and the event not started (BRIEF 5.3). */
+export function withdrawOpen(t: { status: string; startsAt: Date; registrationClosesAt: Date | null }, now: Date) {
+  return t.status === "registration_open" && now < t.startsAt && (!t.registrationClosesAt || now < t.registrationClosesAt);
 }
+
+/** Most entries one bulk admin call takes; the entries page sends bigger selections in several calls. */
+export const BULK_CHUNK = 100;

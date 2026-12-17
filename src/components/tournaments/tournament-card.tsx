@@ -1,4 +1,4 @@
-import { CalendarDays, MapPin, Users } from "lucide-react";
+import { CalendarDays, MapPin, Swords, Users } from "lucide-react";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatDateTime, formatIdr, type Locale } from "@/lib/format";
@@ -33,6 +33,12 @@ export async function TournamentCard({ item, hideSeries }: { item: TournamentLis
           <MapPin aria-hidden className="mt-0.5 size-4 shrink-0" />
           {item.isOnline ? t("online") : (item.venueName ?? t("venueTba"))}
         </li>
+        {item.format && (
+          <li className="flex items-start gap-2">
+            <Swords aria-hidden className="mt-0.5 size-4 shrink-0" />
+            <span className="font-medium text-foreground">{item.format}</span>
+          </li>
+        )}
         <li className="flex items-start gap-2">
           <Users aria-hidden className="mt-0.5 size-4 shrink-0" />
           <SpotsText confirmed={item.confirmed} capacity={item.capacity} />

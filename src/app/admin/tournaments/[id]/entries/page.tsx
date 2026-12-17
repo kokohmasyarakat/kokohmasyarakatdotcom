@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { AddPlayerForm, AdminNote, CheckInToggle, EntryStatusActions, PaymentSelect, SeedInput } from "@/components/admin/entry-controls";
+import { AddPlayerForm, AdminNote, BulkEntryBar, CheckInToggle, EntryStatusActions, PaymentSelect, SeedInput, SelectAllEntries } from "@/components/admin/entry-controls";
 import { PageShell } from "@/components/page";
+import { LiveSearch } from "@/components/admin/live-search";
 import { EntryStatusBadge } from "@/components/tournaments/entry-badges";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
@@ -36,7 +37,7 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
   const unpaid = all.filter((e) => e.paymentStatus === "unpaid" && ["pending", "confirmed", "waitlisted"].includes(e.status)).length;
   const shown = all
     .filter((e) => (filter === "all" ? true : filter === "active" ? ["pending", "confirmed", "waitlisted"].includes(e.status) : e.status === filter))
-    .filter((e) => !q || [e.displayName, e.name, e.email, e.phone ?? "", e.city ?? ""].some((v) => v.toLowerCase().includes(q)));
+    .filter((e) => !q || [e.displayName, e.name, e.email.endsWith(".invalid") ? "" : e.email, e.phone ?? "", e.city ?? ""].some((v) => v.toLowerCase().includes(q)));
   let waitRank = 0;
   const rank = new Map(all.filter((e) => e.status === "waitlisted").map((e) => [e.id, ++waitRank]));
   const href = (f: Filter) => `/admin/tournaments/${id}/entries?status=${f}${q ? `&q=${encodeURIComponent(q)}` : ""}`;
@@ -76,24 +77,27 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
       <Card className="space-y-4">
         <div className="flex flex-wrap gap-1.5">
           {FILTERS.map((f) => (
-            <Link key={f} href={href(f)} className={cn("rounded-full px-3 py-1 text-sm", f === filter ? "bg-foreground text-background" : "bg-muted hover:bg-border")}>
+            <Link key={f} href={href(f)} className={cn("rounded-full px-3 py-1 text-sm", f === filter ? "bg-brand text-white" : "bg-muted hover:bg-border")}>
               {f === "active" || f === "all" ? tr(`filters.${f}`) : ts(f)}
             </Link>
           ))}
         </div>
         <form className="flex gap-2" action={`/admin/tournaments/${id}/entries`}>
           <input type="hidden" name="status" value={filter} />
-          <input name="q" defaultValue={q} placeholder={tr("search")} aria-label={tr("search")} className="h-10 w-full max-w-sm rounded-lg border border-border bg-surface px-3 text-sm" />
+          <LiveSearch defaultValue={q} placeholder={tr("search")} />
           <button className={buttonVariants({ variant: "outline", size: "sm" })}>{tr("searchButton")}</button>
         </form>
 
         {shown.length === 0 ? (
           <EmptyState>{tr("empty")}</EmptyState>
         ) : (
+          <div className="space-y-3">
+          <BulkEntryBar />
           <div className="-mx-4 overflow-x-auto sm:mx-0">
             <table className="w-full min-w-[900px] text-left text-sm">
               <thead className="border-b border-border text-xs text-muted-foreground">
                 <tr>
+                  <th className="w-8 px-2 py-2"><SelectAllEntries /></th>
                   <th className="px-2 py-2 font-medium">{tr("player")}</th>
                   <th className="px-2 py-2 font-medium">{tr("status")}</th>
                   <th className="px-2 py-2 font-medium">{tr("payment")}</th>
@@ -105,6 +109,7 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
               <tbody className="divide-y divide-border align-top">
                 {shown.map((e) => (
                   <tr key={e.id}>
+                    <td className="px-2 py-3"><input type="checkbox" name="entry" value={e.id} aria-label={tr("bulk.select", { name: e.displayName })} className="size-5 accent-[var(--color-brand)]" /></td>
                     <td className="px-2 py-3">
                       <p className="font-semibold">{e.displayName}</p>
                       <p className="text-xs text-muted-foreground">{e.name}</p>
@@ -131,6 +136,7 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
                 ))}
               </tbody>
             </table>
+          </div>
           </div>
         )}
       </Card>

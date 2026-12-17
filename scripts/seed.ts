@@ -17,7 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hashPassword } from "better-auth/crypto";
 import { DEFAULT_BONUS_POINTS } from "../src/db/schema";
-import { pointsFor } from "../src/lib/leaderboard";
+import { placeOfPlacement, placementFromPlace, pointsFor } from "../src/lib/leaderboard";
 
 const args = process.argv.slice(2);
 if (args.some((a) => a.includes("production"))) {
@@ -87,7 +87,7 @@ async function main() {
 
   const sql: string[] = [];
   if (reset) {
-    for (const t of ["audit_log", "results", "registrations", "tournaments", "series", "sessions", "accounts", "verifications", "dev_email_outbox", "users"]) {
+    for (const t of ["analytics_events", "visitor_links", "consents", "content_pages", "site_settings", "audit_log", "results", "registrations", "tournaments", "series", "sessions", "accounts", "verifications", "dev_email_outbox", "sponsors", "users"]) {
       sql.push(`DELETE FROM ${t};`);
     }
   }
@@ -96,9 +96,9 @@ async function main() {
   const day = 24 * 60 * 60 * 1000;
   const stamp = { created_at: now, updated_at: now };
 
-  const addUser = async (u: { name: string; displayName: string; email: string; role: "admin" | "player"; city?: string | null; password: string }) => {
+  const addUser = async (u: { name: string; displayName: string; email: string; role: "admin" | "player"; city?: string | null; password: string; createdAt?: number }) => {
     const id = crypto.randomUUID();
-    sql.push(insert("users", { id, name: u.name, email: u.email, email_verified: true, display_name: u.displayName, city: u.city ?? null, role: u.role, banned: false, ...stamp }));
+    sql.push(insert("users", { id, name: u.name, email: u.email, email_verified: true, display_name: u.displayName, city: u.city ?? null, role: u.role, banned: false, ...stamp, ...(u.createdAt ? { created_at: u.createdAt } : {}) }));
     sql.push(insert("accounts", { id: crypto.randomUUID(), account_id: id, provider_id: "credential", user_id: id, password: await hashPassword(u.password), ...stamp }));
     return id;
   };
@@ -118,6 +118,8 @@ async function main() {
         role: "player",
         city: CITIES[Math.floor(rand() * CITIES.length)] ?? null,
         password: playerPassword,
+        // Spread sign-ups over the last 75 days so the analytics funnel has a shape.
+        createdAt: now - Math.floor(rand() * 75) * day,
       }),
     );
   }
@@ -125,7 +127,7 @@ async function main() {
   const seriesId = crypto.randomUUID();
   sql.push(insert("series", {
     id: seriesId, name: "Kokoh Masyarakat Series 2027", slug: "series-2027", description: "Seri pertama Kokoh Masyarakat.",
-    season_year: 2027, status: "active", points_table: [], participation_points: 0, counting_rule: "best_n",
+    season_year: 2027, season: "2027/2028", status: "active", points_table: [], participation_points: 0, counting_rule: "best_n",
     best_n_count: 3, tiebreakers: ["most_wins", "best_single_finish"], ...stamp,
   }));
 
@@ -150,12 +152,14 @@ async function main() {
     const startsAt = now - daysAgo * day;
     const id = tournament(n, "completed", startsAt, { results_published_at: startsAt + day });
     const field = shuffle(players).slice(0, 24);
+    const placements = field.map((_, i) => placementFromPlace(i + 1));
     field.forEach((userId, i) => {
-      const place = i + 1;
-      const record = { place, wins: Math.max(0, 5 - Math.floor(i / 5)), losses: Math.min(5, Math.floor(i / 5)), noShowLosses: i % 7 === 6 ? 1 : 0 };
+      const placement = placements[i]!;
+      const place = placeOfPlacement(placement, placements);
+      const record = { place, placement, wins: Math.max(0, 5 - Math.floor(i / 5)), losses: Math.min(5, Math.floor(i / 5)), noShowLosses: i % 7 === 6 ? 1 : 0 };
       sql.push(insert("registrations", { id: crypto.randomUUID(), tournament_id: id, user_id: userId, status: "confirmed", payment_status: "paid", checked_in_at: startsAt, ...stamp }));
       sql.push(insert("results", {
-        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, wins: record.wins,
+        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, placement, wins: record.wins,
         losses: record.losses, no_show_losses: record.noShowLosses, score: null, points_awarded: pointsFor(record, bonusFor(n), field.length), ...stamp,
       }));
     });
@@ -167,10 +171,86 @@ async function main() {
   });
   tournament(4, "draft", now + 45 * day);
 
+  sql.push(insert("sponsors", { id: crypto.randomUUID(), name: "Toko Kartu Kokoh", website_url: "https://example.com", level: "title", weight: 4, sort_order: 0, active: true, ...stamp }));
+  sql.push(insert("sponsors", { id: crypto.randomUUID(), name: "Marvel TCG", website_url: null, level: "partner", weight: 2, sort_order: 0, active: true, ...stamp }));
+
+  seedDashboard(sql, { now, day, players, stamp });
+
   const file = join(root, "scripts", ".seed.sql");
   writeFileSync(file, sql.join("\n") + "\n");
   wrangler(["--file", file, "--yes"]);
   console.log(`Seeded ${preview ? "preview" : "local"} D1: 1 admin (${adminEmail}), 40 players, 1 series, 4 tournaments.`);
+}
+
+/**
+ * Admin dashboard demo data: content pages (a published FAQ and recap, the privacy tracking draft
+ * as a draft), 60 days of page views (anonymous and consented), consents and linked visitors.
+ */
+function seedDashboard(sql: string[], { now, day, players, stamp }: { now: number; day: number; players: string[]; stamp: Record<string, number> }) {
+  const draft = readFileSync(join(root, "docs", "privacy-tracking-draft.md"), "utf8");
+  const en = draft.split("<!-- en -->")[1]!.split("<!-- id -->")[0]!.trim();
+  const id = draft.split("<!-- id -->")[1]!.trim();
+  const page = (o: Record<string, unknown>) => sql.push(insert("content_pages", { id: crypto.randomUUID(), body_en: "", body_id: "", indexable: true, faq: [], ...stamp, ...o }));
+  page({ slug: "privacy", kind: "page", status: "draft", title_en: "Privacy policy (draft)", title_id: "Kebijakan privasi (draf)", body_en: en, body_id: id, indexable: false });
+  page({
+    slug: "faq", kind: "page", status: "published", published_at: now - 5 * day,
+    title_en: "Frequently asked questions", title_id: "Pertanyaan yang sering diajukan",
+    seo_description_en: "How to join a Kokoh Masyarakat tournament, what it costs, how series points work and where to find results.",
+    seo_description_id: "Cara ikut turnamen Kokoh Masyarakat, biayanya, cara menghitung poin seri dan tempat melihat hasil.",
+    body_en: "Everything players ask before their first tournament. Still stuck? See the [rules](/rules) or the [tournament list](/tournaments).",
+    body_id: "Semua yang ditanyakan pemain sebelum turnamen pertama. Masih bingung? Lihat [peraturan](/rules) atau [daftar turnamen](/tournaments).",
+    faq: [
+      { qEn: "How do I join a tournament?", aEn: "Create a free account, verify your email, open the tournament and press Join tournament.", qId: "Bagaimana cara ikut turnamen?", aId: "Buat akun gratis, verifikasi email, buka halaman turnamen lalu tekan Ikut turnamen." },
+      { qEn: "How much does it cost?", aEn: "Each tournament page shows its entry fee and how to pay.", qId: "Berapa biayanya?", aId: "Setiap halaman turnamen menampilkan biaya pendaftaran dan cara membayar." },
+      { qEn: "How are series points counted?", aEn: "Points come from your record and your placement bonus; the series page shows which scores count.", qId: "Bagaimana poin seri dihitung?", aId: "Poin berasal dari catatan menang-kalah dan bonus peringkat; halaman seri menunjukkan skor mana yang dihitung." },
+      { qEn: "Where do I see results?", aEn: "On the tournament page once the organizer publishes them, and on the leaderboard.", qId: "Di mana melihat hasil?", aId: "Di halaman turnamen setelah penyelenggara menerbitkannya, dan di klasemen." },
+    ],
+  });
+  page({
+    slug: "open-2-recap", kind: "post", status: "published", published_at: now - 28 * day,
+    title_en: "Open #2 recap: 24 players, one new champion", title_id: "Laporan Open #2: 24 pemain, satu juara baru",
+    seo_description_en: "Results and highlights from Kokoh Masyarakat Open #2: the top 8, the decks that won and what is next in the series.",
+    seo_description_id: "Hasil dan sorotan Kokoh Masyarakat Open #2: 8 besar, deck pemenang dan jadwal seri berikutnya.",
+    body_en: "Twenty-four players joined [Open #2](/tournaments/open-2). Full standings are on the [leaderboard](/leaderboard); the next stop is [Open #3](/tournaments/open-3).",
+    body_id: "Dua puluh empat pemain ikut [Open #2](/tournaments/open-2). Klasemen lengkap ada di [klasemen](/leaderboard); berikutnya [Open #3](/tournaments/open-3).",
+  });
+  sql.push(insert("site_settings", { key: "seo", value: { primaryKeyword: "Marvel Hero Rush", sameAs: [], contactEmail: "" }, updated_at: now }));
+
+  const pick = <T,>(a: readonly T[]) => a[Math.floor(rand() * a.length)]!;
+  const SOURCES = [
+    { ref: null, utm: null }, { ref: null, utm: null }, { ref: "instagram.com", utm: null }, { ref: "google.com", utm: null }, { ref: "google.com", utm: null },
+    { ref: "l.facebook.com", utm: null }, { ref: "instagram.com", utm: { s: "instagram", m: "social", c: "open-3-launch" } }, { ref: null, utm: { s: "whatsapp", m: "chat", c: "open-3-launch" } },
+    { ref: "tiktok.com", utm: { s: "tiktok", m: "paid", c: "december-promo" } },
+  ] as const;
+  const PAGES = ["/", "/", "/tournaments", "/tournaments/open-3", "/tournaments/open-3", "/tournaments/open-2", "/leaderboard", "/series/series-2027", "/about", "/faq", "/news/open-2-recap", "/register"];
+  const PLACES = [["ID", "Jakarta"], ["ID", "Bekasi"], ["ID", "Tangerang"], ["ID", "Bandung"], ["ID", "Surabaya"], ["SG", "Singapore"]] as const;
+  const DEVICES = [["mobile", "Instagram"], ["mobile", "Chrome"], ["mobile", "Chrome"], ["mobile", "Safari"], ["desktop", "Chrome"], ["tablet", "Safari"]] as const;
+  // The first 12 players browse with analytics consent and log in; half of them accept marketing.
+  const known = players.slice(0, 12).map((userId, i) => ({ userId, visitorId: crypto.randomUUID(), consentId: crypto.randomUUID(), marketing: i % 2 === 0 }));
+  for (const k of known) {
+    sql.push(insert("consents", { id: crypto.randomUUID(), consent_id: k.consentId, user_id: k.userId, analytics: true, marketing: k.marketing, version: "2026-12-17", created_at: now - 40 * day }));
+    sql.push(insert("visitor_links", { visitor_id: k.visitorId, user_id: k.userId, created_at: now - 40 * day }));
+  }
+  for (let d = 59; d >= 0; d--) {
+    const visitors = 8 + Math.floor(rand() * 18) + (d < 14 ? 12 : 0);
+    for (let v = 0; v < visitors; v++) {
+      const k = rand() < 0.25 ? pick(known) : null;
+      const key = k ? k.visitorId : crypto.randomUUID().slice(0, 32);
+      const session = k ? crypto.randomUUID() : key;
+      const src = pick(SOURCES);
+      const [country, city] = pick(PLACES);
+      const [device, browser] = pick(DEVICES);
+      const views = 1 + Math.floor(rand() * 4);
+      for (let i = 0; i < views; i++) {
+        sql.push(insert("analytics_events", {
+          id: crypto.randomUUID(), ts: now - d * day - Math.floor(rand() * day) + i * 60_000, type: "pageview", path: i === 0 ? pick(PAGES) : pick(PAGES),
+          referrer_host: i === 0 ? src.ref : null, utm_source: i === 0 && src.utm ? src.utm.s : null, utm_medium: i === 0 && src.utm ? src.utm.m : null,
+          utm_campaign: i === 0 && src.utm ? src.utm.c : null, utm_content: null, utm_term: null, device, browser, country, city: k ? city : null,
+          consented: !!k, visitor_key: key, session_key: session, visitor_id: k?.visitorId ?? null, user_id: k?.userId ?? null, is_landing: i === 0,
+        }));
+      }
+    }
+  }
 }
 
 main().catch((error) => {

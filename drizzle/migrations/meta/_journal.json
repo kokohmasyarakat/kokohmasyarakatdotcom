@@ -22,6 +22,27 @@
       "when": 1797342683688,
       "tag": "0002_revised_scoring",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797461338002,
+      "tag": "0003_sponsors_placement_season",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797476451604,
+      "tag": "0004_fix_top16_and_tiebreakers",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797479021262,
+      "tag": "0005_admin_dashboard",
+      "breakpoints": true
     }
   ]
 }

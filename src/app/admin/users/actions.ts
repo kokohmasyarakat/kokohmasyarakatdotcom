@@ -5,9 +5,14 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { sessions, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
+import type { AuthEnv } from "@/lib/auth";
+import { getEnv } from "@/lib/env";
+import { inviteToAccount, type InviteResult } from "@/lib/invite";
 import { saveProfile } from "@/lib/profile";
+import { emailSchema } from "@/lib/validation";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
+import { isMasterEmail } from "@/lib/master-admin";
 
 export type UserActionResult = { ok: true } | { ok: false; error: "self" | "invalid" };
 
@@ -24,9 +29,11 @@ export async function userAction(userId: string, raw: unknown): Promise<UserActi
   if (!parsed.success) return { ok: false, error: "invalid" };
   if (userId === me.id) return { ok: false, error: "self" };
   const db = await getDb();
-  const before = await db.select({ role: users.role, banned: users.banned, banReason: users.banReason, deletedAt: users.deletedAt }).from(users).where(eq(users.id, userId)).get();
+  const before = await db.select({ email: users.email, role: users.role, banned: users.banned, banReason: users.banReason, deletedAt: users.deletedAt }).from(users).where(eq(users.id, userId)).get();
   if (!before || before.deletedAt) return { ok: false, error: "invalid" };
   const a = parsed.data;
+  // Only the master emails can hold the admin role (see master-admin.ts).
+  if (a.op === "role" && a.role === "admin" && !isMasterEmail(before.email)) return { ok: false, error: "invalid" };
   const set =
     a.op === "ban" ? { banned: true, banReason: a.reason || null }
     : a.op === "unban" ? { banned: false, banReason: null }
@@ -54,4 +61,15 @@ export async function adminUpdateProfile(userId: string, input: unknown): Promis
   revalidatePath(`/admin/users/${userId}`);
   revalidatePath("/admin/users");
   return { ok: true };
+}
+
+/** Links an email to a walk-in player and emails them a link to set a password. */
+export async function inviteUser(userId: string, email: unknown): Promise<InviteResult> {
+  const { user: me } = await requireAdmin();
+  const parsed = emailSchema.safeParse(email);
+  if (!parsed.success) return { ok: false, error: "invalid" };
+  const r = await inviteToAccount((await getEnv()) as AuthEnv, await getDb(), userId, parsed.data, me.id);
+  revalidatePath(`/admin/users/${userId}`);
+  revalidatePath("/admin/users");
+  return r;
 }

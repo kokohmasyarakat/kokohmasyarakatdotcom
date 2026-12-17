@@ -8,7 +8,7 @@ export function VerifyBanner({ email }: { email: string }) {
   const t = useTranslations("verifyBanner");
   const [sent, setSent] = useState(false);
   return (
-    <div role="status" className="border-b border-amber-300 bg-amber-50 text-amber-900">
+    <div role="status" className="border-b border-amber-400/30 bg-amber-400/10 text-amber-200">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm">
         <span>{t("text", { email })}</span>
         {sent ? (

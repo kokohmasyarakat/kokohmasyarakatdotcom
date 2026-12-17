@@ -7,6 +7,7 @@ interface __BaseEnv_CloudflareEnv {
 	EMAIL_QUEUE: Queue;
 	AUTH_RATE_LIMIT: RateLimit;
 	AUTH_IP_RATE_LIMIT: RateLimit;
+	BEACON_RATE_LIMIT: RateLimit;
 	ASSETS: Fetcher;
 	APP_ENV: string;
 	AUTH_URL: string;
@@ -30,6 +31,7 @@ declare namespace Cloudflare {
 		EMAIL_QUEUE: Queue;
 		AUTH_RATE_LIMIT: RateLimit;
 		AUTH_IP_RATE_LIMIT: RateLimit;
+		BEACON_RATE_LIMIT: RateLimit;
 		ASSETS: Fetcher;
 		APP_ENV: string;
 		AUTH_URL: string;
@@ -49,6 +51,7 @@ declare namespace Cloudflare {
 		EMAIL_QUEUE: Queue;
 		AUTH_RATE_LIMIT: RateLimit;
 		AUTH_IP_RATE_LIMIT: RateLimit;
+		BEACON_RATE_LIMIT: RateLimit;
 		ASSETS: Fetcher;
 		APP_ENV: string;
 		AUTH_URL: string;

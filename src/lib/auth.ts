@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, captcha } from "better-auth/plugins";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { createDb } from "@/db";
 import { schema, users } from "@/db/schema";
 import { sendEmail } from "@/lib/email/send";
@@ -68,6 +68,11 @@ export function createAuth(env: AuthEnv) {
       sendResetPassword: async ({ user, url }, request) => {
         await sendEmail(env, resetPasswordMessage(localeFromRequest(request), user.email, url));
       },
+      // The link came to this inbox, so setting a password through it also confirms the email
+      // (this is how an invited walk-in player activates their account).
+      onPasswordReset: async ({ user }) => {
+        await db.update(users).set({ emailVerified: true }).where(eq(users.id, user.id));
+      },
     },
     emailVerification: {
       sendOnSignUp: true,
@@ -95,9 +100,14 @@ export function createAuth(env: AuthEnv) {
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
         // Profile edits go through saveProfile, which validates them; this endpoint would skip that.
+        // The admin plugin's own endpoints (set role, ban, impersonate, list users) are unused: the admin
+        // screens write through requireAdmin, which also checks the master emails. Closed so they can't get around it.
+        if (ctx.path.startsWith("/admin/")) throw new APIError("FORBIDDEN", { message: "ADMIN_API_CLOSED", code: "ADMIN_API_CLOSED" });
         if (ctx.path === "/update-user") throw new APIError("FORBIDDEN", { message: "USE_PROFILE_PAGE", code: "USE_PROFILE_PAGE" });
         if (ctx.path !== "/sign-up/email") return;
-        const displayName = String(ctx.body?.displayName ?? "").trim();
+        if (ctx.body?.agree !== true) throw new APIError("BAD_REQUEST", { message: "CONSENT_REQUIRED", code: "CONSENT_REQUIRED" });
+        // Not trimmed: Better Auth stores the body as sent, so "alice " would pass the check and be saved as a look-alike.
+        const displayName = String(ctx.body?.displayName ?? "");
         if (!DISPLAY_NAME_RE.test(displayName)) {
           throw new APIError("BAD_REQUEST", { message: "INVALID_DISPLAY_NAME", code: "INVALID_DISPLAY_NAME" });
         }

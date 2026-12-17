@@ -11,10 +11,14 @@ import { formatDate, type Locale } from "@/lib/format";
 import { getPlayer, playerHistory } from "@/lib/queries";
 import { getLeaderboard } from "@/lib/standings";
 import { getEnv } from "@/lib/env";
+import { PLACEMENTS } from "@/db/schema";
+import { placementFromPlace } from "@/lib/leaderboard";
 import { breadcrumbLd, JsonLd, profilePageLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { safeDecode } from "@/lib/utils";
 
-const load = cache(async (raw: string) => getPlayer(decodeURIComponent(raw)));
+// A malformed escape in the URL is a missing player (404), not a server error.
+const load = cache(async (raw: string) => { const name = safeDecode(raw); return name === null ? undefined : getPlayer(name); });
 const loadHistory = cache(playerHistory);
 
 async function describe(p: { displayName: string; id: string }) {
@@ -52,7 +56,9 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
     }),
   );
   const firsts = history.filter((h) => h.place === 1).length;
-  const best = history.length ? Math.min(...history.map((h) => h.place)) : null;
+  const tp = await getTranslations("placement");
+  const band = (h: (typeof history)[number]) => h.placement ?? placementFromPlace(h.place);
+  const best = history.length ? PLACEMENTS[Math.min(...history.map((h) => PLACEMENTS.indexOf(band(h))))]! : null;
 
   return (
     <PageShell title={p.displayName}>
@@ -66,7 +72,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
         <dl className="ml-auto grid grid-cols-3 gap-4 text-center">
           <div><dt className="text-xs text-muted-foreground">{t("events")}</dt><dd className="text-2xl font-bold tabular-nums">{history.length}</dd></div>
           <div><dt className="text-xs text-muted-foreground">{t("wins")}</dt><dd className="text-2xl font-bold tabular-nums">{firsts}</dd></div>
-          <div><dt className="text-xs text-muted-foreground">{t("best")}</dt><dd className="text-2xl font-bold tabular-nums">{best ?? "–"}</dd></div>
+          <div><dt className="text-xs text-muted-foreground">{t("best")}</dt><dd className="text-lg font-bold leading-8">{best ? tp(best) : "–"}</dd></div>
         </dl>
       </Card>
 
@@ -111,7 +117,7 @@ export default async function PlayerPage({ params }: PageProps<"/players/[displa
                       <Link href={`/tournaments/${h.slug}`} className="font-medium hover:underline">{h.name}</Link>
                       <span className="block text-xs text-muted-foreground">{formatDate(h.startsAt, locale)}{h.seriesName ? ` · ${h.seriesName}` : ""}</span>
                     </td>
-                    <td className="px-2 py-2 text-right tabular-nums"><strong>{h.place}</strong><span className="text-muted-foreground"> / {h.field}</span></td>
+                    <td className="whitespace-nowrap px-2 py-2 text-right"><strong>{tp(band(h))}</strong><span className="text-muted-foreground"> · {t("fieldOf", { count: h.field })}</span></td>
                     <td className="px-2 py-2 text-center tabular-nums text-muted-foreground">{[h.wins, h.losses, h.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
                     <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{h.pointsAwarded ?? "-"}</td>
                   </tr>

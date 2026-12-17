@@ -17,7 +17,7 @@ export default async function AdminSeriesList() {
   const ts = await getTranslations("series");
   const db = await getDb();
   const rows = await db
-    .select({ id: series.id, name: series.name, slug: series.slug, status: series.status, seasonYear: series.seasonYear, count: sql<number>`count(${tournaments.id})` })
+    .select({ id: series.id, name: series.name, slug: series.slug, status: series.status, seasonYear: series.seasonYear, season: series.season, count: sql<number>`count(${tournaments.id})` })
     .from(series)
     .leftJoin(tournaments, eq(tournaments.seriesId, series.id))
     .groupBy(series.id)
@@ -35,7 +35,7 @@ export default async function AdminSeriesList() {
                 <div>
                   <Link href={`/admin/series/${r.id}`} className="font-semibold hover:underline">{r.name}</Link>
                   <p className="text-xs text-muted-foreground">
-                    {[r.seasonYear && ts("season", { year: r.seasonYear }), t("tournamentsCount", { count: r.count }), `/series/${r.slug}`].filter(Boolean).join(" · ")}
+                    {[(r.season ?? r.seasonYear) && ts("season", { year: String(r.season ?? r.seasonYear) }), t("tournamentsCount", { count: r.count }), `/series/${r.slug}`].filter(Boolean).join(" · ")}
                   </p>
                 </div>
                 <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">{ts(`status.${r.status}`)}</span>

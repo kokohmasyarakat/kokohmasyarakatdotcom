@@ -16,7 +16,7 @@ const ctx = "https://schema.org";
 const abs = (base: string, path: string) => (/^https?:\/\//.test(path) ? path : `${base.replace(/\/$/, "")}${path.startsWith("/") ? "" : "/"}${path}`);
 const iso = (d: Date | number | null | undefined) => (d == null ? undefined : new Date(d).toISOString());
 
-export function organizationLd(base: string) {
+export function organizationLd(base: string, extra?: { sameAs?: string[]; email?: string }) {
   return {
     "@context": ctx,
     "@type": "Organization",
@@ -24,6 +24,8 @@ export function organizationLd(base: string) {
     name: SITE_NAME,
     url: abs(base, "/"),
     logo: abs(base, "/logo-512.png"),
+    ...(extra?.sameAs?.length ? { sameAs: extra.sameAs } : {}),
+    ...(extra?.email ? { email: extra.email, contactPoint: { "@type": "ContactPoint", email: extra.email, contactType: "customer support", availableLanguage: ["id", "en"] } } : {}),
   };
 }
 
@@ -168,5 +170,22 @@ export function profilePageLd(base: string, p: { displayName: string; city: stri
       ...(p.image ? { image: abs(base, p.image) } : {}),
       ...(p.city ? { homeLocation: { "@type": "Place", name: p.city } } : {}),
     },
+  };
+}
+
+/** A news or recap post as a schema.org Article. */
+export function articleLd(base: string, a: { title: string; description: string; path: string; image: string | null; publishedAt: Date; updatedAt: Date }, inLanguage: string) {
+  return {
+    "@context": ctx,
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    url: abs(base, a.path),
+    inLanguage,
+    datePublished: iso(a.publishedAt),
+    dateModified: iso(a.updatedAt),
+    ...(a.image ? { image: [abs(base, a.image)] } : {}),
+    author: { "@id": `${abs(base, "/")}#organization` },
+    publisher: { "@id": `${abs(base, "/")}#organization` },
   };
 }

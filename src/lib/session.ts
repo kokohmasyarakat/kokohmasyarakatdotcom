@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { createAuth, type AuthEnv } from "@/lib/auth";
 import { getEnv } from "@/lib/env";
+import { isAdmin } from "@/lib/master-admin";
 
 export const getAuth = cache(async () => createAuth((await getEnv()) as AuthEnv));
 
@@ -23,6 +24,6 @@ export async function requireUser(next = "/me") {
 export async function requireAdmin() {
   const session = await getSession();
   if (!session) redirect("/login?next=/admin");
-  if (session.user.role !== "admin") redirect("/");
+  if (!isAdmin(session.user)) redirect("/");
   return session;
 }

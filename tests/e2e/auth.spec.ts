@@ -22,11 +22,12 @@ test("a visitor signs up, confirms their email and logs back in", async ({ page 
   const password = "correct horse battery";
 
   await page.goto("/register");
+  await waitForCaptcha(page);
   await page.getByLabel(/Nama lengkap|Full name/).fill("Pemain Uji");
   await page.getByLabel(/Nama tampilan|Display name/).fill(`e2e_${id}`);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^(Kata sandi|Password)$/).fill(password);
-  await waitForCaptcha(page);
+  await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /^(Daftar|Sign up)$/ }).last().click();
   await expect(page.getByRole("heading", { name: /Cek email kamu|Check your email/ })).toBeVisible();
 
@@ -45,9 +46,9 @@ test("a visitor signs up, confirms their email and logs back in", async ({ page 
   // Log out and back in.
   await page.context().clearCookies();
   await page.goto("/login");
+  await waitForCaptcha(page);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^(Kata sandi|Password)$/).fill(password);
-  await waitForCaptcha(page);
   await page.getByRole("button", { name: /^(Masuk|Log in)$/ }).last().click();
   await expect(page).toHaveURL("/");
   await page.goto("/me");
@@ -56,11 +57,12 @@ test("a visitor signs up, confirms their email and logs back in", async ({ page 
 
 test("a duplicate display name is refused", async ({ page }) => {
   await page.goto("/register");
+  await waitForCaptcha(page);
   await page.getByLabel(/Nama lengkap|Full name/).fill("Penyusup");
   await page.getByLabel(/Nama tampilan|Display name/).fill("ORGANIZER");
   await page.getByLabel("Email").fill(`dup-${unique()}@example.com`);
   await page.getByLabel(/^(Kata sandi|Password)$/).fill("password123");
-  await waitForCaptcha(page);
+  await page.getByRole("checkbox").check();
   await page.getByRole("button", { name: /^(Daftar|Sign up)$/ }).last().click();
   await expect(page.getByText(/That display name is taken|Nama tampilan itu sudah dipakai/)).toBeVisible();
 });
@@ -70,9 +72,9 @@ test("a player cannot reach /admin", async ({ page }) => {
   await expect(page).toHaveURL(/\/login\?next=(%2F|\/)admin$/);
 
   await page.goto("/login");
+  await waitForCaptcha(page);
   await page.getByLabel("Email").fill("player01@example.com");
   await page.getByLabel(/^(Kata sandi|Password)$/).fill("password123");
-  await waitForCaptcha(page);
   await page.getByRole("button", { name: /^(Masuk|Log in)$/ }).last().click();
   await expect(page).toHaveURL("/");
   await page.goto("/admin");
@@ -83,9 +85,9 @@ test("the language switch moves between English (the default) and Indonesian", a
   // The switch is in both the header and the mobile menu; use the one on screen.
   const lang = (name: string) => page.getByRole("button", { name, exact: true }).filter({ visible: true }).first();
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Kokoh Masyarakat tournament series" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Latest results" })).toBeVisible();
   await lang("id").click();
-  await expect(page.getByRole("heading", { name: "Seri turnamen Kokoh Masyarakat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hasil terbaru" })).toBeVisible();
   await lang("en").click();
-  await expect(page.getByRole("heading", { name: "Kokoh Masyarakat tournament series" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Latest results" })).toBeVisible();
 });
