@@ -23,8 +23,6 @@ const barlow = localFont({
   ],
   variable: "--font-barlow",
   display: "swap",
-  // Labels and badges only: not preloaded, so the body and headline fonts reach the phone first.
-  preload: false,
 });
 const inter = localFont({
   src: [
