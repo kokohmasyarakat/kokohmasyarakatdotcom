@@ -15,11 +15,17 @@ import { getEnv } from "@/lib/env";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/json-ld";
 import { pageMetadata, plainText } from "@/lib/seo";
 import { getSession } from "@/lib/session";
+import { getSetting } from "@/lib/settings";
 import { currentSeries, getLeaderboard } from "@/lib/standings";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const m = await getTranslations("meta");
-  return pageMetadata({ title: m("homeTitle"), absoluteTitle: true, description: m("description"), path: "/" });
+  const [m, env] = await Promise.all([getTranslations("meta"), getEnv()]);
+  // Google Search Console's HTML tag verification only needs to be on the home page.
+  const gsc = await getSetting(env.DB, "searchConsole");
+  return {
+    ...pageMetadata({ title: m("homeTitle"), absoluteTitle: true, description: m("description"), path: "/" }),
+    ...(gsc.verification ? { verification: { google: gsc.verification } } : {}),
+  };
 }
 
 export default async function HomePage() {
@@ -40,7 +46,8 @@ export default async function HomePage() {
   const next = upcoming[0];
   const podiums = await Promise.all(latest.map((l) => podium(l.id)));
   const [env, m] = await Promise.all([getEnv(), getTranslations("meta")]);
-  const ld = [organizationLd(env.AUTH_URL), websiteLd(env.AUTH_URL, m("description"), locale)];
+  const seo = await getSetting(env.DB, "seo");
+  const ld = [organizationLd(env.AUTH_URL, { sameAs: seo.sameAs, email: seo.contactEmail }), websiteLd(env.AUTH_URL, m("description"), locale)];
 
   const sponsorGroups = [
     { key: "sponsors", items: sponsorList.filter((sp) => sp.level !== "partner") },
@@ -88,7 +95,8 @@ export default async function HomePage() {
         </div>
       )}
 
-      <section id="league" aria-labelledby="league-title">
+      {/* overflow-x-clip: the podium's grid floor is wider than a phone screen; unclipped it widens the whole page. */}
+      <section id="league" aria-labelledby="league-title" className="overflow-x-clip">
         {current ? (
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
             <div className="space-y-6">

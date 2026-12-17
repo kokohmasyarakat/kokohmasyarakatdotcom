@@ -30,6 +30,8 @@ type PageMetaInput = {
   absoluteTitle?: boolean;
   type?: "website" | "profile" | "article";
   noindex?: boolean;
+  /** A social image URL; without it the route's opengraph-image file is used. */
+  image?: string;
 };
 
 /**
@@ -37,7 +39,7 @@ type PageMetaInput = {
  * merging it, so every page sets the full set here (site name, locale, url) to keep previews complete.
  * The image comes from the route's `opengraph-image.tsx` file, which Next.js adds on its own.
  */
-export function pageMetadata({ title, description, path, absoluteTitle, type = "website", noindex }: PageMetaInput): Metadata {
+export function pageMetadata({ title, description, path, absoluteTitle, type = "website", noindex, image }: PageMetaInput): Metadata {
   const shareTitle = absoluteTitle ? title : `${title} | ${SITE_NAME}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
@@ -52,7 +54,8 @@ export function pageMetadata({ title, description, path, absoluteTitle, type = "
       locale: SITE_LOCALE,
       alternateLocale: [SITE_ALT_LOCALE],
       type,
+      ...(image ? { images: [image] } : {}),
     },
-    twitter: { card: "summary_large_image", title: shareTitle, description },
+    twitter: { card: "summary_large_image", title: shareTitle, description, ...(image ? { images: [image] } : {}) },
   };
 }

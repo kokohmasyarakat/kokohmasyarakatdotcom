@@ -3,7 +3,9 @@ import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
-import { ViewTransition, type ReactNode } from "react";
+import { Suspense, ViewTransition, type ReactNode } from "react";
+import { ConsentBanner, ConsentSettingsLink } from "@/components/consent/consent-banner";
+import { Tracker } from "@/components/consent/tracker";
 import { SiteHeader } from "@/components/site-header";
 import { VerifyBanner } from "@/components/verify-banner";
 import { getEnv } from "@/lib/env";
@@ -74,12 +76,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             <div className="mx-auto flex max-w-6xl items-center flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
               <span className="font-cond font-semibold uppercase">© {new Date().getFullYear()} Kokoh <span className="text-brand-hover">Masyarakat</span></span>
               <Link href="/about" className="hover:underline">{t("about")}</Link>
+              <Link href="/faq" className="hover:underline">{t("faq")}</Link>
+              <Link href="/news" className="hover:underline">{t("news")}</Link>
               <Link href="/rules" className="hover:underline">{t("rules")}</Link>
               <Link href="/privacy" className="hover:underline">{t("privacy")}</Link>
               <Link href="/terms" className="hover:underline">{t("terms")}</Link>
               <a href="mailto:kokoh.masyarakat@gmail.com" className="hover:underline">{t("contact")}</a>
+              <ConsentSettingsLink label={t("cookies")} />
             </div>
           </footer>
+          <ConsentBanner />
+          <Suspense fallback={null}>
+            <Tracker />
+          </Suspense>
         </NextIntlClientProvider>
         {env.CF_ANALYTICS_TOKEN && (
           <script

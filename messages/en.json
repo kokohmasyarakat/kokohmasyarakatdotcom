@@ -30,8 +30,11 @@
     "rules": "General rules",
     "privacy": "Privacy",
     "terms": "Terms",
+    "about": "About",
+    "faq": "FAQ",
+    "news": "News",
     "contact": "Contact",
-    "about": "About"
+    "cookies": "Cookie settings"
   },
   "home": {
     "heroTitle": "Kokoh Masyarakat tournament series",
@@ -178,7 +181,11 @@
     "deleteConfirmLabel": "Type DELETE to confirm",
     "deleteSubmit": "Delete my account",
     "upcoming": "Upcoming",
-    "past": "Past"
+    "past": "Past",
+    "dataTitle": "Your data",
+    "dataBody": "Download everything we hold about you (account, entries, results, consent choices and the visits linked to your account), or change your cookie choices. Deleting your account below also deletes your visit history.",
+    "dataDownload": "Download my data",
+    "dataCookies": "Cookie settings"
   },
   "admin": {
     "title": "Admin",
@@ -189,7 +196,12 @@
       "users": "Users",
       "audit": "Audit log",
       "sponsors": "Sponsors and partners",
-      "content": "Site text"
+      "content": "Site text",
+      "pages": "Pages",
+      "analytics": "Analytics",
+      "audiences": "Audiences",
+      "seo": "SEO",
+      "settings": "Settings"
     },
     "dashboard": {
       "upcoming": "Upcoming tournaments",
@@ -332,7 +344,9 @@
       "form": "Check the highlighted fields.",
       "season": "Use a year like 2026, or two years like 2026/2027.",
       "fileTooLarge": "The logo is larger than 2 MB.",
-      "notAnImage": "Use a JPEG, PNG or WebP image."
+      "notAnImage": "Use a JPEG, PNG or WebP image.",
+      "faq": "Write each question as \"Q: …\" with its answer on the next line as \"A: …\".",
+      "faqCount": "English and Indonesian need the same number of questions (or leave one empty)."
     },
     "entries": {
       "title": "Entries: {name}",
@@ -631,6 +645,299 @@
       "typeToConfirm": "Type DELETE to confirm.",
       "failed": "Could not delete. Reload the page and try again.",
       "cancel": "Keep it"
+    },
+    "pages": {
+      "listTitle": "Pages and posts",
+      "new": "New page or post",
+      "newTitle": "New page or post",
+      "back": "All pages",
+      "view": "View",
+      "delete": "Delete page",
+      "deleteWarning": "The page is removed. A built-in page (privacy, terms, rules, about, FAQ) goes back to its default text.",
+      "empty": "No pages yet.",
+      "builtinTitle": "Built-in pages still on default text",
+      "builtinHint": "These pages show placeholder text until you publish your own version here.",
+      "noindex": "hidden from search",
+      "missingId": "Indonesian missing",
+      "basics": "Page",
+      "slug": "Web address",
+      "slugHint": "about, rules, privacy, terms and faq replace those pages. Posts appear under /news/.",
+      "kind": "Type",
+      "kinds": {
+        "page": "Page",
+        "post": "News or recap post"
+      },
+      "status": "Status",
+      "statuses": {
+        "draft": "Draft",
+        "published": "Published"
+      },
+      "pageTitle": "Title",
+      "body": "Text",
+      "bodyHint": "Markdown: ## heading, **bold**, - list, [link](/tournaments).",
+      "faq": "Questions and answers",
+      "faqHint": "Optional. One block per question: \"Q: …\" then \"A: …\". Shown on the page and given to search and AI engines as FAQ data.",
+      "seo": "Search and sharing",
+      "seoTitle": "Search title",
+      "seoTitleHint": "Up to about 60 characters. Empty uses the page title.",
+      "seoDescription": "Search description",
+      "seoDescriptionHint": "120 to 160 characters that make someone click.",
+      "ogImage": "Social image",
+      "ogImageHint": "Link to a 1200×630 image (https:// or /media/…). Empty uses the site image.",
+      "indexable": "Show in search engines",
+      "indexableHint": "Off adds noindex and leaves the page out of the sitemap.",
+      "lang": {
+        "En": "English",
+        "Id": "Indonesian"
+      }
+    },
+    "analytics": {
+      "title": "Analytics",
+      "intro": "First-party, stored in the site's own database. Visitors who did not accept analytics are counted anonymously per day; only consenting visitors are followed across days and linked to their account.",
+      "days": "{n} days",
+      "visitors": "Visitors",
+      "sessions": "Sessions",
+      "pageviews": "Page views",
+      "perVisitor": "{n} per visitor",
+      "consented": "Accepted analytics",
+      "consentedHint": "{n} visitors",
+      "daily": "Visitors per day",
+      "dayTooltip": "{day}: {visitors} visitors, {pageviews} page views",
+      "funnel": "Funnel",
+      "funnelHint": "Visitors in the period, then the players who signed up in the period: how many entered a tournament, and how many have a result.",
+      "steps": {
+        "visit": "Visited",
+        "signup": "Signed up",
+        "entry": "Entered",
+        "result": "Got a result"
+      },
+      "lists": {
+        "source": "Sources",
+        "campaign": "UTM campaigns",
+        "referrer": "Referring sites",
+        "landing": "Landing pages",
+        "page": "Pages",
+        "device": "Devices",
+        "browser": "Browsers and apps",
+        "country": "Countries",
+        "city": "Cities (consented only)"
+      },
+      "empty": "No data yet.",
+      "tournaments": "Tournament pages",
+      "tournament": "Tournament",
+      "entries": "Entries",
+      "conversion": "Entries per visitor",
+      "tournamentsHint": "Entries count every active entry, also those made before the period."
+    },
+    "audiences": {
+      "title": "Remarketing audiences",
+      "intro": "Players grouped by what they did, for ads and reminders. Only visits of people who accepted analytics are linked to accounts, and the CSV holds only players who accepted marketing. Every export is written to the audit log.",
+      "players": "players",
+      "exportable": "with marketing consent",
+      "export": "Download CSV",
+      "nothingToExport": "Nobody in this group has accepted marketing.",
+      "footnote": "Upload the CSV as a customer list in Meta Ads, Google Ads or TikTok Ads; they match it to their own users. Delete the file after the upload. Players under 18 should not be targeted: the site does not ask for age yet.",
+      "items": {
+        "viewed_no_entry": {
+          "name": "Looked at a tournament but did not enter",
+          "description": "Viewed an announced or open tournament in the last 30 days and has no entry in it."
+        },
+        "lapsed_30d": {
+          "name": "Played before, not in the last 30 days",
+          "description": "At least one entry, but none in the last 30 days."
+        },
+        "signed_up_no_entry": {
+          "name": "Signed up, never entered",
+          "description": "Has an account but has never entered a tournament."
+        },
+        "all_consented": {
+          "name": "Everyone with marketing consent",
+          "description": "All players whose latest choice allows marketing."
+        }
+      }
+    },
+    "settings": {
+      "title": "Tracking and integrations",
+      "pixels": "Ad pixels",
+      "pixelsIntro": "Pixels load only for visitors who accept marketing. Leave a field empty to turn that pixel off.",
+      "fields": {
+        "metaPixelId": "Meta pixel ID",
+        "tiktokPixelId": "TikTok pixel ID",
+        "ga4Id": "Google Analytics 4 measurement ID",
+        "googleAdsId": "Google Ads ID",
+        "googleAdsSignupLabel": "Google Ads sign-up conversion label",
+        "googleAdsEntryLabel": "Google Ads entry conversion label",
+        "verification": "Search Console verification",
+        "property": "Search Console property",
+        "primaryKeyword": "Main search phrase",
+        "contactEmail": "Public contact email",
+        "sameAs": "Official profiles"
+      },
+      "hints": {
+        "verification": "Paste the HTML tag from Search Console → Settings → Ownership verification.",
+        "property": "As Search Console shows it, for example sc-domain:kokohmasyarakat.com.",
+        "primaryKeyword": "For example the game's name. The SEO check looks for it in the home title and llms.txt.",
+        "sameAs": "Instagram, TikTok, YouTube … one link per line. Added to the Organization data."
+      },
+      "secretSet": "set",
+      "secretMissing": "not set",
+      "secrets": {
+        "META_CAPI_TOKEN": "Meta Conversions API token; sends tournament entries server-side for consenting players.",
+        "GSC_SERVICE_ACCOUNT_JSON": "Google service account key with read access to the Search Console property."
+      },
+      "searchConsole": "Google Search Console",
+      "seo": "Brand facts for search and AI engines"
+    },
+    "seo": {
+      "title": "SEO, GEO and AEO",
+      "intro": "Checks every public page in the sitemap the way a search engine sees it (player profiles are sampled), plus robots.txt, the sitemap, llms.txt and the facts AI answer engines need.",
+      "run": "Run check",
+      "running": "Checking…",
+      "runFailed": "The check failed. Try again.",
+      "never": "No check yet. Press \"Run check\".",
+      "lastRun": "Last check {at}: {pages} pages, {skipped} similar player pages skipped.",
+      "crawl": "Crawling",
+      "robots": "robots.txt answers ({status}) and allows crawling",
+      "robotsSitemap": "robots.txt points to the sitemap",
+      "sitemap": "Sitemap lists {n} pages",
+      "gscVerified": "Search Console verification tag set",
+      "gscVerifiedHint": "Add it in Settings.",
+      "geo": "Entity facts (GEO)",
+      "llms": "llms.txt is live ({words} words)",
+      "llmsKeyword": "llms.txt names the game",
+      "setKeyword": "Set the main search phrase in Settings.",
+      "organization": "Organization data on the home page",
+      "sameAs": "Official profiles linked (sameAs)",
+      "contact": "Public contact email",
+      "keywordTitle": "Home title names the game",
+      "aeo": "Answer readiness (AEO)",
+      "aeoHint": "Average over indexable pages: FAQ data, question headings, enough text, a description, structured data and links.",
+      "faqSchema": "At least one page has FAQ data",
+      "faqPage": "/faq answers 3 or more questions",
+      "hreflang": "Indonesian has its own URLs (hreflang)",
+      "hreflangHint": "Language is a cookie today, so search engines only see English. A separate change.",
+      "issues": "Issues and fixes",
+      "noIssues": "No issues found.",
+      "severity": {
+        "error": "Error",
+        "warning": "Warning",
+        "notice": "Notice"
+      },
+      "onPages": "on {n, plural, one {# page} other {# pages}}",
+      "issueText": {
+        "status": {
+          "title": "Page does not load",
+          "fix": "Fix or remove the page, and take it out of the sitemap."
+        },
+        "titleMissing": {
+          "title": "No title",
+          "fix": "Give the page a title (Pages → Search title)."
+        },
+        "titleLong": {
+          "title": "Title too long",
+          "fix": "Keep titles under about 60 characters so they are not cut off."
+        },
+        "titleShort": {
+          "title": "Title too short",
+          "fix": "Say what the page is and name the game or city."
+        },
+        "descriptionMissing": {
+          "title": "No description",
+          "fix": "Write a 120 to 160 character description (Pages → Search description, or the tournament or series description)."
+        },
+        "descriptionLong": {
+          "title": "Description too long",
+          "fix": "Shorten to 160 characters; Google cuts the rest."
+        },
+        "descriptionShort": {
+          "title": "Description too short",
+          "fix": "Write 120 to 160 characters that make someone click."
+        },
+        "canonicalMissing": {
+          "title": "No canonical link",
+          "fix": "Pages built with pageMetadata() get one; check the route."
+        },
+        "canonicalOther": {
+          "title": "Canonical points elsewhere",
+          "fix": "Fine for duplicates; otherwise the canonical should be the page itself."
+        },
+        "hreflangMissing": {
+          "title": "No hreflang",
+          "fix": "Indonesian needs its own URLs (/id/…) with hreflang links. Planned as a separate change."
+        },
+        "ogImageMissing": {
+          "title": "No social image",
+          "fix": "Add a social image so links shared on WhatsApp and Instagram show a picture."
+        },
+        "ldInvalid": {
+          "title": "Broken structured data",
+          "fix": "A JSON-LD block does not parse; check the text that feeds it."
+        },
+        "ldMissing": {
+          "title": "No structured data",
+          "fix": "Add schema.org data (FAQ, Article, Event) so search and AI engines understand the page."
+        },
+        "h1Missing": {
+          "title": "No main heading",
+          "fix": "Every page needs one H1 heading."
+        },
+        "h1Multiple": {
+          "title": "Several main headings",
+          "fix": "Keep one H1; make the others H2."
+        },
+        "altMissing": {
+          "title": "Images without alt text",
+          "fix": "Describe each meaningful image; decorative images get alt=\"\"."
+        },
+        "fewInternalLinks": {
+          "title": "Few internal links",
+          "fix": "Link to related tournaments, the series, the FAQ or news posts."
+        },
+        "thinContent": {
+          "title": "Thin content",
+          "fix": "Add useful text: a recap, the format, how to join, or noindex pages with little to say."
+        },
+        "noindex": {
+          "title": "Hidden from search",
+          "fix": "Intended for login and draft pages; check that it is wanted."
+        }
+      },
+      "pages": "Pages",
+      "cols": {
+        "page": "Page",
+        "title": "Title",
+        "description": "Description",
+        "data": "Structured data",
+        "words": "Words",
+        "links": "Links",
+        "aeo": "AEO",
+        "issues": "Issues"
+      },
+      "gsc": "Google Search Console",
+      "gscSetup": "Not connected. Set the property in Settings and add the Worker secret GSC_SERVICE_ACCOUNT_JSON (a service account added as a user of the property) to see clicks, impressions and queries here.",
+      "gscError": "Search Console did not answer. Check the property name and that the service account has access.",
+      "gscRange": "{from} to {to}",
+      "clicks": "Clicks",
+      "impressions": "Impressions",
+      "position": "Average position",
+      "query": "Query"
+    },
+    "activity": {
+      "title": "Visits and consent",
+      "consent": "Consent",
+      "analyticsOn": "analytics on",
+      "analyticsOff": "analytics off",
+      "marketingOn": "marketing on",
+      "marketingOff": "marketing off",
+      "noConsent": "No choice while logged in",
+      "firstTouch": "First visit from",
+      "direct": "direct",
+      "pageviews": "Linked page views",
+      "sessions": "{n} sessions",
+      "browsers": "Linked browsers",
+      "empty": "No linked visits. Visits are linked only after the player accepts analytics and logs in.",
+      "hint": "Kept 13 months, deleted with the account.",
+      "export": "Export data"
     }
   },
   "pages": {
@@ -896,7 +1203,8 @@
         "q": "What is shown publicly?",
         "a": "Only your display name, your city (if you add it), your profile photo, and your tournament results. Your email and phone number are never shown."
       }
-    }
+    },
+    "description": "Answers to the questions players ask most about Kokoh Masyarakat tournaments: joining, fees, points and results."
   },
   "placement": {
     "champion": "Champion",
@@ -905,5 +1213,28 @@
     "top8": "Top 8",
     "top16": "Top 16",
     "none": "Participant"
+  },
+  "consent": {
+    "title": "Your privacy choices",
+    "body": "We count visits anonymously to keep the site running. With your permission we also remember your visits to improve the site (analytics) and show you our tournament ads on Meta, Google and TikTok (marketing). You can change this any time from \"Cookie settings\" at the bottom of every page.",
+    "privacyLink": "Privacy policy",
+    "necessary": "Necessary",
+    "necessaryHint": "Login, language and this choice. Always on.",
+    "analytics": "Analytics",
+    "analyticsHint": "Remember this browser to see how visitors use the site, linked to your account if you log in.",
+    "marketing": "Marketing",
+    "marketingHint": "Meta, Google and TikTok pixels, and tournament reminders in their ads.",
+    "accept": "Accept all",
+    "reject": "Reject all",
+    "settings": "Settings",
+    "save": "Save choices",
+    "error": "Could not save your choice. Try again."
+  },
+  "content": {
+    "draftNotice": "Draft: only admins see this page. Publish it in Admin → Pages.",
+    "faqTitle": "Questions and answers",
+    "newsTitle": "News and tournament reports",
+    "newsDescription": "Tournament reports, results and news from the Kokoh Masyarakat league.",
+    "newsEmpty": "No news yet."
   }
 }

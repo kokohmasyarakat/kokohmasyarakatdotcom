@@ -30,8 +30,11 @@
     "rules": "Peraturan umum",
     "privacy": "Privasi",
     "terms": "Ketentuan",
+    "about": "Tentang",
+    "faq": "Tanya jawab",
+    "news": "Berita",
     "contact": "Kontak",
-    "about": "Tentang"
+    "cookies": "Pengaturan cookie"
   },
   "home": {
     "heroTitle": "Seri turnamen Kokoh Masyarakat",
@@ -178,7 +181,11 @@
     "deleteConfirmLabel": "Ketik HAPUS untuk konfirmasi",
     "deleteSubmit": "Hapus akun saya",
     "upcoming": "Akan datang",
-    "past": "Sudah lewat"
+    "past": "Sudah lewat",
+    "dataTitle": "Data Anda",
+    "dataBody": "Unduh semua data kami tentang Anda (akun, pendaftaran, hasil, pilihan persetujuan dan kunjungan yang tertaut ke akun Anda), atau ubah pilihan cookie. Menghapus akun di bawah juga menghapus riwayat kunjungan Anda.",
+    "dataDownload": "Unduh data saya",
+    "dataCookies": "Pengaturan cookie"
   },
   "admin": {
     "title": "Admin",
@@ -189,7 +196,12 @@
       "users": "Pengguna",
       "audit": "Log audit",
       "sponsors": "Sponsor dan partner",
-      "content": "Teks situs"
+      "content": "Teks situs",
+      "pages": "Halaman",
+      "analytics": "Analitik",
+      "audiences": "Audiens",
+      "seo": "SEO",
+      "settings": "Pengaturan"
     },
     "dashboard": {
       "upcoming": "Turnamen mendatang",
@@ -332,7 +344,9 @@
       "form": "Periksa kolom yang ditandai.",
       "season": "Gunakan tahun seperti 2026, atau dua tahun seperti 2026/2027.",
       "fileTooLarge": "Logo lebih besar dari 2 MB.",
-      "notAnImage": "Gunakan gambar JPEG, PNG atau WebP."
+      "notAnImage": "Gunakan gambar JPEG, PNG atau WebP.",
+      "faq": "Tulis setiap pertanyaan sebagai \"Q: …\" dan jawabannya di baris berikutnya sebagai \"A: …\".",
+      "faqCount": "Bahasa Inggris dan Indonesia perlu jumlah pertanyaan yang sama (atau kosongkan salah satunya)."
     },
     "entries": {
       "title": "Peserta: {name}",
@@ -631,6 +645,299 @@
       "typeToConfirm": "Ketik HAPUS untuk konfirmasi.",
       "failed": "Gagal menghapus. Muat ulang halaman lalu coba lagi.",
       "cancel": "Batal"
+    },
+    "pages": {
+      "listTitle": "Halaman dan tulisan",
+      "new": "Halaman atau tulisan baru",
+      "newTitle": "Halaman atau tulisan baru",
+      "back": "Semua halaman",
+      "view": "Lihat",
+      "delete": "Hapus halaman",
+      "deleteWarning": "Halaman dihapus. Halaman bawaan (privasi, ketentuan, peraturan, tentang, tanya jawab) kembali ke teks bawaan.",
+      "empty": "Belum ada halaman.",
+      "builtinTitle": "Halaman bawaan yang masih memakai teks bawaan",
+      "builtinHint": "Halaman ini menampilkan teks sementara sampai Anda menerbitkan versi Anda di sini.",
+      "noindex": "disembunyikan dari pencarian",
+      "missingId": "bahasa Indonesia belum ada",
+      "basics": "Halaman",
+      "slug": "Alamat web",
+      "slugHint": "about, rules, privacy, terms dan faq menggantikan halaman itu. Tulisan muncul di /news/.",
+      "kind": "Jenis",
+      "kinds": {
+        "page": "Halaman",
+        "post": "Berita atau laporan"
+      },
+      "status": "Status",
+      "statuses": {
+        "draft": "Draf",
+        "published": "Terbit"
+      },
+      "pageTitle": "Judul",
+      "body": "Teks",
+      "bodyHint": "Markdown: ## judul, **tebal**, - daftar, [tautan](/tournaments).",
+      "faq": "Tanya jawab",
+      "faqHint": "Opsional. Satu blok per pertanyaan: \"Q: …\" lalu \"A: …\". Ditampilkan di halaman dan diberikan ke mesin pencari dan AI sebagai data FAQ.",
+      "seo": "Pencarian dan berbagi",
+      "seoTitle": "Judul pencarian",
+      "seoTitleHint": "Sekitar 60 karakter. Kosong memakai judul halaman.",
+      "seoDescription": "Deskripsi pencarian",
+      "seoDescriptionHint": "120 sampai 160 karakter yang membuat orang mengeklik.",
+      "ogImage": "Gambar media sosial",
+      "ogImageHint": "Tautan ke gambar 1200×630 (https:// atau /media/…). Kosong memakai gambar situs.",
+      "indexable": "Tampilkan di mesin pencari",
+      "indexableHint": "Mati menambahkan noindex dan mengeluarkan halaman dari sitemap.",
+      "lang": {
+        "En": "Inggris",
+        "Id": "Indonesia"
+      }
+    },
+    "analytics": {
+      "title": "Analitik",
+      "intro": "Milik sendiri, disimpan di database situs. Pengunjung yang tidak menerima analitik dihitung secara anonim per hari; hanya pengunjung yang setuju yang diikuti antar hari dan ditautkan ke akunnya.",
+      "days": "{n} hari",
+      "visitors": "Pengunjung",
+      "sessions": "Sesi",
+      "pageviews": "Tampilan halaman",
+      "perVisitor": "{n} per pengunjung",
+      "consented": "Menerima analitik",
+      "consentedHint": "{n} pengunjung",
+      "daily": "Pengunjung per hari",
+      "dayTooltip": "{day}: {visitors} pengunjung, {pageviews} tampilan halaman",
+      "funnel": "Corong",
+      "funnelHint": "Pengunjung dalam periode, lalu pemain yang mendaftar akun dalam periode: berapa yang ikut turnamen, dan berapa yang punya hasil.",
+      "steps": {
+        "visit": "Berkunjung",
+        "signup": "Buat akun",
+        "entry": "Ikut turnamen",
+        "result": "Punya hasil"
+      },
+      "lists": {
+        "source": "Sumber",
+        "campaign": "Kampanye UTM",
+        "referrer": "Situs perujuk",
+        "landing": "Halaman pendaratan",
+        "page": "Halaman",
+        "device": "Perangkat",
+        "browser": "Browser dan aplikasi",
+        "country": "Negara",
+        "city": "Kota (hanya yang setuju)"
+      },
+      "empty": "Belum ada data.",
+      "tournaments": "Halaman turnamen",
+      "tournament": "Turnamen",
+      "entries": "Pendaftaran",
+      "conversion": "Pendaftaran per pengunjung",
+      "tournamentsHint": "Pendaftaran menghitung semua pendaftaran aktif, termasuk yang sebelum periode."
+    },
+    "audiences": {
+      "title": "Audiens pemasaran ulang",
+      "intro": "Pemain dikelompokkan menurut apa yang mereka lakukan, untuk iklan dan pengingat. Hanya kunjungan orang yang menerima analitik yang ditautkan ke akun, dan CSV hanya berisi pemain yang menerima pemasaran. Setiap ekspor dicatat di log audit.",
+      "players": "pemain",
+      "exportable": "dengan persetujuan pemasaran",
+      "export": "Unduh CSV",
+      "nothingToExport": "Belum ada di grup ini yang menerima pemasaran.",
+      "footnote": "Unggah CSV sebagai daftar pelanggan di Meta Ads, Google Ads atau TikTok Ads; mereka mencocokkannya dengan pengguna mereka. Hapus file setelah diunggah. Pemain di bawah 18 tahun tidak boleh ditargetkan: situs belum menanyakan usia.",
+      "items": {
+        "viewed_no_entry": {
+          "name": "Melihat turnamen tapi tidak daftar",
+          "description": "Melihat turnamen yang diumumkan atau dibuka dalam 30 hari terakhir dan belum mendaftar."
+        },
+        "lapsed_30d": {
+          "name": "Pernah main, tidak dalam 30 hari terakhir",
+          "description": "Minimal satu pendaftaran, tapi tidak ada dalam 30 hari terakhir."
+        },
+        "signed_up_no_entry": {
+          "name": "Punya akun, belum pernah daftar",
+          "description": "Sudah punya akun tapi belum pernah ikut turnamen."
+        },
+        "all_consented": {
+          "name": "Semua dengan persetujuan pemasaran",
+          "description": "Semua pemain yang pilihan terakhirnya mengizinkan pemasaran."
+        }
+      }
+    },
+    "settings": {
+      "title": "Pelacakan dan integrasi",
+      "pixels": "Piksel iklan",
+      "pixelsIntro": "Piksel hanya dimuat untuk pengunjung yang menerima pemasaran. Kosongkan kolom untuk mematikan piksel itu.",
+      "fields": {
+        "metaPixelId": "ID piksel Meta",
+        "tiktokPixelId": "ID piksel TikTok",
+        "ga4Id": "ID pengukuran Google Analytics 4",
+        "googleAdsId": "ID Google Ads",
+        "googleAdsSignupLabel": "Label konversi daftar akun Google Ads",
+        "googleAdsEntryLabel": "Label konversi pendaftaran turnamen Google Ads",
+        "verification": "Verifikasi Search Console",
+        "property": "Properti Search Console",
+        "primaryKeyword": "Frasa pencarian utama",
+        "contactEmail": "Email kontak publik",
+        "sameAs": "Profil resmi"
+      },
+      "hints": {
+        "verification": "Tempel tag HTML dari Search Console → Setelan → Verifikasi kepemilikan.",
+        "property": "Seperti yang ditampilkan Search Console, misalnya sc-domain:kokohmasyarakat.com.",
+        "primaryKeyword": "Misalnya nama game. Pemeriksaan SEO mencarinya di judul beranda dan llms.txt.",
+        "sameAs": "Instagram, TikTok, YouTube … satu tautan per baris. Ditambahkan ke data Organization."
+      },
+      "secretSet": "terpasang",
+      "secretMissing": "belum dipasang",
+      "secrets": {
+        "META_CAPI_TOKEN": "Token Meta Conversions API; mengirim pendaftaran turnamen dari server untuk pemain yang setuju.",
+        "GSC_SERVICE_ACCOUNT_JSON": "Kunci service account Google dengan akses baca ke properti Search Console."
+      },
+      "searchConsole": "Google Search Console",
+      "seo": "Fakta merek untuk mesin pencari dan AI"
+    },
+    "seo": {
+      "title": "SEO, GEO dan AEO",
+      "intro": "Memeriksa setiap halaman publik di sitemap seperti yang dilihat mesin pencari (profil pemain diambil sampelnya), ditambah robots.txt, sitemap, llms.txt dan fakta yang dibutuhkan mesin jawaban AI.",
+      "run": "Jalankan pemeriksaan",
+      "running": "Memeriksa…",
+      "runFailed": "Pemeriksaan gagal. Coba lagi.",
+      "never": "Belum pernah diperiksa. Tekan \"Jalankan pemeriksaan\".",
+      "lastRun": "Pemeriksaan terakhir {at}: {pages} halaman, {skipped} halaman pemain serupa dilewati.",
+      "crawl": "Perayapan",
+      "robots": "robots.txt menjawab ({status}) dan mengizinkan perayapan",
+      "robotsSitemap": "robots.txt menunjuk ke sitemap",
+      "sitemap": "Sitemap berisi {n} halaman",
+      "gscVerified": "Tag verifikasi Search Console terpasang",
+      "gscVerifiedHint": "Tambahkan di Pengaturan.",
+      "geo": "Fakta entitas (GEO)",
+      "llms": "llms.txt aktif ({words} kata)",
+      "llmsKeyword": "llms.txt menyebut nama game",
+      "setKeyword": "Isi frasa pencarian utama di Pengaturan.",
+      "organization": "Data Organization di beranda",
+      "sameAs": "Profil resmi ditautkan (sameAs)",
+      "contact": "Email kontak publik",
+      "keywordTitle": "Judul beranda menyebut nama game",
+      "aeo": "Kesiapan jawaban (AEO)",
+      "aeoHint": "Rata-rata halaman yang diindeks: data FAQ, judul berupa pertanyaan, teks yang cukup, deskripsi, data terstruktur dan tautan.",
+      "faqSchema": "Minimal satu halaman punya data FAQ",
+      "faqPage": "/faq menjawab 3 pertanyaan atau lebih",
+      "hreflang": "Bahasa Indonesia punya URL sendiri (hreflang)",
+      "hreflangHint": "Saat ini bahasa disimpan di cookie, jadi mesin pencari hanya melihat bahasa Inggris. Perubahan terpisah.",
+      "issues": "Masalah dan perbaikan",
+      "noIssues": "Tidak ada masalah.",
+      "severity": {
+        "error": "Galat",
+        "warning": "Peringatan",
+        "notice": "Catatan"
+      },
+      "onPages": "di {n} halaman",
+      "issueText": {
+        "status": {
+          "title": "Halaman tidak terbuka",
+          "fix": "Perbaiki atau hapus halaman, dan keluarkan dari sitemap."
+        },
+        "titleMissing": {
+          "title": "Tanpa judul",
+          "fix": "Beri judul halaman (Halaman → Judul pencarian)."
+        },
+        "titleLong": {
+          "title": "Judul terlalu panjang",
+          "fix": "Buat judul di bawah sekitar 60 karakter agar tidak terpotong."
+        },
+        "titleShort": {
+          "title": "Judul terlalu pendek",
+          "fix": "Sebutkan isi halaman dan nama game atau kota."
+        },
+        "descriptionMissing": {
+          "title": "Tanpa deskripsi",
+          "fix": "Tulis deskripsi 120 sampai 160 karakter (Halaman → Deskripsi pencarian, atau deskripsi turnamen atau seri)."
+        },
+        "descriptionLong": {
+          "title": "Deskripsi terlalu panjang",
+          "fix": "Persingkat jadi 160 karakter; Google memotong sisanya."
+        },
+        "descriptionShort": {
+          "title": "Deskripsi terlalu pendek",
+          "fix": "Tulis 120 sampai 160 karakter yang membuat orang mengeklik."
+        },
+        "canonicalMissing": {
+          "title": "Tanpa tautan kanonis",
+          "fix": "Halaman yang memakai pageMetadata() mendapatkannya; periksa rutenya."
+        },
+        "canonicalOther": {
+          "title": "Kanonis menunjuk halaman lain",
+          "fix": "Wajar untuk duplikat; selain itu kanonis harus halaman itu sendiri."
+        },
+        "hreflangMissing": {
+          "title": "Tanpa hreflang",
+          "fix": "Bahasa Indonesia perlu URL sendiri (/id/…) dengan tautan hreflang. Direncanakan sebagai perubahan terpisah."
+        },
+        "ogImageMissing": {
+          "title": "Tanpa gambar media sosial",
+          "fix": "Tambahkan gambar agar tautan yang dibagikan di WhatsApp dan Instagram menampilkan gambar."
+        },
+        "ldInvalid": {
+          "title": "Data terstruktur rusak",
+          "fix": "Satu blok JSON-LD tidak bisa dibaca; periksa teks sumbernya."
+        },
+        "ldMissing": {
+          "title": "Tanpa data terstruktur",
+          "fix": "Tambahkan data schema.org (FAQ, Article, Event) agar mesin pencari dan AI memahami halaman."
+        },
+        "h1Missing": {
+          "title": "Tanpa judul utama",
+          "fix": "Setiap halaman butuh satu judul H1."
+        },
+        "h1Multiple": {
+          "title": "Beberapa judul utama",
+          "fix": "Pertahankan satu H1; jadikan yang lain H2."
+        },
+        "altMissing": {
+          "title": "Gambar tanpa teks alt",
+          "fix": "Jelaskan setiap gambar penting; gambar hiasan diberi alt=\"\"."
+        },
+        "fewInternalLinks": {
+          "title": "Sedikit tautan internal",
+          "fix": "Tautkan ke turnamen terkait, seri, tanya jawab atau berita."
+        },
+        "thinContent": {
+          "title": "Konten tipis",
+          "fix": "Tambahkan teks yang berguna: laporan, format, cara daftar, atau beri noindex pada halaman yang isinya sedikit."
+        },
+        "noindex": {
+          "title": "Disembunyikan dari pencarian",
+          "fix": "Wajar untuk halaman login dan draf; pastikan memang diinginkan."
+        }
+      },
+      "pages": "Halaman",
+      "cols": {
+        "page": "Halaman",
+        "title": "Judul",
+        "description": "Deskripsi",
+        "data": "Data terstruktur",
+        "words": "Kata",
+        "links": "Tautan",
+        "aeo": "AEO",
+        "issues": "Masalah"
+      },
+      "gsc": "Google Search Console",
+      "gscSetup": "Belum terhubung. Isi properti di Pengaturan dan tambahkan secret Worker GSC_SERVICE_ACCOUNT_JSON (service account yang ditambahkan sebagai pengguna properti) untuk melihat klik, tayangan dan kueri di sini.",
+      "gscError": "Search Console tidak menjawab. Periksa nama properti dan akses service account.",
+      "gscRange": "{from} sampai {to}",
+      "clicks": "Klik",
+      "impressions": "Tayangan",
+      "position": "Posisi rata-rata",
+      "query": "Kueri"
+    },
+    "activity": {
+      "title": "Kunjungan dan persetujuan",
+      "consent": "Persetujuan",
+      "analyticsOn": "analitik aktif",
+      "analyticsOff": "analitik mati",
+      "marketingOn": "pemasaran aktif",
+      "marketingOff": "pemasaran mati",
+      "noConsent": "Belum memilih saat login",
+      "firstTouch": "Kunjungan pertama dari",
+      "direct": "langsung",
+      "pageviews": "Tampilan halaman tertaut",
+      "sessions": "{n} sesi",
+      "browsers": "Browser tertaut",
+      "empty": "Belum ada kunjungan tertaut. Kunjungan ditautkan hanya setelah pemain menerima analitik dan login.",
+      "hint": "Disimpan 13 bulan, dihapus bersama akun.",
+      "export": "Ekspor data"
     }
   },
   "pages": {
@@ -896,7 +1203,8 @@
         "q": "Data apa yang ditampilkan untuk umum?",
         "a": "Hanya nama tampilan, kota (kalau kamu mengisinya), foto profil, dan hasil turnamenmu. Email dan nomor telepon tidak pernah ditampilkan."
       }
-    }
+    },
+    "description": "Jawaban untuk pertanyaan yang paling sering ditanyakan pemain tentang turnamen Kokoh Masyarakat: cara daftar, biaya, poin dan hasil."
   },
   "placement": {
     "champion": "Juara 1",
@@ -905,5 +1213,28 @@
     "top8": "Top 8",
     "top16": "Top 16",
     "none": "Peserta"
+  },
+  "consent": {
+    "title": "Pilihan privasi Anda",
+    "body": "Kami menghitung kunjungan secara anonim agar situs tetap berjalan. Dengan izin Anda, kami juga mengingat kunjungan Anda untuk memperbaiki situs (analitik) dan menampilkan iklan turnamen kami di Meta, Google dan TikTok (pemasaran). Anda bisa mengubahnya kapan saja lewat \"Pengaturan cookie\" di bagian bawah setiap halaman.",
+    "privacyLink": "Kebijakan privasi",
+    "necessary": "Wajib",
+    "necessaryHint": "Login, bahasa dan pilihan ini. Selalu aktif.",
+    "analytics": "Analitik",
+    "analyticsHint": "Mengingat browser ini untuk melihat cara pengunjung memakai situs, dan menautkannya ke akun Anda saat login.",
+    "marketing": "Pemasaran",
+    "marketingHint": "Piksel Meta, Google dan TikTok, serta pengingat turnamen lewat iklan mereka.",
+    "accept": "Terima semua",
+    "reject": "Tolak semua",
+    "settings": "Pengaturan",
+    "save": "Simpan pilihan",
+    "error": "Pilihan Anda gagal disimpan. Coba lagi."
+  },
+  "content": {
+    "draftNotice": "Draf: hanya admin yang melihat halaman ini. Terbitkan di Admin → Halaman.",
+    "faqTitle": "Tanya jawab",
+    "newsTitle": "Berita dan laporan turnamen",
+    "newsDescription": "Laporan turnamen, hasil dan berita dari liga Kokoh Masyarakat.",
+    "newsEmpty": "Belum ada berita."
   }
 }

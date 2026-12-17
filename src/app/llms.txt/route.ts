@@ -3,11 +3,11 @@ import { getEnv } from "@/lib/env";
 import { formatDate, formatDateTime, formatIdr } from "@/lib/format";
 import { latestResultTournaments, listPublicSeries, listPublicTournaments, podium } from "@/lib/queries";
 import { SITE_NAME } from "@/lib/seo";
+import { contentPath, FAQ_KEYS, localize } from "@/lib/content";
+import { listPublishedContent } from "@/lib/content-queries";
 
 // Built per request from D1, like the sitemap.
 export const dynamic = "force-dynamic";
-
-const FAQ_KEYS = ["join", "full", "points", "results", "fee", "privacy"] as const;
 
 /**
  * /llms.txt (llmstxt.org): a plain Markdown summary for AI answer engines, with the current schedule,
@@ -23,7 +23,16 @@ export async function GET() {
     getTranslations({ locale: L, namespace: "faq" }),
   ]);
   const base = env.AUTH_URL.replace(/\/$/, "");
-  const [upcoming, allSeries, latest] = await Promise.all([listPublicTournaments({ filter: "upcoming", limit: 20 }), listPublicSeries(), latestResultTournaments(5)]);
+  const [upcoming, allSeries, latest, content] = await Promise.all([
+    listPublicTournaments({ filter: "upcoming", limit: 20 }),
+    listPublicSeries(),
+    latestResultTournaments(5),
+    listPublishedContent().catch(() => []),
+  ]);
+  const pages = content.filter((c) => c.indexable);
+  // A published FAQ page from /admin/pages replaces the default questions.
+  const faqPage = pages.find((c) => c.slug === "faq");
+  const faqItems = faqPage && localize(faqPage, L).faq.length ? localize(faqPage, L).faq : FAQ_KEYS.map((k) => ({ q: faq(`items.${k}.q`), a: faq(`items.${k}.a`) }));
   const podiums = await Promise.all(latest.map((t) => podium(t.id)));
 
   const out: string[] = [
@@ -37,7 +46,9 @@ export async function GET() {
     "",
     `- [Beranda](${base}/): turnamen berikutnya, pendaftaran yang dibuka, 10 besar klasemen, hasil terbaru`,
     `- [Semua turnamen](${base}/tournaments): jadwal lengkap, filter akan datang, pendaftaran dibuka, sudah lewat`,
-    `- [Tentang dan tanya jawab](${base}/about)`,
+    `- [Tentang](${base}/about)`,
+    `- [Tanya jawab](${base}/faq)`,
+    `- [Berita dan laporan turnamen](${base}/news)`,
     `- [Peraturan umum](${base}/rules)`,
     `- [Buat akun](${base}/register): gratis, diperlukan untuk mendaftar turnamen`,
     "",
@@ -65,9 +76,12 @@ export async function GET() {
         })
       : ["- Belum ada hasil yang diumumkan."]),
     "",
+    ...(pages.some((c) => c.kind === "post")
+      ? ["## Berita terbaru", "", ...pages.filter((c) => c.kind === "post").slice(0, 10).map((c) => `- [${localize(c, L).title}](${base}${contentPath(c)})${localize(c, L).seoDescription ? `: ${localize(c, L).seoDescription}` : ""}`), ""]
+      : []),
     "## Tanya jawab",
     "",
-    ...FAQ_KEYS.flatMap((k) => [`### ${faq(`items.${k}.q`)}`, "", faq(`items.${k}.a`), ""]),
+    ...faqItems.flatMap((i) => [`### ${i.q}`, "", i.a, ""]),
   ];
 
   return new Response(out.join("\n"), {
