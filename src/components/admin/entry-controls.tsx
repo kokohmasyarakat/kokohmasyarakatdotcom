@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/controls";
 import { FormMessage } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { PAYMENT_STATUSES } from "@/db/schema";
-import { ADMIN_TRANSITIONS, type RegistrationStatus } from "@/lib/domain/registration-status";
+import { ADMIN_TRANSITIONS, BULK_CHUNK, type RegistrationStatus } from "@/lib/domain/registration-status";
 
 type Payment = (typeof PAYMENT_STATUSES)[number];
 
@@ -271,7 +271,12 @@ export function BulkEntryBar() {
     if (ids.length === 0 || !window.confirm(t("confirm", { action: t(`actions.${action}`), count: ids.length }))) return;
     start(async () => {
       setMsg(null);
-      const r = await bulkEntryAction(ids, BULK[action]);
+      const r = { done: 0, failed: 0 };
+      for (let i = 0; i < ids.length; i += BULK_CHUNK) {
+        const part = await bulkEntryAction(ids.slice(i, i + BULK_CHUNK), BULK[action]);
+        r.done += part.done;
+        r.failed += part.failed;
+      }
       setMsg({ kind: r.failed ? "error" : "success", text: t("result", { done: r.done, failed: r.failed }) });
       document.querySelectorAll<HTMLInputElement>('input[name="entry"], #entries-select-all').forEach((b) => (b.checked = false));
       setSelected(0);

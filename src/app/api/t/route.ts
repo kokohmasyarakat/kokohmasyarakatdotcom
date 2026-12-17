@@ -3,6 +3,7 @@ import { createAuth, type AuthEnv } from "@/lib/auth";
 import { CONSENT_COOKIE, parseConsent, readCookie, RETENTION_DAYS, SESSION_COOKIE, SESSION_MINUTES, VISITOR_COOKIE } from "@/lib/analytics/consent";
 import { browserFromUa, deviceFromUa, hashKey, isBot, parseHit, wibDay } from "@/lib/analytics/parse";
 import { insertEvent, linkVisitor } from "@/lib/analytics/store";
+import { checkRateLimit } from "@/lib/rate-limit";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
@@ -23,7 +24,10 @@ export async function POST(request: Request) {
   } catch {
     return new Response(null, { status: 400 });
   }
+  if (!body || typeof body !== "object") return new Response(null, { status: 400 });
   const { env, cf, ctx } = await getCloudflareContext({ async: true });
+  // The endpoint is public: cap writes per IP so nobody can flood analytics_events.
+  if (!(await checkRateLimit(env.BEACON_RATE_LIMIT, [`beacon:ip:${request.headers.get("cf-connecting-ip") ?? "unknown"}`]))) return new Response(null, { status: 429 });
   const hit = parseHit(String(body.u ?? ""), typeof body.r === "string" ? body.r : null, new URL(env.AUTH_URL).hostname);
   if (!hit) return new Response(null, { status: 204 });
 

@@ -4,7 +4,7 @@ import { canAdminTransition, freesPlace, joinBlocker, joinOutcome, withdrawOpen 
 import { entryMessage } from "@/lib/email/templates";
 
 const now = new Date("2027-03-01T10:00:00Z");
-const open = { status: "registration_open", registrationOpensAt: null, registrationClosesAt: new Date("2027-03-05T00:00:00Z"), capacity: 4, requiresApproval: false, waitlistEnabled: true };
+const open = { status: "registration_open", startsAt: new Date("2027-03-06T03:00:00Z"), registrationOpensAt: null, registrationClosesAt: new Date("2027-03-05T00:00:00Z"), capacity: 4, requiresApproval: false, waitlistEnabled: true };
 const player = { emailVerified: true, banned: false };
 
 describe("joining rules for the UI", () => {
@@ -25,12 +25,15 @@ describe("joining rules for the UI", () => {
     expect(joinBlocker({ user: player, tournament: { ...open, registrationOpensAt: new Date("2027-03-02T00:00:00Z") }, confirmed: 0, now })).toBe("not_yet");
     expect(joinBlocker({ user: player, tournament: { ...open, registrationClosesAt: now }, confirmed: 0, now })).toBe("closed");
     expect(joinBlocker({ user: player, tournament: { ...open, waitlistEnabled: false }, confirmed: 4, now })).toBe("full");
+    // Registration left open past the start time.
+    expect(joinBlocker({ user: player, tournament: { ...open, registrationClosesAt: null, startsAt: now }, confirmed: 0, now })).toBe("closed");
   });
 
   it("withdrawing is only possible while registration is open", () => {
     expect(withdrawOpen(open, now)).toBe(true);
     expect(withdrawOpen({ ...open, status: "registration_closed" }, now)).toBe(false);
     expect(withdrawOpen({ ...open, registrationClosesAt: now }, now)).toBe(false);
+    expect(withdrawOpen({ ...open, registrationClosesAt: null, startsAt: now }, now)).toBe(false);
   });
 
   it("admin status changes and which ones free a place", () => {

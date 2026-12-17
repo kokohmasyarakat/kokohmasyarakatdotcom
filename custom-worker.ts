@@ -5,11 +5,20 @@ import { default as nextHandler } from "./.open-next/worker.js";
 import { deliverEmail, type EmailMessage } from "./src/lib/email/send";
 import { cleanupAnalytics } from "./src/lib/analytics/store";
 import { sendDueReminders } from "./src/lib/reminders";
+import { langFromUrl, withLocaleCookie } from "./src/lib/lang-param";
 
 type Env = CloudflareEnv & { RESEND_API_KEY?: string };
 
 export default {
-  fetch: nextHandler.fetch,
+  async fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    const lang = langFromUrl(new URL(request.url));
+    if (!lang) return nextHandler.fetch(request, env, ctx);
+    // `?lang=` URLs (hreflang): render in that language and remember it for the next pages.
+    const res = await nextHandler.fetch(withLocaleCookie(request, lang), env, ctx);
+    const out = new Response(res.body, res);
+    out.headers.append("set-cookie", `locale=${lang}; Path=/; Max-Age=31536000; SameSite=Lax; Secure`);
+    return out;
+  },
 
   async queue(batch: MessageBatch<EmailMessage>, env: Env) {
     for (const message of batch.messages) {

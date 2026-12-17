@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import localFont from "next/font/local";
 import { Suspense, ViewTransition, type ReactNode } from "react";
 import { ConsentBanner, ConsentSettingsLink } from "@/components/consent/consent-banner";
@@ -23,6 +23,8 @@ const barlow = localFont({
   ],
   variable: "--font-barlow",
   display: "swap",
+  // Labels and badges only: not preloaded, so the body and headline fonts reach the phone first.
+  preload: false,
 });
 const inter = localFont({
   src: [
@@ -57,6 +59,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
+/** Message namespaces that client components outside /admin read (useTranslations in "use client" files). */
+const CLIENT_NAMESPACES = ["auth", "consent", "entry", "errors", "join", "me", "nav", "placement", "series", "tournament", "verifyBanner"];
+
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#07080c" };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
@@ -64,11 +69,14 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   const t = await getTranslations("footer");
   const session = await getSession();
   const env = await getEnv();
+  const messages = await getMessages();
 
   return (
     <html lang={locale} className={`${anton.variable} ${barlow.variable} ${inter.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        <NextIntlClientProvider>
+        {/* Only the namespaces public client components use go to the browser; every message was ~70 KB
+            on every page. Admin pages get all of them from their own provider (admin/layout.tsx). */}
+        <NextIntlClientProvider messages={Object.fromEntries(CLIENT_NAMESPACES.filter((k) => k in messages).map((k) => [k, messages[k]]))}>
           <SiteHeader />
           {session && !session.user.emailVerified && <VerifyBanner email={session.user.email} />}
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8"><ViewTransition>{children}</ViewTransition></main>

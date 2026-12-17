@@ -146,7 +146,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                           <td className="px-3 py-2">
                             <PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} />
                             {/* Phones fold W / L / WO and bonus under the name so the final score always fits. */}
-                            <span className="block text-xs tabular-nums text-muted-foreground sm:hidden">{tr("col.wld")} {wld} · {tr("col.bonus")} {bonus}</span>
+                            <span className="block text-xs tabular-nums text-muted-foreground sm:hidden">{tr("col.wldShort", { w: s.wins ?? "-", l: s.losses ?? "-", wo: s.noShowLosses ?? "-" })} · {tr("col.bonus")} {bonus}</span>
                           </td>
                           <td className="hidden px-3 py-2 text-center tabular-nums text-muted-foreground sm:table-cell">{wld}</td>
                           <td className="hidden px-3 py-2 text-right tabular-nums text-muted-foreground sm:table-cell">{bonus}</td>

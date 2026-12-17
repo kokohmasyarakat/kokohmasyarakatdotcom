@@ -45,7 +45,7 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
           <tr>
             <th scope="col" className="py-2 pl-3 pr-1 sm:px-6">{t("rank")}</th>
             <th scope="col" className="px-2 py-2">{t("player")}</th>
-            {!compact && <th scope="col" className="px-2 py-2 text-right">{t("events")}</th>}
+            {!compact && <th scope="col" className="hidden px-2 py-2 text-right min-[360px]:table-cell">{t("events")}</th>}
             {!compact && <th scope="col" className="hidden px-2 py-2 text-right sm:table-cell">{t("wins")}</th>}
             {/* Wins and best finish are hidden on phones, where they pushed the points off screen; the player page shows both. */}
             {!compact && <th scope="col" className="hidden px-2 py-2 text-right sm:table-cell">{t("best")}</th>}
@@ -65,11 +65,12 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
               </td>
               <td className="px-2 py-2">
                 <span className="flex items-center gap-2">
-                  <Avatar image={r.deleted ? null : r.image} name={r.displayName} />
-                  <span className={cn("block max-w-32 truncate sm:max-w-none", r.rank <= 3 && "font-bold")}><PlayerLink displayName={r.displayName} deleted={r.deleted} /></span>
+                  {/* Below 400px the avatar goes and names shorten (and below 360px the events column), so the points still fit. */}
+                  <span className="hidden min-[400px]:contents"><Avatar image={r.deleted ? null : r.image} name={r.displayName} /></span>
+                  <span className={cn("block max-w-24 truncate min-[400px]:max-w-32 sm:max-w-none", r.rank <= 3 && "font-bold")}><PlayerLink displayName={r.displayName} deleted={r.deleted} /></span>
                 </span>
               </td>
-              {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.eventsPlayed}</td>}
+              {!compact && <td className="hidden px-2 py-2 text-right tabular-nums min-[360px]:table-cell">{r.eventsPlayed}</td>}
               {!compact && <td className="hidden px-2 py-2 text-right tabular-nums sm:table-cell">{r.firstPlaces}</td>}
               {!compact && <td className="hidden whitespace-nowrap px-2 py-2 text-right sm:table-cell">{tp(r.bestFinish)}</td>}
               <td className="px-2 py-2 text-right font-cond text-lg font-bold tabular-nums">{r.total.toLocaleString("en-US")}</td>

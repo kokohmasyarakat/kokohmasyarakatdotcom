@@ -10,7 +10,7 @@ import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { getSeriesBySlug, seriesTournaments } from "@/lib/queries";
 import { getEnv } from "@/lib/env";
 import { breadcrumbLd, eventSeriesLd, JsonLd } from "@/lib/json-ld";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { pageMetadata, plainText, seriesBlurb } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { activeTiebreakers } from "@/lib/leaderboard";
 import { getLeaderboard } from "@/lib/standings";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/series/[slug]">):
   const row = await load((await params).slug);
   if (!row) return {};
   const m = await getTranslations("meta");
-  const description = plainText(row.description, 160) || m("seriesDescription", { name: row.name });
+  const description = plainText(seriesBlurb(row), 160) || m("seriesDescription", { name: row.name });
   return pageMetadata({ title: row.name, description, path: `/series/${row.slug}`, noindex: row.status === "draft" });
 }
 
@@ -38,7 +38,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
   const [items, board] = await Promise.all([seriesTournaments(row.id), getLeaderboard(row.id)]);
   const tiebreakers = activeTiebreakers(row.tiebreakers);
   const [env, locale, m] = await Promise.all([getEnv(), getLocale(), getTranslations("meta")]);
-  const description = plainText(row.description, 300) || m("seriesDescription", { name: row.name });
+  const description = plainText(seriesBlurb(row), 300) || m("seriesDescription", { name: row.name });
   const ld = [
     eventSeriesLd(env.AUTH_URL, { ...row, description }, items, locale),
     breadcrumbLd(env.AUTH_URL, [
@@ -54,9 +54,9 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
         <span className="rounded-full bg-surface px-2.5 py-0.5 font-semibold ring-1 ring-border">{t(`status.${row.status}`)}</span>
         {(row.season ?? row.seasonYear) && <span>{t("season", { year: String(row.season ?? row.seasonYear) })}</span>}
       </p>
-      {row.description && (
+      {seriesBlurb(row) && (
         <Card>
-          <Markdown>{row.description}</Markdown>
+          <Markdown>{seriesBlurb(row)!}</Markdown>
         </Card>
       )}
       <section className="space-y-4">

@@ -14,7 +14,8 @@ export type JoinResult = { status: "confirmed" | "pending" | "waitlisted"; waitl
 /**
  * Joins a tournament in one statement: confirmed when a place is free (pending if the tournament
  * needs approval), waitlisted when full and the waitlist is on, nothing when it is full without a
- * waitlist, not open, outside the registration window, or the player already has an active entry.
+ * waitlist, not open, outside the registration window, after the start time (an admin can still add
+ * a walk-in), or the player already has an active entry.
  * A withdrawn player joining again reuses their row. Returns null when nothing was written.
  */
 export function joinStatement(d1: D1Database, a: { id: string; tournamentId: string; userId: string; note: string | null; now: number }) {
@@ -29,6 +30,7 @@ export function joinStatement(d1: D1Database, a: { id: string; tournamentId: str
        FROM tournaments t
        WHERE t.id = ?5
          AND t.status = 'registration_open'
+         AND t.starts_at > ?4
          AND (t.registration_opens_at IS NULL OR t.registration_opens_at <= ?4)
          AND (t.registration_closes_at IS NULL OR t.registration_closes_at > ?4)
          AND NOT (${IS_FULL} AND t.waitlist_enabled = 0)
@@ -76,7 +78,7 @@ export async function withdraw(d1: D1Database, a: { tournamentId: string; userId
       .prepare(
         `UPDATE registrations SET status = 'withdrawn', waitlist_position = NULL, checked_in_at = NULL, updated_at = ?3
          WHERE tournament_id = ?1 AND user_id = ?2 AND status IN ('pending', 'confirmed', 'waitlisted')
-           AND EXISTS (SELECT 1 FROM tournaments t WHERE t.id = ?1 AND t.status = 'registration_open'
+           AND EXISTS (SELECT 1 FROM tournaments t WHERE t.id = ?1 AND t.status = 'registration_open' AND t.starts_at > ?3
                        AND (t.registration_closes_at IS NULL OR t.registration_closes_at > ?3))
          RETURNING id`,
       )

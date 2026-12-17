@@ -1015,6 +1015,7 @@
       "place": "Place",
       "player": "Player",
       "wld": "W / L / WO",
+      "wldShort": "{w} W · {l} L · {wo} WO",
       "score": "Score",
       "points": "Points",
       "bonus": "Bonus",

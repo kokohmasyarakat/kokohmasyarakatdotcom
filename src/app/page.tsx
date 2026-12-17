@@ -13,7 +13,7 @@ import { formatDate, formatDateTime, type Locale } from "@/lib/format";
 import { activeSponsors, latestResultTournaments, listPublicTournaments, podium, seriesTournaments } from "@/lib/queries";
 import { getEnv } from "@/lib/env";
 import { JsonLd, organizationLd, websiteLd } from "@/lib/json-ld";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { pageMetadata, plainText, seriesBlurb } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { getSetting } from "@/lib/settings";
 import { currentSeries, getLeaderboard } from "@/lib/standings";
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   // Google Search Console's HTML tag verification only needs to be on the home page.
   const gsc = await getSetting(env.DB, "searchConsole");
   return {
-    ...pageMetadata({ title: m("homeTitle"), absoluteTitle: true, description: m("description"), path: "/" }),
+    ...(await pageMetadata({ title: m("homeTitle"), absoluteTitle: true, description: m("description"), path: "/" })),
     ...(gsc.verification ? { verification: { google: gsc.verification } } : {}),
   };
 }
@@ -113,7 +113,7 @@ export default async function HomePage() {
                   {current.name}
                 </Link>
               </h1>
-              {current.description && <p className="max-w-xl leading-relaxed text-muted-foreground">{plainText(current.description, 280)}</p>}
+              {seriesBlurb(current) && <p className="max-w-xl leading-relaxed text-muted-foreground">{plainText(seriesBlurb(current), 280)}</p>}
               <dl className="grid max-w-xl grid-cols-3 gap-3">
                 {[
                   [t("leagueTournaments"), leagueEvents.length],

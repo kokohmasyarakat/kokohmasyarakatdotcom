@@ -20,7 +20,17 @@ export function LocaleSwitch() {
           lang={l}
           aria-pressed={locale === l}
           disabled={pending}
-          onClick={() => start(async () => { await setLocale(l); router.refresh(); })}
+          onClick={() =>
+            start(async () => {
+              await setLocale(l);
+              // A ?lang= in the URL would win over the new choice on the next load, so drop it.
+              const url = new URL(window.location.href);
+              if (url.searchParams.has("lang")) {
+                url.searchParams.delete("lang");
+                router.replace(url.pathname + url.search + url.hash, { scroll: false });
+              } else router.refresh();
+            })
+          }
           className={cn("min-h-9 min-w-9 px-2 uppercase first:rounded-l-lg last:rounded-r-lg", locale === l ? "bg-brand text-white" : "hover:bg-muted")}
         >
           {l}

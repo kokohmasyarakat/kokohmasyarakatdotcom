@@ -10,7 +10,7 @@ export const buttonVariants = cva(
         primary: "bg-brand text-brand-foreground shadow-[0_0_24px_-6px_var(--color-brand)] hover:bg-brand-hover",
         outline: "border border-border bg-surface hover:bg-muted",
         ghost: "hover:bg-muted",
-        danger: "bg-danger text-white hover:opacity-90",
+        danger: "bg-danger-solid text-white hover:opacity-90",
         link: "min-h-0 px-0 text-brand underline-offset-4 hover:underline",
       },
       size: { default: "", sm: "min-h-9 px-3 text-sm", full: "w-full" },

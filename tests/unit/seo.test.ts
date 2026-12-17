@@ -1,8 +1,11 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { breadcrumbLd, faqLd, sportsEventLd } from "@/lib/json-ld";
-import { pageMetadata, plainText } from "@/lib/seo";
+import { pageMetadata, plainText, seriesBlurb } from "@/lib/seo";
 
 const BASE = "https://kokohmasyarakat.com";
+
+const locale = vi.hoisted(() => ({ value: "en" }));
+vi.mock("next-intl/server", () => ({ getLocale: async () => locale.value }));
 
 describe("plainText", () => {
   it("strips Markdown and keeps link text", () => {
@@ -17,15 +20,24 @@ describe("plainText", () => {
 });
 
 describe("pageMetadata", () => {
-  it("sets canonical, full Open Graph and a large X card", () => {
-    const m = pageMetadata({ title: "Turnamen", description: "d", path: "/tournaments" });
+  it("sets canonical, full Open Graph and a large X card", async () => {
+    locale.value = "en";
+    const m = await pageMetadata({ title: "Turnamen", description: "d", path: "/tournaments" });
     expect(m.alternates?.canonical).toBe("/tournaments");
+    expect(m.alternates?.languages).toEqual({ en: "/tournaments", id: "/tournaments?lang=id", "x-default": "/tournaments" });
     expect(m.openGraph).toMatchObject({ title: "Turnamen | Kokoh Masyarakat", url: "/tournaments", siteName: "Kokoh Masyarakat", locale: "en_GB" });
     expect(m.twitter).toMatchObject({ card: "summary_large_image" });
     expect(m.robots).toBeUndefined();
   });
-  it("marks private pages noindex", () => {
-    expect(pageMetadata({ title: "Masuk", path: "/login", noindex: true }).robots).toEqual({ index: false, follow: true });
+  it("points the Indonesian page's canonical at its own URL", async () => {
+    locale.value = "id";
+    const m = await pageMetadata({ title: "Turnamen", path: "/tournaments" });
+    expect(m.alternates?.canonical).toBe("/tournaments?lang=id");
+    expect(m.openGraph).toMatchObject({ url: "/tournaments?lang=id", locale: "id_ID" });
+    locale.value = "en";
+  });
+  it("marks private pages noindex", async () => {
+    expect((await pageMetadata({ title: "Masuk", path: "/login", noindex: true })).robots).toEqual({ index: false, follow: true });
   });
 });
 
@@ -75,5 +87,14 @@ describe("structured data", () => {
   it("numbers breadcrumbs and FAQ answers", () => {
     expect(breadcrumbLd(BASE, [{ name: "A", path: "/" }, { name: "B", path: "/b" }]).itemListElement[1]).toEqual({ "@type": "ListItem", position: 2, name: "B", item: `${BASE}/b` });
     expect(faqLd([{ q: "Q?", a: "A." }]).mainEntity[0]).toEqual({ "@type": "Question", name: "Q?", acceptedAnswer: { "@type": "Answer", text: "A." } });
+  });
+});
+
+describe("seriesBlurb", () => {
+  it("drops a description that only repeats the name", () => {
+    expect(seriesBlurb({ name: "Liga Marvel Koko(H)", description: "Liga Marvel Koko(H)" })).toBeNull();
+    expect(seriesBlurb({ name: "Liga", description: "  **liga** " })).toBeNull();
+    expect(seriesBlurb({ name: "Liga", description: null })).toBeNull();
+    expect(seriesBlurb({ name: "Liga", description: "Ten events in Bandung." })).toBe("Ten events in Bandung.");
   });
 });

@@ -73,6 +73,14 @@ describe("rules of the join statement", () => {
     expect((await statuses())[0]?.payment_status).toBe("unpaid");
   });
 
+  it("refuses joining or withdrawing once the tournament has started, even if registration was left open", async () => {
+    await tournament({ capacity: null, closes: null });
+    expect(await joinAs(5)).not.toBeNull();
+    await d1.prepare("UPDATE tournaments SET starts_at = ?2 WHERE id = ?1").bind(tid, now - 1).run();
+    expect(await joinAs(6)).toBeNull();
+    expect((await withdraw(d1, { tournamentId: tid, userId: "u5", now })).withdrawn).toBe(false);
+  });
+
   it("refuses when registration is not open or has closed", async () => {
     await tournament({ capacity: null, status: "published" });
     expect(await joinAs(1)).toBeNull();

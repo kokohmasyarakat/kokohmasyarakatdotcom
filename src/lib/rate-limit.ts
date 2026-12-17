@@ -16,7 +16,7 @@ type Limiter = { limit(options: { key: string }): Promise<{ success: boolean }> 
 /** True when every key is still under its limit. Missing binding (some local tools) fails open with a warning. */
 export async function checkRateLimit(limiter: Limiter | undefined, keys: string[]) {
   if (!limiter) {
-    console.warn("[rate-limit] AUTH_RATE_LIMIT binding missing; not limiting");
+    console.warn("[rate-limit] binding missing; not limiting");
     return true;
   }
   for (const key of keys) {

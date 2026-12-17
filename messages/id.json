@@ -1015,6 +1015,7 @@
       "place": "Peringkat",
       "player": "Pemain",
       "wld": "M / K / WO",
+      "wldShort": "{w} M · {l} K · {wo} WO",
       "score": "Skor",
       "points": "Poin",
       "bonus": "Bonus",

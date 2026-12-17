@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { PAYMENT_STATUSES, registrations, tournaments, users } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
-import { canAdminTransition, freesPlace, isActive, type RegistrationStatus } from "@/lib/domain/registration-status";
+import { BULK_CHUNK, canAdminTransition, freesPlace, isActive, type RegistrationStatus } from "@/lib/domain/registration-status";
 import { notifyEntries } from "@/lib/entry-notify";
 import type { AuthEnv } from "@/lib/auth";
 import { getEnv } from "@/lib/env";
@@ -35,15 +35,33 @@ export async function entryAction(entryId: string, input: unknown): Promise<Entr
   const { user } = await requireAdmin();
   const parsed = op.safeParse(input);
   if (!parsed.success || !z.string().min(1).safeParse(entryId).success) return { ok: false, error: "invalid" };
-  const a = parsed.data;
   const env = await getEnv();
   const db = await getDb();
+  const emails: { entryId: string; kind: EntryEmailKind }[] = [];
+  const r = await applyEntryAction(user.id, env, db, entryId, parsed.data, emails);
+  if (!r.ok) return r;
+  await notifyEntries(env, db, emails);
+  await refresh(r.tournamentId);
+  return { ok: true };
+}
+
+type Emails = { entryId: string; kind: EntryEmailKind }[];
+
+/** One entry's change and its audit rows; the emails it needs are added to `emails`. No session check, emails or refresh. */
+async function applyEntryAction(
+  actorUserId: string,
+  env: Awaited<ReturnType<typeof getEnv>>,
+  db: Awaited<ReturnType<typeof getDb>>,
+  entryId: string,
+  a: z.infer<typeof op>,
+  emails: Emails,
+): Promise<{ ok: true; tournamentId: string } | Exclude<EntryActionResult, { ok: true }>> {
+  const user = { id: actorUserId };
   const before = await db.select().from(registrations).where(eq(registrations.id, entryId)).get();
   if (!before) return { ok: false, error: "generic" };
   const now = Date.now();
   const audit = (action: string, after: unknown) =>
     auditEntry(db, { actorUserId: user.id, action, entityType: "registration", entityId: entryId, before, after });
-  const emails: { entryId: string; kind: EntryEmailKind }[] = [];
 
   if (a.op === "status") {
     const from = before.status as RegistrationStatus;
@@ -78,22 +96,37 @@ export async function entryAction(entryId: string, input: unknown): Promise<Entr
     if (a.op === "checkin" && a.checkedIn && before.status !== "confirmed") return { ok: false, error: "transition" };
     await db.batch([db.update(registrations).set(set).where(eq(registrations.id, entryId)), audit(`registration.${a.op}`, set)]);
   }
-
-  await notifyEntries(env, db, emails);
-  await refresh(before.tournamentId);
-  return { ok: true };
+  return { ok: true, tournamentId: before.tournamentId };
 }
 
 export type BulkResult = { ok: true; done: number; failed: number };
 
-/** One change applied to many entries (bulk confirm, check-in, payment, ...). Each goes through entryAction. */
+/**
+ * One change applied to many entries (bulk confirm, check-in, payment, ...). The session check,
+ * emails and page refresh run once per call, so a call stays far under D1's 1,000 queries per
+ * request (about 4 per entry).
+ */
 export async function bulkEntryAction(entryIds: unknown, input: unknown): Promise<BulkResult> {
-  await requireAdmin();
-  const ids = z.array(z.string().min(1)).max(500).safeParse(entryIds);
-  if (!ids.success) return { ok: true, done: 0, failed: 0 };
+  const { user } = await requireAdmin();
+  const ids = z.array(z.string().min(1)).max(BULK_CHUNK).safeParse(entryIds);
+  const parsed = op.safeParse(input);
+  if (!ids.success || !parsed.success) return { ok: true, done: 0, failed: Array.isArray(entryIds) ? entryIds.length : 0 };
+  const env = await getEnv();
+  const db = await getDb();
+  const emails: Emails = [];
+  const touched = new Set<string>();
   let done = 0;
   // One at a time: approvals check capacity, so their order matters.
-  for (const id of ids.data) if ((await entryAction(id, input)).ok) done++;
+  for (const id of ids.data) {
+    const r = await applyEntryAction(user.id, env, db, id, parsed.data, emails);
+    if (r.ok) {
+      done++;
+      touched.add(r.tournamentId);
+    }
+  }
+  // notifyEntries looks the entries up with one IN (...), and D1 allows 100 bound values.
+  for (let i = 0; i < emails.length; i += 90) await notifyEntries(env, db, emails.slice(i, i + 90));
+  for (const t of touched) await refresh(t);
   return { ok: true, done, failed: ids.data.length - done };
 }
 
