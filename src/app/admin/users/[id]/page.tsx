@@ -4,7 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { adminUpdateProfile } from "@/app/admin/users/actions";
-import { UserControls } from "@/components/admin/user-controls";
+import { InviteForm, UserControls } from "@/components/admin/user-controls";
+import { canInvite } from "@/lib/invite";
 import { ProfileForm } from "@/components/me/profile-form";
 import { PageShell } from "@/components/page";
 import { EntryStatusBadge, PaymentBadge } from "@/components/tournaments/entry-badges";
@@ -32,6 +33,7 @@ export default async function UserPage({ params }: PageProps<"/admin/users/[id]"
     .where(eq(registrations.userId, id))
     .orderBy(desc(tournaments.startsAt));
   const hidden = u.email.endsWith(".invalid");
+  const invitable = !u.deletedAt && (await canInvite(db, u.id));
 
   return (
     <PageShell
@@ -63,6 +65,12 @@ export default async function UserPage({ params }: PageProps<"/admin/users/[id]"
           {u.deletedAt ? <p className="text-sm text-muted-foreground">{t("deletedNoActions")}</p> : <UserControls userId={u.id} role={u.role} banned={u.banned} self={u.id === me.id} />}
         </Card>
       </div>
+      {invitable && (
+        <Card>
+          <CardTitle className="mb-3">{t("invite.title")}</CardTitle>
+          <InviteForm userId={u.id} email={hidden ? null : u.email} />
+        </Card>
+      )}
       {!u.deletedAt && (
         <Card>
           <CardTitle className="mb-3">{t("editProfile")}</CardTitle>

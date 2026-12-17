@@ -1,11 +1,11 @@
-import { asc } from "drizzle-orm";
+import { asc, sql } from "drizzle-orm";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { PageShell } from "@/components/page";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, EmptyState } from "@/components/ui/card";
-import { sponsors } from "@/db/schema";
+import { SPONSOR_LEVELS, sponsors } from "@/db/schema";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 
@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 export default async function AdminSponsorsList() {
   await requireAdmin();
   const t = await getTranslations("admin.sponsors");
-  const rows = await (await getDb()).select().from(sponsors).orderBy(asc(sponsors.sortOrder), asc(sponsors.name));
+  const rows = await (await getDb()).select().from(sponsors).orderBy(asc(sql`case ${sponsors.level} ${sql.raw(SPONSOR_LEVELS.map((l, i) => `when '${l}' then ${i}`).join(" "))} end`), asc(sponsors.sortOrder), asc(sponsors.name));
   return (
     <PageShell wide title={t("listTitle")} actions={<Link href="/admin/sponsors/new" className={buttonVariants({ size: "sm" })}>{t("new")}</Link>}>
       {rows.length === 0 ? (
@@ -33,7 +33,7 @@ export default async function AdminSponsorsList() {
                   )}
                   <div>
                     <Link href={`/admin/sponsors/${r.id}`} className="font-semibold hover:underline">{r.name}</Link>
-                    {r.websiteUrl && <p className="text-xs text-muted-foreground">{r.websiteUrl}</p>}
+                    <p className="text-xs text-muted-foreground">{[t(`levels.${r.level}`), t(`weights.${r.weight}`), r.websiteUrl].filter(Boolean).join(" · ")}</p>
                   </div>
                 </div>
                 <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">{r.active ? t("shown") : t("hidden")}</span>

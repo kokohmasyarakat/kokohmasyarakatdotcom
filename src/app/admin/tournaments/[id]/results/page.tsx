@@ -11,6 +11,7 @@ import { registrations, results, tournaments, users } from "@/db/schema";
 import { formatDateTime, type Locale } from "@/lib/format";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
+import { placementFromPlace } from "@/lib/leaderboard";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 
@@ -30,7 +31,7 @@ export default async function ResultsPage({ params }: PageProps<"/admin/tourname
       .innerJoin(users, eq(users.id, registrations.userId))
       .where(and(eq(registrations.tournamentId, id), eq(registrations.status, "confirmed"))),
     db
-      .select({ userId: results.userId, displayName: users.displayName, name: users.name, place: results.place, wins: results.wins, losses: results.losses, noShowLosses: results.noShowLosses, score: results.score, pointsAwarded: results.pointsAwarded })
+      .select({ userId: results.userId, displayName: users.displayName, name: users.name, place: results.place, placement: results.placement, wins: results.wins, losses: results.losses, noShowLosses: results.noShowLosses, pointsAwarded: results.pointsAwarded })
       .from(results)
       .innerJoin(users, eq(users.id, results.userId))
       .where(eq(results.tournamentId, id)),
@@ -66,7 +67,7 @@ export default async function ResultsPage({ params }: PageProps<"/admin/tourname
         {players.length === 0 ? (
           <EmptyState>{tr("noPlayers")}</EmptyState>
         ) : (
-          <ResultsGrid tournamentId={id} players={players} initial={existing} published={Boolean(t.resultsPublishedAt)} canEdit={canEdit} />
+          <ResultsGrid tournamentId={id} players={players} initial={existing.map((r) => ({ ...r, placement: r.placement ?? placementFromPlace(r.place) }))} bonusPoints={t.bonusPoints} published={Boolean(t.resultsPublishedAt)} canEdit={canEdit} />
         )}
       </Card>
     </PageShell>

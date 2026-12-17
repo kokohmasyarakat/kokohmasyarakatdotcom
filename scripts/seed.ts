@@ -17,7 +17,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hashPassword } from "better-auth/crypto";
 import { DEFAULT_BONUS_POINTS } from "../src/db/schema";
-import { pointsFor } from "../src/lib/leaderboard";
+import { placeOfPlacement, placementFromPlace, pointsFor } from "../src/lib/leaderboard";
 
 const args = process.argv.slice(2);
 if (args.some((a) => a.includes("production"))) {
@@ -87,7 +87,7 @@ async function main() {
 
   const sql: string[] = [];
   if (reset) {
-    for (const t of ["audit_log", "results", "registrations", "tournaments", "series", "sessions", "accounts", "verifications", "dev_email_outbox", "users"]) {
+    for (const t of ["audit_log", "results", "registrations", "tournaments", "series", "sessions", "accounts", "verifications", "dev_email_outbox", "sponsors", "users"]) {
       sql.push(`DELETE FROM ${t};`);
     }
   }
@@ -125,7 +125,7 @@ async function main() {
   const seriesId = crypto.randomUUID();
   sql.push(insert("series", {
     id: seriesId, name: "Kokoh Masyarakat Series 2027", slug: "series-2027", description: "Seri pertama Kokoh Masyarakat.",
-    season_year: 2027, status: "active", points_table: [], participation_points: 0, counting_rule: "best_n",
+    season_year: 2027, season: "2027/2028", status: "active", points_table: [], participation_points: 0, counting_rule: "best_n",
     best_n_count: 3, tiebreakers: ["most_wins", "best_single_finish"], ...stamp,
   }));
 
@@ -150,12 +150,14 @@ async function main() {
     const startsAt = now - daysAgo * day;
     const id = tournament(n, "completed", startsAt, { results_published_at: startsAt + day });
     const field = shuffle(players).slice(0, 24);
+    const placements = field.map((_, i) => placementFromPlace(i + 1));
     field.forEach((userId, i) => {
-      const place = i + 1;
-      const record = { place, wins: Math.max(0, 5 - Math.floor(i / 5)), losses: Math.min(5, Math.floor(i / 5)), noShowLosses: i % 7 === 6 ? 1 : 0 };
+      const placement = placements[i]!;
+      const place = placeOfPlacement(placement, placements);
+      const record = { place, placement, wins: Math.max(0, 5 - Math.floor(i / 5)), losses: Math.min(5, Math.floor(i / 5)), noShowLosses: i % 7 === 6 ? 1 : 0 };
       sql.push(insert("registrations", { id: crypto.randomUUID(), tournament_id: id, user_id: userId, status: "confirmed", payment_status: "paid", checked_in_at: startsAt, ...stamp }));
       sql.push(insert("results", {
-        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, wins: record.wins,
+        id: crypto.randomUUID(), tournament_id: id, user_id: userId, place, placement, wins: record.wins,
         losses: record.losses, no_show_losses: record.noShowLosses, score: null, points_awarded: pointsFor(record, bonusFor(n), field.length), ...stamp,
       }));
     });
@@ -166,6 +168,9 @@ async function main() {
     sql.push(insert("registrations", { id: crypto.randomUUID(), tournament_id: openId, user_id: userId, status: "confirmed", payment_status: rand() > 0.4 ? "paid" : "unpaid", ...stamp }));
   });
   tournament(4, "draft", now + 45 * day);
+
+  sql.push(insert("sponsors", { id: crypto.randomUUID(), name: "Toko Kartu Kokoh", website_url: "https://example.com", level: "title", weight: 4, sort_order: 0, active: true, ...stamp }));
+  sql.push(insert("sponsors", { id: crypto.randomUUID(), name: "Marvel TCG", website_url: null, level: "partner", weight: 2, sort_order: 0, active: true, ...stamp }));
 
   const file = join(root, "scripts", ".seed.sql");
   writeFileSync(file, sql.join("\n") + "\n");

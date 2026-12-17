@@ -18,6 +18,7 @@ import { getSession } from "@/lib/session";
 import { breadcrumbLd, JsonLd, sportsEventLd } from "@/lib/json-ld";
 import { pageMetadata, plainText } from "@/lib/seo";
 import type { tournaments } from "@/db/schema";
+import { placementFromPlace, resultBonus } from "@/lib/leaderboard";
 
 type Tournament = typeof tournaments.$inferSelect;
 
@@ -62,6 +63,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
   if (!row) notFound();
   const { t, seriesName, seriesSlug, confirmed } = row;
   const tr = await getTranslations("tournament");
+  const tp = await getTranslations("placement");
   const locale = (await getLocale()) as Locale;
   const published = Boolean(t.resultsPublishedAt);
   const [entrants, standings, env] = await Promise.all([
@@ -93,6 +95,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={t.status} />
           {seriesName && seriesSlug && <Link href={`/series/${seriesSlug}`} className="text-sm text-muted-foreground hover:underline">{seriesName}</Link>}
+          {t.format && <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold">{t.format}</span>}
         </div>
         <h1 className="text-3xl font-bold leading-tight sm:text-4xl">{t.name}</h1>
         <p className="text-sm text-muted-foreground">{tr("bonusLine", t.bonusPoints)}</p>
@@ -123,20 +126,20 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
                   <table className="w-full min-w-[480px] text-left text-sm">
                     <thead className="border-y border-border bg-muted text-xs uppercase text-muted-foreground">
                       <tr>
-                        <th scope="col" className="px-5 py-2 sm:px-6">{tr("col.place")}</th>
+                        <th scope="col" className="px-5 py-2 sm:px-6">{tr("col.placement")}</th>
                         <th scope="col" className="px-3 py-2">{tr("col.player")}</th>
                         <th scope="col" className="px-3 py-2 text-center">{tr("col.wld")}</th>
-                        <th scope="col" className="px-3 py-2 text-right">{tr("col.score")}</th>
-                        <th scope="col" className="px-5 py-2 text-right sm:px-6">{tr("col.points")}</th>
+                        <th scope="col" className="px-3 py-2 text-right">{tr("col.bonus")}</th>
+                        <th scope="col" className="px-5 py-2 text-right sm:px-6">{tr("col.finalScore")}</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-border">
                       {standings.map((s) => (
                         <tr key={s.displayName}>
-                          <td className="px-5 py-2 font-semibold tabular-nums sm:px-6">{s.place}</td>
+                          <td className="whitespace-nowrap px-5 py-2 font-semibold sm:px-6">{tp(s.placement ?? placementFromPlace(s.place))}</td>
                           <td className="px-3 py-2"><PlayerLink displayName={s.displayName} deleted={Boolean(s.deleted)} /></td>
                           <td className="px-3 py-2 text-center tabular-nums text-muted-foreground">{[s.wins, s.losses, s.noShowLosses].map((n) => n ?? "-").join(" / ")}</td>
-                          <td className="px-3 py-2 text-right tabular-nums">{s.score ?? "-"}</td>
+                          <td className="px-3 py-2 text-right tabular-nums text-muted-foreground">{resultBonus(s, t.bonusPoints)}</td>
                           <td className="px-5 py-2 text-right font-semibold tabular-nums sm:px-6">{s.pointsAwarded ?? "-"}</td>
                         </tr>
                       ))}

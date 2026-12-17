@@ -2,7 +2,7 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, captcha } from "better-auth/plugins";
-import { sql } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 import { createDb } from "@/db";
 import { schema, users } from "@/db/schema";
 import { sendEmail } from "@/lib/email/send";
@@ -67,6 +67,11 @@ export function createAuth(env: AuthEnv) {
       revokeSessionsOnPasswordReset: true,
       sendResetPassword: async ({ user, url }, request) => {
         await sendEmail(env, resetPasswordMessage(localeFromRequest(request), user.email, url));
+      },
+      // The link came to this inbox, so setting a password through it also confirms the email
+      // (this is how an invited walk-in player activates their account).
+      onPasswordReset: async ({ user }) => {
+        await db.update(users).set({ emailVerified: true }).where(eq(users.id, user.id));
       },
     },
     emailVerification: {

@@ -53,7 +53,11 @@
     "leagueTournaments": "Tournaments",
     "leaguePlayers": "Ranked players",
     "emptyLeague": "No league is running yet. Check back soon.",
-    "sponsors": "Our sponsors"
+    "sponsors": "Sponsors",
+    "partners": "Partners",
+    "leaguePlayed": "Played",
+    "leagueBestOf": "Each player's best {count} tournaments count.",
+    "pts": "{points} pts"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",
@@ -102,7 +106,8 @@
       "title": "Set a new password",
       "submit": "Save password",
       "done": "Password changed. Log in with your new password.",
-      "invalid": "This link is invalid or has expired. Ask for a new one."
+      "invalid": "This link is invalid or has expired. Ask for a new one.",
+      "inviteTitle": "Set your password"
     },
     "errors": {
       "required": "This field is required.",
@@ -165,7 +170,7 @@
       "tournaments": "Tournaments",
       "users": "Users",
       "audit": "Audit log",
-      "sponsors": "Sponsors",
+      "sponsors": "Sponsors and partners",
       "content": "Site text"
     },
     "dashboard": {
@@ -189,7 +194,6 @@
       "slugHint": "Lowercase letters, numbers and dashes. Leave empty to make one from the name.",
       "description": "Description",
       "descriptionHint": "Markdown is allowed.",
-      "seasonYear": "Season year",
       "status": "Status",
       "bestN": "X: number of best tournaments that count",
       "tiebreakers": "Tiebreakers, in order",
@@ -200,7 +204,10 @@
       "delete": "Delete series",
       "deleteWarning": "This permanently removes the series and its leaderboard. Its {count, plural, one {# tournament stays} other {# tournaments stay}}, with entries and results, as standalone tournaments. This cannot be undone.",
       "scoringNote": "Each tournament's score is (5 per win + 2 per loss + 1 per no-show loss + placement bonus) × number of participants. Bonus points are set on each tournament.",
-      "bestNHint": "A player who plays more than X tournaments in this series keeps only their X best scores."
+      "bestNHint": "A player who plays more than X tournaments in this series keeps only their X best scores.",
+      "season": "Season",
+      "seasonHint": "For example 2026 or 2026/2027.",
+      "leaderboardSection": "Leaderboard rules (points are set on each tournament)"
     },
     "tournaments": {
       "listTitle": "Tournaments",
@@ -215,7 +222,7 @@
         "when": "Date and time (WIB)",
         "where": "Venue",
         "entry": "Registration and entry",
-        "points": "Bonus points"
+        "points": "Placement points (set per tournament)"
       },
       "series": "Series",
       "noSeries": "No series (standalone)",
@@ -245,7 +252,6 @@
       "statusTitle": "Status",
       "statusNow": "Current status: {status}",
       "changeTo": "Change to",
-      "moveTo": "Set to \"{status}\"",
       "cancel": "Cancel tournament",
       "cancelConfirm": "Cancel this tournament? Every registered player gets an email. Type CANCEL to confirm.",
       "duplicate": "Duplicate",
@@ -277,7 +283,13 @@
         "top4": "Top 4",
         "top8": "Top 8",
         "top16": "Top 16"
-      }
+      },
+      "bonusPlacement": "Placement",
+      "bonusPoints": "Bonus points",
+      "statusChange": "Change status to",
+      "statusChoose": "Choose a status…",
+      "statusApply": "Apply status",
+      "statusConfirm": "Change the status to \"{status}\"? Players may get an email."
     },
     "saved": "Saved.",
     "save": "Save",
@@ -299,7 +311,10 @@
       "tiebreakers": "Pick each tiebreaker only once.",
       "transition": "That status change is not allowed.",
       "generic": "Something went wrong. Try again.",
-      "form": "Check the highlighted fields."
+      "form": "Check the highlighted fields.",
+      "season": "Use a year like 2026, or two years like 2026/2027.",
+      "fileTooLarge": "The logo is larger than 2 MB.",
+      "notAnImage": "Use a JPEG, PNG or WebP image."
     },
     "entries": {
       "title": "Entries: {name}",
@@ -349,21 +364,47 @@
         "title": "Add a player",
         "existing": "Player with an account",
         "walkin": "Walk-in without an account",
-        "email": "Email",
-        "emailPlaceholder": "player@email.com",
         "name": "Full name",
         "namePlaceholder": "Full name",
         "displayName": "Display name",
         "displayNamePlaceholder": "display_name",
         "existingHint": "Added as confirmed, even if the tournament is full. The player gets an email.",
-        "walkinHint": "Creates a player profile without login so their results count. Added as confirmed.",
+        "walkinHint": "Added as confirmed right away. With an email, the player also gets a link to create their account.",
         "submit": "Add player",
         "added": "Player added.",
         "errors": {
-          "noUser": "No account with that email.",
+          "noUser": "That player no longer exists.",
           "already": "This player already has an active entry.",
           "displayNameTaken": "That display name is taken.",
-          "invalid": "Check the details and try again."
+          "invalid": "Check the details and try again.",
+          "emailTaken": "Another account already uses that email. Search for that player instead."
+        },
+        "search": "Search players",
+        "searchPlaceholder": "Type a name, display name or email",
+        "noMatches": "No players found.",
+        "alreadyIn": "Already entered",
+        "walkinEmail": "Email (optional)",
+        "walkinEmailPlaceholder": "Email (optional)",
+        "addedInvited": "Player added and invited to create an account."
+      },
+      "bulk": {
+        "selectAll": "Select all",
+        "select": "Select {name}",
+        "selected": "{count} selected",
+        "action": "Bulk action",
+        "choose": "Choose an action…",
+        "apply": "Apply to selected",
+        "confirm": "{action} for {count, plural, one {# entry} other {# entries}}? Players may get an email.",
+        "result": "{done} updated{failed, plural, =0 {.} other {, # not possible.}}",
+        "actions": {
+          "confirm": "Confirm",
+          "waitlist": "Move to waitlist",
+          "reject": "Reject",
+          "noShow": "Mark no-show",
+          "checkIn": "Check in",
+          "undoCheckIn": "Undo check-in",
+          "paid": "Mark paid",
+          "unpaid": "Mark unpaid"
         }
       }
     },
@@ -371,21 +412,21 @@
       "title": "Results: {name}",
       "back": "Back to tournament",
       "entries": "Entries",
-      "statusNone": "No results yet. Enter a place for each player, save as a draft, then publish.",
+      "statusNone": "No results yet. Pick a placement and enter W, L and WO for each player, save as a draft, then publish.",
       "statusDraft": "Draft saved. Players and the leaderboard do not see it until you publish.",
       "statusPublished": "Published {date}. Changes you save now recompute this tournament's points and are recorded in the audit log.",
       "notYet": "Results can be entered once registration has closed.",
       "noPlayers": "No confirmed players. Confirm or add players on the entries page first.",
       "notCheckedIn": "not checked in",
-      "emptyRowHint": "Leave a row completely empty for a player who did not play. Ties share a place, and the next place is skipped (1, 2, 3, 3, 5).",
+      "emptyRowHint": "Leave a row completely empty for a player who did not play.",
       "col": {
         "player": "Player",
-        "place": "Place",
         "wins": "W",
         "losses": "L",
-        "score": "Score",
-        "points": "Points",
-        "noShowLosses": "WO"
+        "noShowLosses": "WO",
+        "placement": "Placement",
+        "bonus": "Bonus points",
+        "finalScore": "Final score"
       },
       "saveDraft": "Save draft",
       "saveAndRecompute": "Save and recompute points",
@@ -399,24 +440,34 @@
       "publishedNow": "{count, plural, =0 {Results published.} one {Results published. # player emailed.} other {Results published. # players emailed.}}",
       "recalculated": "Points recalculated.",
       "errors": {
-        "missingPlace": "{player} has no place.",
+        "missingPlace": "{player} has no placement.",
         "unknownPlayer": "{player} is not a confirmed player in this tournament.",
-        "places": "Places do not add up: expected {expected}, found {got}. Ties share a place and skip the next ones (1, 2, 3, 3, 5).",
         "empty": "Enter at least one result.",
         "status": "Not possible in this tournament's current status. Reload the page.",
         "noResults": "Save results before publishing.",
         "invalid": "Something is wrong with the values. Check and try again.",
-        "number": "{player}: use whole numbers (score may have decimals)."
+        "number": "{player}: W, L and WO must be whole numbers.",
+        "tooMany": "Too many players in {placement}: at most {max}."
       },
       "paste": {
-        "title": "Paste from a spreadsheet",
-        "hint": "One player per line: display_name, place, wins, losses, wo (no-show losses), score. Comma, semicolon or tab separated; a header line is skipped. Rows fill the grid below; save to keep them.",
-        "apply": "Fill the grid",
+        "title": "Or paste from a spreadsheet",
+        "hint": "One player per line: display name, placement (champion, runner-up, top 4, top 8, top 16 or empty), wins, losses, WO.",
+        "apply": "Fill the table",
         "applied": "{count, plural, one {# row filled.} other {# rows filled.}} Check them, then save.",
-        "columns": "Line {line}: needs at least a name and a place.",
-        "unknownPlayer": "Line {line}: no confirmed player with that display name.",
-        "number": "Line {line}: place must be a whole number from 1, and the other values numbers.",
-        "duplicate": "Line {line}: this player is already listed."
+        "columns": "Line {line}: not enough columns.",
+        "unknownPlayer": "Line {line}: no confirmed player with that name.",
+        "number": "Line {line}: W, L and WO must be whole numbers.",
+        "duplicate": "Line {line}: this player is listed twice.",
+        "placement": "Line {line}: unknown placement."
+      },
+      "choosePlacement": "Choose…",
+      "sort": "Sort by placement",
+      "formula": "Final score = (5 × W + 2 × L + 1 × WO + bonus points) × {participants, plural, one {# participant} other {# participants}}. It updates as you type.",
+      "savedScore": "saved: {points}",
+      "upload": {
+        "button": "Upload spreadsheet",
+        "hint": "Excel (.xlsx) or CSV. Columns: player, placement, W, L, WO. A header row is optional.",
+        "unreadable": "That file could not be read. Save it as .xlsx or .csv and try again."
       }
     },
     "users": {
@@ -461,7 +512,20 @@
         "self": "You cannot do that to your own account.",
         "invalid": "Not possible for this user."
       },
-      "editProfile": "Edit profile"
+      "editProfile": "Edit profile",
+      "invite": {
+        "title": "Invite to create an account",
+        "hint": "This player has no login yet. Add their email and they get a link to set a password. Their results stay with them.",
+        "email": "Email",
+        "send": "Send invite",
+        "resend": "Send invite again",
+        "sent": "Invite sent to {email}.",
+        "errors": {
+          "emailTaken": "Another account already uses that email.",
+          "hasLogin": "This player can already log in.",
+          "invalid": "Enter a valid email address."
+        }
+      }
     },
     "audit": {
       "title": "Audit log",
@@ -485,16 +549,16 @@
       }
     },
     "sponsors": {
-      "listTitle": "Sponsors",
-      "new": "New sponsor",
-      "newTitle": "New sponsor",
-      "editTitle": "Edit sponsor",
-      "empty": "No sponsors yet. Add the first one; it shows on the home page.",
-      "back": "All sponsors",
+      "listTitle": "Sponsors and partners",
+      "new": "New sponsor or partner",
+      "newTitle": "New sponsor or partner",
+      "editTitle": "Edit sponsor or partner",
+      "empty": "No sponsors or partners yet. Add the first one; it shows on the home page.",
+      "back": "All sponsors and partners",
       "details": "Sponsor",
       "name": "Name",
       "websiteUrl": "Website",
-      "websiteUrlHint": "Optional. The logo links here.",
+      "websiteUrlHint": "Optional, for example marvel.co.id. The logo links here.",
       "sortOrder": "Order",
       "sortOrderHint": "Lower numbers show first.",
       "active": "Show on the home page",
@@ -507,7 +571,27 @@
       "cover": "Logo",
       "coverUpload": "Upload logo",
       "coverRemove": "Remove logo",
-      "coverHint": "PNG with a transparent background works best. JPEG, PNG or WebP, up to 2 MB."
+      "coverHint": "PNG with a transparent background works best. JPEG, PNG or WebP, up to 2 MB.",
+      "level": "Level",
+      "levelHint": "Partners (for example TCG publishers) are listed apart from sponsors.",
+      "levels": {
+        "title": "Title sponsor",
+        "gold": "Gold sponsor",
+        "silver": "Silver sponsor",
+        "sponsor": "Sponsor",
+        "partner": "Partner"
+      },
+      "weight": "Logo size",
+      "weightHint": "Bigger logos show first.",
+      "weights": {
+        "1": "Extra small",
+        "2": "Small",
+        "3": "Medium",
+        "4": "Large",
+        "5": "Extra large"
+      },
+      "logo": "Logo",
+      "logoHint": "Optional. JPEG, PNG or WebP, up to 2 MB. A transparent PNG works best."
     },
     "content": {
       "title": "Site text",
@@ -607,7 +691,10 @@
       "player": "Player",
       "wld": "W / L / WO",
       "score": "Score",
-      "points": "Points"
+      "points": "Points",
+      "bonus": "Bonus",
+      "finalScore": "Final score",
+      "placement": "Placement"
     },
     "cancelledNotice": "This tournament has been cancelled.",
     "back": "All tournaments",
@@ -791,5 +878,13 @@
         "a": "Only your display name, your city (if you add it), your profile photo, and your tournament results. Your email and phone number are never shown."
       }
     }
+  },
+  "placement": {
+    "champion": "Champion",
+    "runnerUp": "Runner-up",
+    "top4": "Top 4",
+    "top8": "Top 8",
+    "top16": "Top 16",
+    "none": "No placement"
   }
 }

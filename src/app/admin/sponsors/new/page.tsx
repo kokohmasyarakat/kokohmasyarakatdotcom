@@ -11,7 +11,7 @@ export default async function NewSponsorPage() {
   const t = await getTranslations("admin.sponsors");
   return (
     <PageShell title={t("newTitle")}>
-      <SponsorForm id={null} defaults={{ name: "", websiteUrl: "", sortOrder: "0", active: true }} />
+      <SponsorForm id={null} defaults={{ name: "", websiteUrl: "", level: "sponsor", weight: "2", sortOrder: "0", active: true }} />
     </PageShell>
   );
 }

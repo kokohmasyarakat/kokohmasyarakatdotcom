@@ -1,6 +1,6 @@
 // All ranking logic in one pure module (BRIEF 5.5). No database, no clock: the caller passes the
 // rows in, so every rule here is covered by unit tests. Change scoring here and nowhere else.
-import { TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
+import { PLACEMENTS, TIEBREAKERS, type BonusPoints, type Placement, type Tiebreaker } from "@/db/schema";
 
 export const WIN_POINTS = 5;
 export const LOSS_POINTS = 2;
@@ -16,15 +16,46 @@ export function bonusFor(place: number, bonus: BonusPoints) {
   return 0;
 }
 
-export type MatchRecord = { place: number; wins: number | null; losses: number | null; noShowLosses: number | null };
+/** The placement band a place falls in (for results saved before placements were picked). */
+export function placementFromPlace(place: number): Placement {
+  if (place === 1) return "champion";
+  if (place === 2) return "runnerUp";
+  if (place <= 4) return "top4";
+  if (place <= 8) return "top8";
+  if (place <= 16) return "top16";
+  return "none";
+}
+
+/** How many players each placement can hold. */
+export const PLACEMENT_LIMITS: Record<Placement, number> = { champion: 1, runnerUp: 1, top4: 2, top8: 4, top16: 8, none: Infinity };
+
+/** The bonus a placement earns on a tournament. */
+export const bonusOfPlacement = (placement: Placement, bonus: BonusPoints) => (placement === "none" ? 0 : bonus[placement]);
 
 /**
- * One player's score for one tournament:
+ * Places from picked placements: everyone in a band shares the place after the bands above it
+ * (champion 1, runner-up 2, top 4 both 3, top 8 all 5, ...), so validatePlaces always holds.
+ */
+export function placeOfPlacement(placement: Placement, all: readonly Placement[]) {
+  const rankOf = PLACEMENTS.indexOf(placement);
+  return 1 + all.filter((p) => PLACEMENTS.indexOf(p) < rankOf).length;
+}
+
+export type MatchRecord = { place: number; placement?: Placement | null; wins: number | null; losses: number | null; noShowLosses: number | null };
+
+export const matchScore = (r: Pick<MatchRecord, "wins" | "losses" | "noShowLosses">) =>
+  (r.wins ?? 0) * WIN_POINTS + (r.losses ?? 0) * LOSS_POINTS + (r.noShowLosses ?? 0) * NO_SHOW_LOSS_POINTS;
+
+/** The placement bonus of one result: from its picked placement, else from its place. */
+export const resultBonus = (r: Pick<MatchRecord, "place" | "placement">, bonus: BonusPoints) =>
+  r.placement ? bonusOfPlacement(r.placement, bonus) : bonusFor(r.place, bonus);
+
+/**
+ * One player's final score for one tournament:
  * (5 x wins + 2 x losses + 1 x no-show losses + placement bonus) x number of participants.
  */
 export function pointsFor(r: MatchRecord, bonus: BonusPoints, participants: number) {
-  const matchScore = (r.wins ?? 0) * WIN_POINTS + (r.losses ?? 0) * LOSS_POINTS + (r.noShowLosses ?? 0) * NO_SHOW_LOSS_POINTS;
-  return (matchScore + bonusFor(r.place, bonus)) * participants;
+  return (matchScore(r) + resultBonus(r, bonus)) * participants;
 }
 
 /** Drops tiebreakers an older series may still store but the scoring no longer uses. */

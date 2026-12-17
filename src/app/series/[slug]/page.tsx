@@ -51,7 +51,7 @@ export default async function SeriesPage({ params }: PageProps<"/series/[slug]">
       <JsonLd data={ld} />
       <p className="-mt-4 flex flex-wrap gap-2 text-sm text-muted-foreground">
         <span className="rounded-full bg-surface px-2.5 py-0.5 font-semibold ring-1 ring-border">{t(`status.${row.status}`)}</span>
-        {row.seasonYear && <span>{t("season", { year: row.seasonYear })}</span>}
+        {(row.season ?? row.seasonYear) && <span>{t("season", { year: String(row.season ?? row.seasonYear) })}</span>}
       </p>
       {row.description && (
         <Card>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { HoverMenu } from "@/components/hover-menu";
 import { LocaleSwitch } from "@/components/locale-switch";
 import { LogoutButton } from "@/components/logout-button";
 import { buttonVariants } from "@/components/ui/button";
@@ -13,8 +14,10 @@ export async function SiteHeader() {
   return (
     <header className="border-b border-border bg-surface">
       <div className="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3">
-        <Link href="/" className="mr-auto text-base font-bold tracking-tight sm:text-lg">
-          Kokoh <span className="text-brand">Masyarakat</span>
+        <Link href="/" className="mr-auto flex items-center gap-2 text-base font-bold tracking-tight sm:text-lg">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo-kokoh.png" alt="" width={36} height={45} className="h-11 w-auto" />
+          <span>Kokoh <span className="text-brand">Masyarakat</span></span>
         </Link>
         <nav aria-label="Main" className="hidden gap-1 sm:flex">
           <Link href="/" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("home")}</Link>
@@ -23,7 +26,8 @@ export async function SiteHeader() {
         </nav>
         <LocaleSwitch />
         {user ? (
-          <details className="relative">
+          <HoverMenu
+            summary={
             <summary className="flex min-h-9 cursor-pointer list-none items-center gap-2 rounded-lg px-2 hover:bg-muted">
               {user.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -35,7 +39,9 @@ export async function SiteHeader() {
               )}
               <span className="sr-only sm:not-sr-only sm:text-sm sm:font-medium">{user.displayName}</span>
             </summary>
-            <div className="absolute right-0 z-10 mt-2 w-52 overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-lg">
+            }
+          >
+            <div className="absolute right-0 z-10 pt-2"><div className="w-52 overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-lg">
               <Link href="/me" className="block px-4 py-2 text-sm hover:bg-muted">{t("profile")}</Link>
               <Link href="/me/tournaments" className="block px-4 py-2 text-sm hover:bg-muted">{t("myTournaments")}</Link>
               <Link href="/me/settings" className="block px-4 py-2 text-sm hover:bg-muted">{t("settings")}</Link>
@@ -43,8 +49,8 @@ export async function SiteHeader() {
                 <Link href="/admin" className="block px-4 py-2 text-sm font-semibold hover:bg-muted">{t("admin")}</Link>
               )}
               <LogoutButton label={t("logout")} />
-            </div>
-          </details>
+            </div></div>
+          </HoverMenu>
         ) : (
           <div className="flex gap-2">
             <Link href="/login" className={buttonVariants({ variant: "ghost", size: "sm" })}>{t("login")}</Link>

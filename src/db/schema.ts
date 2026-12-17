@@ -128,6 +128,9 @@ export type PointsTableRow = { place: number; points: number };
 /** Bonus points by placement, set on each tournament: 1st, 2nd, 3rd-4th, 5th-8th, 9th-16th. */
 export type BonusPoints = { champion: number; runnerUp: number; top4: number; top8: number; top16: number };
 export const DEFAULT_BONUS_POINTS: BonusPoints = { champion: 150, runnerUp: 80, top4: 40, top8: 15, top16: 0 };
+/** The placement an admin picks for a result; "none" earns no placement bonus. */
+export const PLACEMENTS = ["champion", "runnerUp", "top4", "top8", "top16", "none"] as const;
+export type Placement = (typeof PLACEMENTS)[number];
 
 export const series = sqliteTable(
   "series",
@@ -137,6 +140,8 @@ export const series = sqliteTable(
     slug: text("slug").notNull().unique(),
     description: text("description"),
     seasonYear: integer("season_year"),
+    /** Free text such as "2026" or "2026/2027"; seasonYear keeps its first year for sorting. */
+    season: text("season"),
     status: text("status").$type<(typeof SERIES_STATUSES)[number]>().notNull().default("draft"),
     // Retired by the revised scoring (bonus points now live on each tournament); kept so old rows load.
     pointsTable: text("points_table", { mode: "json" }).$type<PointsTableRow[]>().notNull().$defaultFn(() => []),
@@ -278,6 +283,7 @@ export const results = sqliteTable(
     wins: integer("wins"),
     losses: integer("losses"),
     draws: integer("draws"),
+    placement: text("placement").$type<Placement>(),
     noShowLosses: integer("no_show_losses"),
     score: real("score"),
     pointsAwarded: integer("points_awarded"),
@@ -311,6 +317,10 @@ export const auditLog = sqliteTable(
   ],
 );
 
+/** Sponsor levels, most prominent first. Partners (such as TCG publishers) are listed apart. */
+export const SPONSOR_LEVELS = ["title", "gold", "silver", "sponsor", "partner"] as const;
+export type SponsorLevel = (typeof SPONSOR_LEVELS)[number];
+
 // Sponsors shown on the home page; managed by admins. Logos live in R2 under sponsors/<id>/.
 export const sponsors = sqliteTable(
   "sponsors",
@@ -320,6 +330,9 @@ export const sponsors = sqliteTable(
     websiteUrl: text("website_url"),
     logoUrl: text("logo_url"),
     sortOrder: integer("sort_order").notNull().default(0),
+    level: text("level").$type<SponsorLevel>().notNull().default("sponsor"),
+    /** 1 (smallest) to 5 (largest): how big the logo is shown. */
+    weight: integer("weight").notNull().default(2),
     active: integer("active", { mode: "boolean" }).notNull().default(true),
     createdAt: createdAt(),
     updatedAt: updatedAt(),

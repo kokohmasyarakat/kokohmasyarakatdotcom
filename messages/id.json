@@ -53,7 +53,11 @@
     "leagueTournaments": "Turnamen",
     "leaguePlayers": "Pemain di klasemen",
     "emptyLeague": "Belum ada liga yang berjalan. Cek lagi nanti.",
-    "sponsors": "Sponsor kami"
+    "sponsors": "Sponsor",
+    "partners": "Partner",
+    "leaguePlayed": "Selesai dimainkan",
+    "leagueBestOf": "{count} turnamen terbaik setiap pemain yang dihitung.",
+    "pts": "{points} poin"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",
@@ -102,7 +106,8 @@
       "title": "Buat kata sandi baru",
       "submit": "Simpan kata sandi",
       "done": "Kata sandi diganti. Masuk dengan kata sandi baru.",
-      "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru."
+      "invalid": "Tautan ini tidak valid atau sudah kedaluwarsa. Minta tautan baru.",
+      "inviteTitle": "Buat kata sandi"
     },
     "errors": {
       "required": "Wajib diisi.",
@@ -165,7 +170,7 @@
       "tournaments": "Turnamen",
       "users": "Pengguna",
       "audit": "Log audit",
-      "sponsors": "Sponsor",
+      "sponsors": "Sponsor dan partner",
       "content": "Teks situs"
     },
     "dashboard": {
@@ -189,7 +194,6 @@
       "slugHint": "Huruf kecil, angka dan tanda hubung. Kosongkan untuk dibuat dari nama.",
       "description": "Deskripsi",
       "descriptionHint": "Boleh memakai Markdown.",
-      "seasonYear": "Tahun musim",
       "status": "Status",
       "bestN": "X: jumlah turnamen terbaik yang dihitung",
       "tiebreakers": "Penentu jika seri, berurutan",
@@ -200,7 +204,10 @@
       "delete": "Hapus seri",
       "deleteWarning": "Ini menghapus seri dan klasemennya secara permanen. {count} turnamennya tetap ada, beserta pendaftaran dan hasilnya, sebagai turnamen tersendiri. Tindakan ini tidak bisa dibatalkan.",
       "scoringNote": "Skor setiap turnamen adalah (5 per menang + 2 per kalah + 1 per kalah WO + bonus posisi) × jumlah peserta. Poin bonus diatur di setiap turnamen.",
-      "bestNHint": "Pemain yang ikut lebih dari X turnamen di seri ini hanya dihitung X skor terbaiknya."
+      "bestNHint": "Pemain yang ikut lebih dari X turnamen di seri ini hanya dihitung X skor terbaiknya.",
+      "season": "Musim",
+      "seasonHint": "Misalnya 2026 atau 2026/2027.",
+      "leaderboardSection": "Aturan klasemen (poin diatur di setiap turnamen)"
     },
     "tournaments": {
       "listTitle": "Turnamen",
@@ -215,7 +222,7 @@
         "when": "Tanggal dan waktu (WIB)",
         "where": "Lokasi",
         "entry": "Pendaftaran",
-        "points": "Poin bonus"
+        "points": "Poin peringkat (diatur per turnamen)"
       },
       "series": "Seri",
       "noSeries": "Tanpa seri (berdiri sendiri)",
@@ -245,7 +252,6 @@
       "statusTitle": "Status",
       "statusNow": "Status sekarang: {status}",
       "changeTo": "Ubah ke",
-      "moveTo": "Ubah ke \"{status}\"",
       "cancel": "Batalkan turnamen",
       "cancelConfirm": "Batalkan turnamen ini? Semua pemain terdaftar akan menerima email. Ketik BATAL untuk konfirmasi.",
       "duplicate": "Duplikat",
@@ -277,7 +283,13 @@
         "top4": "Top 4",
         "top8": "Top 8",
         "top16": "Top 16"
-      }
+      },
+      "bonusPlacement": "Peringkat",
+      "bonusPoints": "Poin bonus",
+      "statusChange": "Ubah status ke",
+      "statusChoose": "Pilih status…",
+      "statusApply": "Terapkan status",
+      "statusConfirm": "Ubah status ke \"{status}\"? Pemain bisa menerima email."
     },
     "saved": "Tersimpan.",
     "save": "Simpan",
@@ -299,7 +311,10 @@
       "tiebreakers": "Pilih setiap penentu satu kali saja.",
       "transition": "Perubahan status itu tidak diizinkan.",
       "generic": "Terjadi kesalahan. Coba lagi.",
-      "form": "Periksa kolom yang ditandai."
+      "form": "Periksa kolom yang ditandai.",
+      "season": "Gunakan tahun seperti 2026, atau dua tahun seperti 2026/2027.",
+      "fileTooLarge": "Logo lebih besar dari 2 MB.",
+      "notAnImage": "Gunakan gambar JPEG, PNG atau WebP."
     },
     "entries": {
       "title": "Peserta: {name}",
@@ -349,21 +364,47 @@
         "title": "Tambah pemain",
         "existing": "Pemain dengan akun",
         "walkin": "Walk-in tanpa akun",
-        "email": "Email",
-        "emailPlaceholder": "pemain@email.com",
         "name": "Nama lengkap",
         "namePlaceholder": "Nama lengkap",
         "displayName": "Nama tampilan",
         "displayNamePlaceholder": "nama_tampilan",
         "existingHint": "Ditambahkan sebagai terkonfirmasi, walaupun turnamen penuh. Pemain mendapat email.",
-        "walkinHint": "Membuat profil pemain tanpa login supaya hasilnya tercatat. Ditambahkan sebagai terkonfirmasi.",
+        "walkinHint": "Langsung ditambahkan sebagai terkonfirmasi. Kalau ada email, pemain juga menerima tautan untuk membuat akun.",
         "submit": "Tambah pemain",
         "added": "Pemain ditambahkan.",
         "errors": {
-          "noUser": "Tidak ada akun dengan email itu.",
+          "noUser": "Pemain itu sudah tidak ada.",
           "already": "Pemain ini sudah punya pendaftaran aktif.",
           "displayNameTaken": "Nama tampilan itu sudah dipakai.",
-          "invalid": "Periksa isian lalu coba lagi."
+          "invalid": "Periksa isian lalu coba lagi.",
+          "emailTaken": "Email itu sudah dipakai akun lain. Cari pemain itu saja."
+        },
+        "search": "Cari pemain",
+        "searchPlaceholder": "Ketik nama, nama tampilan atau email",
+        "noMatches": "Pemain tidak ditemukan.",
+        "alreadyIn": "Sudah terdaftar",
+        "walkinEmail": "Email (opsional)",
+        "walkinEmailPlaceholder": "Email (opsional)",
+        "addedInvited": "Pemain ditambahkan dan diundang membuat akun."
+      },
+      "bulk": {
+        "selectAll": "Pilih semua",
+        "select": "Pilih {name}",
+        "selected": "{count} dipilih",
+        "action": "Aksi massal",
+        "choose": "Pilih aksi…",
+        "apply": "Terapkan ke yang dipilih",
+        "confirm": "{action} untuk {count} pendaftaran? Pemain bisa menerima email.",
+        "result": "{done} diperbarui{failed, plural, =0 {.} other {, # tidak bisa.}}",
+        "actions": {
+          "confirm": "Konfirmasi",
+          "waitlist": "Pindah ke daftar tunggu",
+          "reject": "Tolak",
+          "noShow": "Tandai tidak hadir",
+          "checkIn": "Check-in",
+          "undoCheckIn": "Batalkan check-in",
+          "paid": "Tandai lunas",
+          "unpaid": "Tandai belum bayar"
         }
       }
     },
@@ -371,21 +412,21 @@
       "title": "Hasil: {name}",
       "back": "Kembali ke turnamen",
       "entries": "Peserta",
-      "statusNone": "Belum ada hasil. Isi posisi setiap pemain, simpan sebagai draf, lalu umumkan.",
+      "statusNone": "Belum ada hasil. Pilih peringkat dan isi M, K dan WO setiap pemain, simpan sebagai draf, lalu umumkan.",
       "statusDraft": "Draf tersimpan. Pemain dan klasemen belum melihatnya sampai kamu mengumumkan.",
       "statusPublished": "Diumumkan {date}. Perubahan yang kamu simpan sekarang menghitung ulang poin turnamen ini dan tercatat di log audit.",
       "notYet": "Hasil bisa diisi setelah pendaftaran ditutup.",
       "noPlayers": "Belum ada pemain terkonfirmasi. Konfirmasi atau tambah pemain di halaman peserta dulu.",
       "notCheckedIn": "belum check-in",
-      "emptyRowHint": "Kosongkan seluruh baris untuk pemain yang tidak bermain. Posisi seri berbagi tempat, dan posisi berikutnya dilewati (1, 2, 3, 3, 5).",
+      "emptyRowHint": "Kosongkan seluruh baris untuk pemain yang tidak bermain.",
       "col": {
         "player": "Pemain",
-        "place": "Posisi",
         "wins": "M",
         "losses": "K",
-        "score": "Skor",
-        "points": "Poin",
-        "noShowLosses": "WO"
+        "noShowLosses": "WO",
+        "placement": "Peringkat",
+        "bonus": "Poin bonus",
+        "finalScore": "Skor akhir"
       },
       "saveDraft": "Simpan draf",
       "saveAndRecompute": "Simpan dan hitung ulang poin",
@@ -399,24 +440,34 @@
       "publishedNow": "{count, plural, =0 {Hasil diumumkan.} other {Hasil diumumkan. # pemain dikirimi email.}}",
       "recalculated": "Poin dihitung ulang.",
       "errors": {
-        "missingPlace": "{player} belum punya posisi.",
+        "missingPlace": "{player} belum punya peringkat.",
         "unknownPlayer": "{player} bukan pemain terkonfirmasi di turnamen ini.",
-        "places": "Posisi tidak cocok: seharusnya {expected}, tertulis {got}. Posisi seri berbagi tempat dan melewati posisi berikutnya (1, 2, 3, 3, 5).",
         "empty": "Isi setidaknya satu hasil.",
         "status": "Tidak bisa pada status turnamen saat ini. Muat ulang halaman.",
         "noResults": "Simpan hasil sebelum mengumumkan.",
         "invalid": "Ada isian yang salah. Periksa lalu coba lagi.",
-        "number": "{player}: gunakan bilangan bulat (skor boleh desimal)."
+        "number": "{player}: M, K dan WO harus bilangan bulat.",
+        "tooMany": "Terlalu banyak pemain di {placement}: paling banyak {max}."
       },
       "paste": {
-        "title": "Tempel dari spreadsheet",
-        "hint": "Satu pemain per baris: display_name, posisi, menang, kalah, wo (kalah WO), skor. Dipisah koma, titik koma atau tab; baris judul dilewati. Baris mengisi tabel di bawah; simpan agar tersimpan.",
+        "title": "Atau tempel dari spreadsheet",
+        "hint": "Satu pemain per baris: nama tampilan, peringkat (juara 1, juara 2, top 4, top 8, top 16 atau kosong), menang, kalah, WO.",
         "apply": "Isi tabel",
         "applied": "{count} baris terisi. Periksa, lalu simpan.",
-        "columns": "Baris {line}: perlu setidaknya nama dan posisi.",
-        "unknownPlayer": "Baris {line}: tidak ada pemain terkonfirmasi dengan nama tampilan itu.",
-        "number": "Baris {line}: posisi harus bilangan bulat mulai 1, dan nilai lain berupa angka.",
-        "duplicate": "Baris {line}: pemain ini sudah ada."
+        "columns": "Baris {line}: kolom kurang.",
+        "unknownPlayer": "Baris {line}: tidak ada pemain terkonfirmasi dengan nama itu.",
+        "number": "Baris {line}: M, K dan WO harus bilangan bulat.",
+        "duplicate": "Baris {line}: pemain ini tercantum dua kali.",
+        "placement": "Baris {line}: peringkat tidak dikenal."
+      },
+      "choosePlacement": "Pilih…",
+      "sort": "Urutkan menurut peringkat",
+      "formula": "Skor akhir = (5 × M + 2 × K + 1 × WO + poin bonus) × {participants} peserta. Berubah langsung saat kamu mengetik.",
+      "savedScore": "tersimpan: {points}",
+      "upload": {
+        "button": "Unggah spreadsheet",
+        "hint": "Excel (.xlsx) atau CSV. Kolom: pemain, peringkat, M, K, WO. Baris judul boleh ada atau tidak.",
+        "unreadable": "File itu tidak bisa dibaca. Simpan sebagai .xlsx atau .csv lalu coba lagi."
       }
     },
     "users": {
@@ -461,7 +512,20 @@
         "self": "Kamu tidak bisa melakukan itu pada akunmu sendiri.",
         "invalid": "Tidak bisa untuk pengguna ini."
       },
-      "editProfile": "Ubah profil"
+      "editProfile": "Ubah profil",
+      "invite": {
+        "title": "Undang untuk membuat akun",
+        "hint": "Pemain ini belum punya login. Tambahkan emailnya dan dia akan menerima tautan untuk membuat kata sandi. Hasilnya tetap tersimpan.",
+        "email": "Email",
+        "send": "Kirim undangan",
+        "resend": "Kirim ulang undangan",
+        "sent": "Undangan terkirim ke {email}.",
+        "errors": {
+          "emailTaken": "Email itu sudah dipakai akun lain.",
+          "hasLogin": "Pemain ini sudah bisa login.",
+          "invalid": "Masukkan alamat email yang valid."
+        }
+      }
     },
     "audit": {
       "title": "Log audit",
@@ -485,16 +549,16 @@
       }
     },
     "sponsors": {
-      "listTitle": "Sponsor",
-      "new": "Sponsor baru",
-      "newTitle": "Sponsor baru",
-      "editTitle": "Ubah sponsor",
-      "empty": "Belum ada sponsor. Tambahkan yang pertama; akan tampil di beranda.",
-      "back": "Semua sponsor",
+      "listTitle": "Sponsor dan partner",
+      "new": "Sponsor atau partner baru",
+      "newTitle": "Sponsor atau partner baru",
+      "editTitle": "Ubah sponsor atau partner",
+      "empty": "Belum ada sponsor atau partner. Tambahkan yang pertama; tampil di beranda.",
+      "back": "Semua sponsor dan partner",
       "details": "Sponsor",
       "name": "Nama",
       "websiteUrl": "Situs web",
-      "websiteUrlHint": "Opsional. Logo akan menautkan ke sini.",
+      "websiteUrlHint": "Opsional, misalnya marvel.co.id. Logo menautkan ke sini.",
       "sortOrder": "Urutan",
       "sortOrderHint": "Angka lebih kecil tampil lebih dulu.",
       "active": "Tampilkan di beranda",
@@ -507,7 +571,27 @@
       "cover": "Logo",
       "coverUpload": "Unggah logo",
       "coverRemove": "Hapus logo",
-      "coverHint": "PNG dengan latar transparan paling bagus. JPEG, PNG atau WebP, maksimal 2 MB."
+      "coverHint": "PNG dengan latar transparan paling bagus. JPEG, PNG atau WebP, maksimal 2 MB.",
+      "level": "Tingkat",
+      "levelHint": "Partner (misalnya penerbit TCG) ditampilkan terpisah dari sponsor.",
+      "levels": {
+        "title": "Sponsor utama",
+        "gold": "Sponsor emas",
+        "silver": "Sponsor perak",
+        "sponsor": "Sponsor",
+        "partner": "Partner"
+      },
+      "weight": "Ukuran logo",
+      "weightHint": "Logo yang lebih besar tampil lebih dulu.",
+      "weights": {
+        "1": "Sangat kecil",
+        "2": "Kecil",
+        "3": "Sedang",
+        "4": "Besar",
+        "5": "Sangat besar"
+      },
+      "logo": "Logo",
+      "logoHint": "Opsional. JPEG, PNG atau WebP, maksimal 2 MB. PNG transparan paling bagus."
     },
     "content": {
       "title": "Teks situs",
@@ -607,7 +691,10 @@
       "player": "Pemain",
       "wld": "M / K / WO",
       "score": "Skor",
-      "points": "Poin"
+      "points": "Poin",
+      "bonus": "Bonus",
+      "finalScore": "Skor akhir",
+      "placement": "Peringkat"
     },
     "cancelledNotice": "Turnamen ini dibatalkan.",
     "back": "Semua turnamen",
@@ -791,5 +878,13 @@
         "a": "Hanya nama tampilan, kota (kalau kamu mengisinya), foto profil, dan hasil turnamenmu. Email dan nomor telepon tidak pernah ditampilkan."
       }
     }
+  },
+  "placement": {
+    "champion": "Juara 1",
+    "runnerUp": "Juara 2",
+    "top4": "Top 4",
+    "top8": "Top 8",
+    "top16": "Top 16",
+    "none": "Tanpa peringkat"
   }
 }

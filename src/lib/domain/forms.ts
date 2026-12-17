@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { SERIES_STATUSES, TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
+import { SERIES_STATUSES, SPONSOR_LEVELS, TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
 import { SLUG_RE, slugify } from "./slug";
 import { parseWibLocal } from "./wib";
 
@@ -49,7 +49,12 @@ const seriesSchema = z
     name: z.string().min(2, "required").max(120, "tooLong"),
     slug: slugField,
     description: optionalText(5000),
-    seasonYear: optionalInt(2000, 2100),
+    // "2026", "2026/2027" or "2026-27": a season may span two years.
+    season: z
+      .string()
+      .max(20, "tooLong")
+      .refine((v) => v === "" || /^(20\d\d)(\s*[/–-]\s*(20)?\d\d)?$/.test(v), "season")
+      .transform((v) => (v === "" ? null : v.replace(/\s+/g, ""))),
     status: z.enum(SERIES_STATUSES, "invalid"),
     // X: only each player's X best tournaments count toward the series total.
     bestNCount: optionalInt(1, 100).refine((v) => v !== null, "required"),
@@ -65,7 +70,8 @@ const seriesSchema = z
       name: v.name,
       slug: v.slug || slugify(v.name),
       description: v.description,
-      seasonYear: v.seasonYear,
+      season: v.season,
+      seasonYear: v.season ? Number(v.season.slice(0, 4)) : null,
       status: v.status,
       countingRule: "best_n" as const,
       bestNCount: v.bestNCount,
@@ -80,7 +86,7 @@ export function parseSeriesForm(fd: FormData) {
     name: str(fd, "name"),
     slug: str(fd, "slug").toLowerCase(),
     description: str(fd, "description"),
-    seasonYear: str(fd, "seasonYear"),
+    season: str(fd, "season"),
     status: str(fd, "status") || "draft",
     bestNCount: str(fd, "bestNCount"),
     tiebreakers: [1, 2].map((i) => str(fd, `tiebreaker${i}`)),
@@ -172,10 +178,14 @@ export function parseTournamentForm(fd: FormData) {
 
 const sponsorSchema = z.object({
   name: z.string().min(1, "required").max(80, "tooLong"),
+  // "marvel.co.id" is accepted as https://marvel.co.id: nobody should have to type the scheme.
   websiteUrl: z
     .string()
-    .refine((v) => v === "" || (/^https?:\/\//.test(v) && URL.canParse(v)), "url")
+    .transform((v) => (v === "" || /^https?:\/\//i.test(v) ? v : `https://${v}`))
+    .refine((v) => v === "" || (URL.canParse(v) && /\.[a-z]{2,}/i.test(new URL(v).hostname)), "url")
     .transform((v) => (v === "" ? null : v)),
+  level: z.enum(SPONSOR_LEVELS, "invalid"),
+  weight: optionalInt(1, 5).transform((v) => v ?? 2),
   sortOrder: optionalInt(0, 999).transform((v) => v ?? 0),
   active: z.boolean(),
 });
@@ -186,6 +196,8 @@ export function parseSponsorForm(fd: FormData) {
   return sponsorSchema.safeParse({
     name: str(fd, "name"),
     websiteUrl: str(fd, "websiteUrl"),
+    level: str(fd, "level") || "sponsor",
+    weight: str(fd, "weight"),
     sortOrder: str(fd, "sortOrder"),
     active: fd.get("active") === "on",
   });

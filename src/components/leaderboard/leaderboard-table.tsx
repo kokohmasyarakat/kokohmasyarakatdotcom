@@ -5,6 +5,13 @@ import { EmptyState } from "@/components/ui/card";
 import type { LeaderboardRow } from "@/lib/standings";
 import { cn } from "@/lib/utils";
 
+/** Gold, silver and bronze for ranks 1 to 3 (shared with the homepage results). */
+export const MEDAL: Record<number, string> = {
+  1: "bg-amber-400 text-amber-950",
+  2: "bg-slate-300 text-slate-900",
+  3: "bg-orange-300 text-orange-950",
+};
+
 function Change({ value, labels }: { value: number | null; labels: { up: string; down: string; new: string } }) {
   if (value === null) return <span className="text-xs font-semibold text-sky-700">{labels.new}</span>;
   if (value === 0) return <span aria-hidden className="text-muted-foreground">–</span>;
@@ -40,12 +47,18 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
         </thead>
         <tbody className="divide-y divide-border">
           {shown.map((r) => (
-            <tr key={r.userId} className={cn(highlight === r.userId && "bg-brand/5")}>
-              <td className="px-5 py-2 font-bold tabular-nums sm:px-6">{r.rank}</td>
+            <tr key={r.userId} className={cn(highlight === r.userId && "bg-brand/5", r.rank <= 3 && "text-base sm:text-lg")}>
+              <td className="px-5 py-2 font-bold tabular-nums sm:px-6">
+                {MEDAL[r.rank] ? (
+                  <span className={cn("inline-flex size-8 items-center justify-center rounded-full shadow-sm", MEDAL[r.rank])}>{r.rank}</span>
+                ) : (
+                  <span className="inline-flex w-8 justify-center">{r.rank}</span>
+                )}
+              </td>
               <td className="px-2 py-2">
                 <span className="flex items-center gap-2">
                   <Avatar image={r.deleted ? null : r.image} name={r.displayName} />
-                  <PlayerLink displayName={r.displayName} deleted={r.deleted} />
+                  <span className={cn(r.rank <= 3 && "font-bold")}><PlayerLink displayName={r.displayName} deleted={r.deleted} /></span>
                 </span>
               </td>
               {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.eventsPlayed}</td>}

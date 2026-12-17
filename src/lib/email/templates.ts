@@ -157,3 +157,28 @@ export function reminderMessage(to: string, t: TournamentRef & { venue: string |
     { id: "Lihat turnamen", en: "View tournament", url: t.url },
   );
 }
+
+/**
+ * Sent when an admin links an email to a walk-in player: the link sets a password, which also
+ * confirms the email, so the player can log in and see the results they already earned.
+ */
+export function accountInviteMessage(to: string, p: { displayName: string; url: string }): EmailMessage {
+  return bilingual(
+    to,
+    {
+      title: "Aktifkan akun Kokoh Masyarakat kamu",
+      lines: [
+        `Penyelenggara sudah membuatkan akun untukmu dengan nama tampilan ${p.displayName}. Hasil turnamen yang kamu mainkan sudah tercatat di sana.`,
+        "Klik tombol di bawah untuk membuat kata sandi. Tautan ini berlaku 7 hari.",
+      ],
+    },
+    {
+      title: "Activate your Kokoh Masyarakat account",
+      lines: [
+        `The organizer made an account for you with the display name ${p.displayName}. The tournaments you played are already recorded there.`,
+        "Click the button below to set a password. This link is valid for 7 days.",
+      ],
+    },
+    { id: "Buat kata sandi", en: "Set password", url: p.url },
+  );
+}

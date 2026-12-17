@@ -7,6 +7,8 @@ import { sponsors } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { formValues, parseSponsorForm, toFieldErrors, type FormState } from "@/lib/domain/forms";
 import { getEnv } from "@/lib/env";
+import { MAX_IMAGE_BYTES, sniffImage } from "@/lib/images";
+import { storeSponsorLogo } from "@/lib/sponsor-logo";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 
@@ -18,6 +20,11 @@ export async function saveSponsor(id: string | null, _prev: FormState, fd: FormD
   if (!parsed.success) return { ok: false, errors: toFieldErrors(parsed.error), values };
   const input = parsed.data;
   const db = await getDb();
+  // The logo can be chosen in the same form, so a new sponsor is complete in one step.
+  const logo = fd.get("logo");
+  const file = logo instanceof File && logo.size > 0 ? logo : null;
+  if (file && file.size > MAX_IMAGE_BYTES) return { ok: false, errors: { logo: "fileTooLarge" }, values };
+  if (file && !sniffImage(new Uint8Array(await file.slice(0, 16).arrayBuffer()))) return { ok: false, errors: { logo: "notAnImage" }, values };
 
   if (!id) {
     const newId = crypto.randomUUID();
@@ -25,6 +32,7 @@ export async function saveSponsor(id: string | null, _prev: FormState, fd: FormD
       db.insert(sponsors).values({ id: newId, ...input }),
       auditEntry(db, { actorUserId: user.id, action: "sponsor.created", entityType: "sponsor", entityId: newId, after: input }),
     ]);
+    if (file) await storeSponsorLogo(await getEnv(), db, newId, file, user.id);
     revalidatePath("/");
     redirect(`/admin/sponsors/${newId}?created=1`);
   }
@@ -35,6 +43,7 @@ export async function saveSponsor(id: string | null, _prev: FormState, fd: FormD
     db.update(sponsors).set(input).where(eq(sponsors.id, id)),
     auditEntry(db, { actorUserId: user.id, action: "sponsor.updated", entityType: "sponsor", entityId: id, before, after: input }),
   ]);
+  if (file) await storeSponsorLogo(await getEnv(), db, id, file, user.id);
   revalidatePath("/");
   revalidatePath("/admin/sponsors");
   return { ok: true, errors: {} };

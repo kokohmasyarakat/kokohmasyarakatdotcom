@@ -83,9 +83,9 @@ test("the language switch moves between English (the default) and Indonesian", a
   // The switch is in both the header and the mobile menu; use the one on screen.
   const lang = (name: string) => page.getByRole("button", { name, exact: true }).filter({ visible: true }).first();
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Kokoh Masyarakat tournament series" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Latest results" })).toBeVisible();
   await lang("id").click();
-  await expect(page.getByRole("heading", { name: "Seri turnamen Kokoh Masyarakat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hasil terbaru" })).toBeVisible();
   await lang("en").click();
-  await expect(page.getByRole("heading", { name: "Kokoh Masyarakat tournament series" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Latest results" })).toBeVisible();
 });

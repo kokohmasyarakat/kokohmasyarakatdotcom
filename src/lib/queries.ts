@@ -80,6 +80,7 @@ export async function tournamentResults(tournamentId: string) {
   return db
     .select({
       place: results.place,
+      placement: results.placement,
       displayName: users.displayName,
       wins: results.wins,
       losses: results.losses,
@@ -91,7 +92,7 @@ export async function tournamentResults(tournamentId: string) {
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
     .where(eq(results.tournamentId, tournamentId))
-    .orderBy(asc(results.place), asc(users.displayName));
+    .orderBy(asc(results.place), desc(results.pointsAwarded), asc(users.displayName));
 }
 
 export async function getSeriesBySlug(slug: string) {
@@ -135,12 +136,12 @@ export async function latestResultTournaments(limit = 3) {
 export async function podium(tournamentId: string) {
   const db = await getDb();
   return db
-    .select({ place: results.place, displayName: users.displayName })
+    .select({ place: results.place, displayName: users.displayName, points: results.pointsAwarded })
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
     .where(and(eq(results.tournamentId, tournamentId), sql`${results.place} <= 3`))
-    .orderBy(asc(results.place))
-    .limit(5);
+    .orderBy(asc(results.place), desc(results.pointsAwarded))
+    .limit(4);
 }
 
 /** The signed-in player's entry for one tournament, with their live waitlist place. */
@@ -245,8 +246,8 @@ export async function playerHistory(userId: string) {
 export async function activeSponsors() {
   const db = await getDb();
   return db
-    .select({ id: sponsors.id, name: sponsors.name, websiteUrl: sponsors.websiteUrl, logoUrl: sponsors.logoUrl })
+    .select({ id: sponsors.id, name: sponsors.name, websiteUrl: sponsors.websiteUrl, logoUrl: sponsors.logoUrl, level: sponsors.level, weight: sponsors.weight })
     .from(sponsors)
     .where(eq(sponsors.active, true))
-    .orderBy(asc(sponsors.sortOrder), asc(sponsors.name));
+    .orderBy(desc(sponsors.weight), asc(sponsors.sortOrder), asc(sponsors.name));
 }
