@@ -3,6 +3,7 @@
 // @ts-ignore `.open-next/worker.js` only exists after `opennextjs-cloudflare build`
 import { default as nextHandler } from "./.open-next/worker.js";
 import { deliverEmail, type EmailMessage } from "./src/lib/email/send";
+import { cleanupAnalytics } from "./src/lib/analytics/store";
 import { sendDueReminders } from "./src/lib/reminders";
 
 type Env = CloudflareEnv & { RESEND_API_KEY?: string };
@@ -29,5 +30,9 @@ export default {
         console.log(`[cron] ${controller.cron}: reminders for ${r.tournaments} tournament(s), ${r.emails} email(s)`),
       ),
     );
+    // Analytics retention (13 months). Once a day is enough: the first run after 00:00 UTC.
+    if (new Date(controller.scheduledTime).getUTCHours() === 0 && new Date(controller.scheduledTime).getUTCMinutes() < 15) {
+      ctx.waitUntil(cleanupAnalytics(env.DB, controller.scheduledTime).then((n) => console.log(`[cron] analytics retention removed ${n} row(s)`)));
+    }
   },
 } satisfies ExportedHandler<Env, EmailMessage>;

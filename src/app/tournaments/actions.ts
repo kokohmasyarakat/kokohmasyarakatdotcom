@@ -7,14 +7,16 @@ import { z } from "zod";
 import { registrations, tournaments } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { notifyEntries } from "@/lib/entry-notify";
-import { getEnv } from "@/lib/env";
+import { readCookie } from "@/lib/analytics/consent";
+import { entryEventId, sendMetaEvent } from "@/lib/analytics/capi";
+import { getEnv, getExecutionContext } from "@/lib/env";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { join, withdraw } from "@/lib/registration";
 import { getDb } from "@/lib/queries";
 import { getAuth } from "@/lib/session";
 
 export type JoinActionResult =
-  | { ok: true; status: "confirmed" | "pending" | "waitlisted" }
+  | { ok: true; status: "confirmed" | "pending" | "waitlisted"; eventId: string }
   | { ok: false; error: "login" | "unverified" | "banned" | "rules" | "rateLimited" | "unavailable" | "already" | "generic" };
 
 const joinInput = z.object({
@@ -62,8 +64,23 @@ export async function joinTournament(input: unknown): Promise<JoinActionResult> 
     .get())!;
   await db.batch([auditEntry(db, { actorUserId: user.id, action: `registration.joined.${result.status}`, entityType: "registration", entityId: entry.id, after: result })]);
   await notifyEntries(env, db, [{ entryId: entry.id, kind: result.status }]);
+  const eventId = await entryEventId(entry.id);
+  const h = await headers();
+  const cookie = h.get("cookie");
+  (await getExecutionContext()).waitUntil(
+    sendMetaEvent(env as typeof env & { META_CAPI_TOKEN?: string }, {
+      name: "Lead",
+      eventId,
+      url: `${env.AUTH_URL.replace(/\/$/, "")}/tournaments`,
+      email: user.email,
+      userId: user.id,
+      userAgent: h.get("user-agent"),
+      fbp: readCookie(cookie, "_fbp"),
+      fbc: readCookie(cookie, "_fbc"),
+    }).catch((e) => console.warn("[capi]", e)),
+  );
   await refresh(tournamentId);
-  return { ok: true, status: result.status };
+  return { ok: true, status: result.status, eventId };
 }
 
 export type WithdrawResult = { ok: true } | { ok: false; error: "login" | "closed" | "generic" };

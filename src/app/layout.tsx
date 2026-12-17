@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { ConsentBanner, ConsentSettingsLink } from "@/components/consent/consent-banner";
+import { Tracker } from "@/components/consent/tracker";
 import { SiteHeader } from "@/components/site-header";
 import { VerifyBanner } from "@/components/verify-banner";
 import { getEnv } from "@/lib/env";
@@ -50,11 +52,19 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <footer className="border-t border-border bg-surface">
             <div className="mx-auto flex max-w-5xl flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
               <span>© {new Date().getFullYear()} Kokoh Masyarakat</span>
+              <Link href="/about" className="hover:underline">{t("about")}</Link>
+              <Link href="/faq" className="hover:underline">{t("faq")}</Link>
+              <Link href="/news" className="hover:underline">{t("news")}</Link>
               <Link href="/rules" className="hover:underline">{t("rules")}</Link>
               <Link href="/privacy" className="hover:underline">{t("privacy")}</Link>
               <Link href="/terms" className="hover:underline">{t("terms")}</Link>
+              <ConsentSettingsLink label={t("cookies")} />
             </div>
           </footer>
+          <ConsentBanner />
+          <Suspense fallback={null}>
+            <Tracker />
+          </Suspense>
         </NextIntlClientProvider>
         {env.CF_ANALYTICS_TOKEN && (
           <script

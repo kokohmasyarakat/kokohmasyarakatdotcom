@@ -5,6 +5,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { createDb } from "@/db";
 import { accounts, sessions, users } from "@/db/schema";
+import { deleteTrackingQueries } from "@/lib/analytics/store";
 import { getEnv } from "@/lib/env";
 import { getAuth } from "@/lib/session";
 import { saveProfile } from "@/lib/profile";
@@ -54,6 +55,8 @@ export async function deleteAccount(confirmation: string): Promise<ActionResult>
       .where(eq(users.id, userId)),
     db.delete(sessions).where(eq(sessions.userId, userId)),
     db.delete(accounts).where(eq(accounts.userId, userId)),
+    // Page views, linked browsers and consent records go with the account (UU PDP erasure).
+    ...deleteTrackingQueries(db, userId),
   ]);
   const key = user?.image?.match(/(avatars\/[^?#]+)$/)?.[1];
   if (key) await env.MEDIA.delete(key);

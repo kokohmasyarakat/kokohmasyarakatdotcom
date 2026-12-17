@@ -10,7 +10,11 @@ export function Markdown({ children }: { children: string }) {
       <ReactMarkdown
         skipHtml
         disallowedElements={["img"]}
-        components={{ a: ({ node: _node, ...props }) => <a {...props} target="_blank" rel="noopener noreferrer nofollow" /> }}
+        components={{
+          // Links inside the site stay normal links (they matter for internal linking); others open apart.
+          a: ({ node: _node, ...props }) =>
+            props.href?.startsWith("/") && !props.href.startsWith("//") ? <a {...props} /> : <a {...props} target="_blank" rel="noopener noreferrer nofollow" />,
+        }}
       >
         {children}
       </ReactMarkdown>

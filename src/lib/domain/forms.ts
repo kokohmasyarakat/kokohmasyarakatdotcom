@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { SERIES_STATUSES, SPONSOR_LEVELS, TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
+import { parseFaqText, pairFaq } from "@/lib/content";
+import { CONTENT_KINDS, CONTENT_STATUSES, SERIES_STATUSES, SPONSOR_LEVELS, TIEBREAKERS, type BonusPoints, type Tiebreaker } from "@/db/schema";
 import { SLUG_RE, slugify } from "./slug";
 import { parseWibLocal } from "./wib";
 
@@ -201,4 +202,64 @@ export function parseSponsorForm(fd: FormData) {
     sortOrder: str(fd, "sortOrder"),
     active: fd.get("active") === "on",
   });
+}
+
+// ---------------------------------------------------------------------------- content pages
+
+const seoText = (max: number) => z.string().max(max, "tooLong").transform((v) => (v === "" ? null : v));
+
+const contentSchema = z.object({
+  slug: z.string().min(1, "required").max(80, "tooLong").refine((v) => SLUG_RE.test(v), "slug"),
+  kind: z.enum(CONTENT_KINDS, "invalid"),
+  status: z.enum(CONTENT_STATUSES, "invalid"),
+  titleEn: z.string().min(2, "required").max(150, "tooLong"),
+  titleId: z.string().max(150, "tooLong"),
+  bodyEn: z.string().max(50_000, "tooLong"),
+  bodyId: z.string().max(50_000, "tooLong"),
+  seoTitleEn: seoText(70),
+  seoTitleId: seoText(70),
+  seoDescriptionEn: seoText(170),
+  seoDescriptionId: seoText(170),
+  ogImageUrl: z
+    .string()
+    .max(500, "tooLong")
+    .refine((v) => v === "" || /^(https:\/\/|\/)[^\s"<>]+$/.test(v), "url")
+    .transform((v) => (v === "" ? null : v)),
+  indexable: z.boolean(),
+  faqEn: z.string().max(20_000, "tooLong"),
+  faqId: z.string().max(20_000, "tooLong"),
+});
+
+/** The content page form. FAQ text is parsed into question and answer pairs in both languages. */
+export function parseContentForm(fd: FormData) {
+  const raw = (k: string) => {
+    const v = fd.get(k);
+    return typeof v === "string" ? v.replace(/\r\n/g, "\n").trim() : "";
+  };
+  const r = contentSchema.safeParse({
+    slug: str(fd, "slug").toLowerCase() || slugify(str(fd, "titleEn")),
+    kind: str(fd, "kind") || "page",
+    status: str(fd, "status") || "draft",
+    titleEn: str(fd, "titleEn"),
+    titleId: str(fd, "titleId"),
+    bodyEn: raw("bodyEn"),
+    bodyId: raw("bodyId"),
+    seoTitleEn: str(fd, "seoTitleEn"),
+    seoTitleId: str(fd, "seoTitleId"),
+    seoDescriptionEn: str(fd, "seoDescriptionEn"),
+    seoDescriptionId: str(fd, "seoDescriptionId"),
+    ogImageUrl: str(fd, "ogImageUrl"),
+    indexable: fd.get("indexable") === "on",
+    faqEn: raw("faqEn"),
+    faqId: raw("faqId"),
+  });
+  if (!r.success) return { success: false as const, errors: toFieldErrors(r.error) };
+  const en = parseFaqText(r.data.faqEn);
+  const id = parseFaqText(r.data.faqId);
+  if (!en) return { success: false as const, errors: { faqEn: "faq" } };
+  if (!id) return { success: false as const, errors: { faqId: "faq" } };
+  const faq = pairFaq(en, id);
+  if (!faq) return { success: false as const, errors: { faqId: "faqCount" } };
+  const { faqEn: _e, faqId: _i, ...data } = r.data;
+  return { success: true as const, data: { ...data, faq } };
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { trackConversion } from "@/components/consent/consent-client";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -40,6 +41,7 @@ export function RegisterForm({ siteKey, google }: { siteKey: string; google: boo
       setCaptchaKey((k) => k + 1);
       return;
     }
+    trackConversion("sign_up");
     setDoneEmail(values.email);
     router.refresh();
   });

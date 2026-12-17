@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { BASE_URL, CONSENT_DECIDED } from "./env";
 
 // BRIEF 11, end-to-end flows 2 and 3 (and the join half of flow 1). Runs against a seeded local
 // D1; the interface is switched to English with the `locale` cookie so labels are stable.
@@ -14,7 +15,7 @@ const wib = (offsetHours: number) => new Date(Date.now() + offsetHours * 3_600_0
 
 async function signIn(browser: Browser, email: string, password: string): Promise<Page> {
   const context = await browser.newContext();
-  await context.addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
+  await context.addCookies([{ name: "locale", value: "en", url: BASE_URL }, CONSENT_DECIDED]);
   const page = await context.newPage();
   await page.goto("/login");
   await page.getByLabel("Email").fill(email);
@@ -134,7 +135,7 @@ test("the admin runs a tournament from entries to a published leaderboard", asyn
   await expect(admin.getByText(/Results published\. 3 players emailed\./)).toBeVisible();
 
   const visitor = await browser.newPage();
-  await visitor.context().addCookies([{ name: "locale", value: "en", url: "http://localhost:3000" }]);
+  await visitor.context().addCookies([{ name: "locale", value: "en", url: BASE_URL }, CONSENT_DECIDED]);
   await visitor.goto(`/tournaments/${t.slug}`);
   await expect(visitor.getByRole("link", { name: names[0] }).first()).toBeVisible(); // in the results and the player list
   await visitor.goto(`/series/${s.slug}`);
