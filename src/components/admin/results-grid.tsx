@@ -167,7 +167,7 @@ export function ResultsGrid({
       {canEdit && (
         <div className="flex flex-wrap items-start gap-3 rounded-lg border border-border p-3">
           <div className="space-y-1">
-            <input ref={file} type="file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" id="results-file" onChange={(e) => onFile(e.target.files?.[0])} />
+            <input ref={file} type="file" accept=".csv,.xlsx,.txt,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" className="sr-only" id="results-file" aria-label={t("upload.button")} tabIndex={-1} onChange={(e) => onFile(e.target.files?.[0])} />
             <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => file.current?.click()}>
               <Upload aria-hidden className="size-4" /> {t("upload.button")}
             </Button>
@@ -257,7 +257,7 @@ export function ResultsGrid({
             ) : (
               <Button type="button" disabled={pending} onClick={() => setConfirmPublish(true)}>{t("publish")}</Button>
             ))}
-          {published && <Button type="button" variant="ghost" disabled={pending} onClick={recalc}>{t("recalculate")}</Button>}
+          {published && <Button type="button" variant="ghost" className="whitespace-normal text-left" disabled={pending} onClick={recalc}>{t("recalculate")}</Button>}
         </div>
       )}
     </div>

@@ -1,7 +1,7 @@
 // Runs the real registration SQL against a local D1 (Miniflare through wrangler's
 // getPlatformProxy), with many players joining at the same moment (BRIEF 5.3 and 11).
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { approveStatement, join, promoteStatement, toWaitlistStatement, withdraw } from "@/lib/registration";
+import { approveStatement, join, promoteStatement, toWaitlistStatement, withdraw, withdrawUpcoming } from "@/lib/registration";
 import { freshD1 } from "./d1";
 
 let d1: D1Database;
@@ -152,5 +152,26 @@ describe("admin statements", () => {
     expect(rows.find((r) => r.user_id === "u1")?.status).toBe("confirmed");
     expect(rows.find((r) => r.user_id === "u0")).toMatchObject({ status: "waitlisted", waitlist_position: 3 });
     expect((await promoteStatement(d1, tid, now).all()).results).toHaveLength(0);
+  });
+});
+
+describe("account deletion", () => {
+  it("frees the player's places in upcoming tournaments, even after registration closed, and moves the waitlist up", async () => {
+    await tournament({ capacity: 1 });
+    // Players no other test uses: the D1 is shared across this file.
+    await joinAs(37);
+    await joinAs(38);
+    await d1.prepare("UPDATE tournaments SET registration_closes_at = ?2 WHERE id = ?1").bind(tid, now - 1).run();
+    const promoted = await withdrawUpcoming(d1, { userId: "u37", now });
+    expect(promoted).toEqual([expect.objectContaining({ userId: "u38", status: "confirmed" })]);
+    expect((await statuses()).map((r) => [r.user_id, r.status])).toEqual([["u37", "withdrawn"], ["u38", "confirmed"]]);
+  });
+
+  it("keeps entries of tournaments that already started", async () => {
+    await tournament({ capacity: null });
+    await joinAs(39);
+    await d1.prepare("UPDATE tournaments SET starts_at = ?2 WHERE id = ?1").bind(tid, now - 1).run();
+    expect(await withdrawUpcoming(d1, { userId: "u39", now })).toEqual([]);
+    expect((await statuses())[0]?.status).toBe("confirmed");
   });
 });

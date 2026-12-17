@@ -6,9 +6,11 @@ import { redirect } from "next/navigation";
 import { createDb } from "@/db";
 import { accounts, sessions, users } from "@/db/schema";
 import { deleteTrackingQueries } from "@/lib/analytics/store";
+import { notifyEntries } from "@/lib/entry-notify";
 import { getEnv } from "@/lib/env";
 import { getAuth } from "@/lib/session";
 import { saveProfile } from "@/lib/profile";
+import { withdrawUpcoming } from "@/lib/registration";
 import type { ProfileInput } from "@/lib/validation";
 
 export type ActionResult = { ok: true } | { ok: false; error: string; field?: keyof ProfileInput };
@@ -58,6 +60,9 @@ export async function deleteAccount(confirmation: string): Promise<ActionResult>
     // Page views, linked browsers and consent records go with the account (UU PDP erasure).
     ...deleteTrackingQueries(db, userId),
   ]);
+  // Otherwise the former player keeps holding a seat and the waitlist never moves.
+  const promoted = await withdrawUpcoming(env.DB, { userId, now: Date.now() });
+  await notifyEntries(env, db, promoted.map((p) => ({ entryId: p.id, kind: p.status === "confirmed" ? "promoted" : "promotedPending" })));
   const key = user?.image?.match(/(avatars\/[^?#]+)$/)?.[1];
   if (key) await env.MEDIA.delete(key);
   redirect("/");

@@ -106,7 +106,8 @@ export function createAuth(env: AuthEnv) {
         if (ctx.path === "/update-user") throw new APIError("FORBIDDEN", { message: "USE_PROFILE_PAGE", code: "USE_PROFILE_PAGE" });
         if (ctx.path !== "/sign-up/email") return;
         if (ctx.body?.agree !== true) throw new APIError("BAD_REQUEST", { message: "CONSENT_REQUIRED", code: "CONSENT_REQUIRED" });
-        const displayName = String(ctx.body?.displayName ?? "").trim();
+        // Not trimmed: Better Auth stores the body as sent, so "alice " would pass the check and be saved as a look-alike.
+        const displayName = String(ctx.body?.displayName ?? "");
         if (!DISPLAY_NAME_RE.test(displayName)) {
           throw new APIError("BAD_REQUEST", { message: "INVALID_DISPLAY_NAME", code: "INVALID_DISPLAY_NAME" });
         }

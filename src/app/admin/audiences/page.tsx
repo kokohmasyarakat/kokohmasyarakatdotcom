@@ -24,7 +24,7 @@ export default async function AudiencesPage() {
           const members = all[i]!;
           const ok = exportable(members);
           return (
-            <Card key={key} className="space-y-3">
+            <Card key={key} className="flex flex-col gap-3">
               <CardTitle className="text-base">{t(`items.${key}.name`)}</CardTitle>
               <p className="text-sm text-muted-foreground">{t(`items.${key}.description`)}</p>
               <p className="text-sm">
@@ -38,11 +38,14 @@ export default async function AudiencesPage() {
                   {members.length > 12 && <li className="px-2 py-0.5 text-muted-foreground">+{members.length - 12}</li>}
                 </ul>
               )}
-              {ok.length > 0 ? (
-                <a href={`/api/admin/audiences/${key}`} className={buttonVariants({ variant: "outline", size: "sm" })} download>{t("export")}</a>
-              ) : (
-                <p className="text-xs text-muted-foreground">{t("nothingToExport")}</p>
-              )}
+              {/* Pinned to the bottom so the actions line up across cards of different heights. */}
+              <div className="mt-auto pt-1">
+                {ok.length > 0 ? (
+                  <a href={`/api/admin/audiences/${key}`} className={buttonVariants({ variant: "outline", size: "sm" })} download>{t("export")}</a>
+                ) : (
+                  <p className="text-xs text-muted-foreground">{t("nothingToExport")}</p>
+                )}
+              </div>
             </Card>
           );
         })}

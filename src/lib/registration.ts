@@ -86,6 +86,26 @@ export async function withdraw(d1: D1Database, a: { tournamentId: string; userId
   return { withdrawn: (w?.results.length ?? 0) > 0, entryId: w?.results[0]?.id ?? null, promoted: promoted(p?.results) };
 }
 
+/**
+ * A deleted account gives up its places in tournaments that have not started yet, whatever the
+ * registration window, and each of those waitlists moves up. Past entries stay for the results.
+ */
+export async function withdrawUpcoming(d1: D1Database, a: { userId: string; now: number }) {
+  const { results: rows } = await d1
+    .prepare(
+      `UPDATE registrations SET status = 'withdrawn', waitlist_position = NULL, checked_in_at = NULL, updated_at = ?2
+       WHERE user_id = ?1 AND status IN ('pending', 'confirmed', 'waitlisted')
+         AND tournament_id IN (SELECT id FROM tournaments WHERE starts_at > ?2 AND status NOT IN ('completed', 'cancelled'))
+       RETURNING tournament_id`,
+    )
+    .bind(a.userId, a.now)
+    .all<{ tournament_id: string }>();
+  const ids = [...new Set(rows.map((r) => r.tournament_id))];
+  if (ids.length === 0) return [];
+  const promotedRows = await d1.batch<{ id: string; user_id: string; status: "confirmed" | "pending" }>(ids.map((id) => promoteStatement(d1, id, a.now)));
+  return promotedRows.map((p) => promoted(p.results)).filter((p): p is NonNullable<Promoted> => p !== null);
+}
+
 /** Admin approves a pending or waitlisted entry, only if a place is free. Returns false when full. */
 export function approveStatement(d1: D1Database, entryId: string, now: number) {
   return d1

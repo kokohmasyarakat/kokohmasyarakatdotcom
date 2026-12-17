@@ -55,6 +55,7 @@ export function SponsorForm({ id, defaults, created }: { id: string | null; defa
             <input
               name="logo"
               type="file"
+              aria-label={t("logo")}
               accept="image/png,image/jpeg,image/webp"
               className="text-sm file:mr-3 file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:text-sm"
               onChange={(ev) => {

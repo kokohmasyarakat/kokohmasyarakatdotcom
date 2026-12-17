@@ -1,4 +1,5 @@
 // Shared by the browser (banner, tracker, pixels) and the server (beacon, consent route).
+import { safeDecode } from "@/lib/utils";
 
 /** Bump when the privacy policy's tracking section changes: everyone is asked again. */
 export const CONSENT_VERSION = "2026-12-17";
@@ -27,7 +28,7 @@ export function parseConsent(value: string | null | undefined, version = CONSENT
 export function readCookie(header: string | null | undefined, name: string) {
   for (const part of (header ?? "").split(";")) {
     const i = part.indexOf("=");
-    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+    if (i > 0 && part.slice(0, i).trim() === name) return safeDecode(part.slice(i + 1).trim());
   }
   return null;
 }

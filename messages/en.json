@@ -8,7 +8,7 @@
     "privacyDescription": "What Kokoh Masyarakat stores and what is shown publicly.",
     "termsDescription": "Terms of use for the Kokoh Masyarakat website.",
     "registerDescription": "Create a free account to enter Kokoh Masyarakat tournaments and join the series leaderboard.",
-    "playerDescription": "{name}: {events} tournaments, {wins} wins in the Kokoh Masyarakat tournament series.",
+    "playerDescription": "{name}: {events, plural, one {# tournament} other {# tournaments}}, {wins, plural, one {# win} other {# wins}} in the Kokoh Masyarakat tournament series.",
     "seriesDescription": "{name}: tournament schedule, how points are counted, and the current leaderboard."
   },
   "nav": {
@@ -1154,7 +1154,7 @@
     "place": "Placement",
     "wld": "W / L / WO",
     "pointsCol": "Final score",
-    "fieldOf": "{count} players"
+    "fieldOf": "{count, plural, one {# player} other {# players}}"
   },
   "og": {
     "siteKicker": "Tournament series",
@@ -1163,7 +1163,7 @@
     "playerKicker": "Player",
     "nextUp": "Next up: {name}, {date}",
     "currentSeries": "Leaderboard: {name}",
-    "spotsLeft": "{count} spots left",
+    "spotsLeft": "{count, plural, one {# spot left} other {# spots left}}",
     "full": "Full",
     "tournaments": "Tournaments",
     "players": "Players",

@@ -20,7 +20,8 @@ export function FormStatus({ state, created }: { state: FormState; created?: boo
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="space-y-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:p-6">
+    // min-w-0: a fieldset is never narrower than its content by default, so a file input widened the page on phones.
+    <fieldset className="min-w-0 space-y-4 rounded-[var(--radius-card)] border border-border bg-surface p-5 sm:p-6">
       <legend className="px-1 text-lg font-semibold">{title}</legend>
       {children}
     </fieldset>

@@ -15,8 +15,10 @@ import { PLACEMENTS } from "@/db/schema";
 import { placementFromPlace } from "@/lib/leaderboard";
 import { breadcrumbLd, JsonLd, profilePageLd } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/seo";
+import { safeDecode } from "@/lib/utils";
 
-const load = cache(async (raw: string) => getPlayer(decodeURIComponent(raw)));
+// A malformed escape in the URL is a missing player (404), not a server error.
+const load = cache(async (raw: string) => { const name = safeDecode(raw); return name === null ? undefined : getPlayer(name); });
 const loadHistory = cache(playerHistory);
 
 async function describe(p: { displayName: string; id: string }) {

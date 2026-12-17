@@ -50,12 +50,13 @@ export async function generateMetadata({ params }: PageProps<"/tournaments/[slug
 
 function Detail({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-3">
-      <span aria-hidden className="mt-0.5 text-muted-foreground">{icon}</span>
-      <div>
-        <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dt>
-        <dd className="mt-0.5">{children}</dd>
-      </div>
+    // Only dt and dd may sit in a dl's div, so the icon lives inside the dt (screen readers read the list as pairs).
+    <div className="relative pl-8">
+      <dt className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+        <span aria-hidden className="absolute left-0 top-0.5">{icon}</span>
+        {label}
+      </dt>
+      <dd className="mt-0.5">{children}</dd>
     </div>
   );
 }

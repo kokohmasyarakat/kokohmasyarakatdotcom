@@ -84,7 +84,9 @@ export function DailyChart({ title, days, label }: { title: string; days: { day:
 }
 
 export function Funnel({ title, steps }: { title: string; steps: { label: string; count: number }[] }) {
-  const top = Math.max(1, steps[0]?.count ?? 1);
+  // Bars scale to the largest step: sign-ups can outnumber tracked visitors (tracking started later,
+  // ad blockers), and scaling to the first step drew bars past the card.
+  const top = Math.max(1, ...steps.map((s) => s.count));
   return (
     <Card className="p-4 sm:p-5">
       <CardTitle className="mb-3 text-base">{title}</CardTitle>
@@ -92,11 +94,11 @@ export function Funnel({ title, steps }: { title: string; steps: { label: string
         {steps.map((s, i) => (
           <li key={s.label} className="grid grid-cols-[8rem_1fr_6rem] items-center gap-3 text-sm">
             <span>{s.label}</span>
-            <span className="h-3 rounded-r bg-muted">
+            <span className="h-3 min-w-0 overflow-hidden rounded-r bg-muted">
               <span className="block h-3 rounded-r bg-brand" style={{ width: `${Math.max(s.count ? 1 : 0, (s.count / top) * 100)}%` }} />
             </span>
             <span className="text-right tabular-nums">
-              {num(s.count)} <span className="text-xs text-muted-foreground">{i > 0 ? pct(s.count, steps[i - 1]!.count) : ""}</span>
+              {num(s.count)} <span className="text-xs text-muted-foreground">{i > 0 && s.count <= steps[i - 1]!.count ? pct(s.count, steps[i - 1]!.count) : ""}</span>
             </span>
           </li>
         ))}
@@ -109,7 +111,7 @@ export function RangeTabs({ base, days, labels }: { base: string; days: number; 
   return (
     <div className="flex gap-1 rounded-lg border border-border bg-surface p-1 text-sm">
       {[7, 30, 90].map((d) => (
-        <a key={d} href={`${base}?days=${d}`} aria-current={d === days ? "page" : undefined} className={`rounded-md px-3 py-1.5 ${d === days ? "bg-foreground text-white" : "hover:bg-muted"}`}>
+        <a key={d} href={`${base}?days=${d}`} aria-current={d === days ? "page" : undefined} className={`rounded-md px-3 py-1.5 ${d === days ? "bg-brand text-white" : "hover:bg-muted"}`}>
           {labels[d]}
         </a>
       ))}

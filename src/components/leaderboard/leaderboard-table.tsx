@@ -43,19 +43,20 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
       <table className="w-full text-left text-sm">
         <thead className="border-b border-border font-cond text-xs uppercase tracking-wider text-muted-foreground">
           <tr>
-            <th scope="col" className="px-5 py-2 sm:px-6">{t("rank")}</th>
+            <th scope="col" className="py-2 pl-3 pr-1 sm:px-6">{t("rank")}</th>
             <th scope="col" className="px-2 py-2">{t("player")}</th>
             {!compact && <th scope="col" className="px-2 py-2 text-right">{t("events")}</th>}
-            {!compact && <th scope="col" className="px-2 py-2 text-right">{t("wins")}</th>}
-            {!compact && <th scope="col" className="px-2 py-2 text-right">{t("best")}</th>}
+            {!compact && <th scope="col" className="hidden px-2 py-2 text-right sm:table-cell">{t("wins")}</th>}
+            {/* Wins and best finish are hidden on phones, where they pushed the points off screen; the player page shows both. */}
+            {!compact && <th scope="col" className="hidden px-2 py-2 text-right sm:table-cell">{t("best")}</th>}
             <th scope="col" className="px-2 py-2 text-right">{t("points")}</th>
-            <th scope="col" className="px-5 py-2 text-right sm:px-6"><span className="sr-only">{t("change")}</span></th>
+            <th scope="col" className="py-2 pl-1 pr-3 text-right sm:px-6"><span className="sr-only">{t("change")}</span></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border">
           {shown.map((r) => (
             <tr key={r.userId} className={cn("transition-colors hover:bg-white/[0.03]", ROW_GLOW[r.rank], highlight === r.userId && "bg-brand/15", r.rank <= 3 && "text-base sm:text-lg")}>
-              <td className="px-5 py-2.5 font-cond text-lg font-bold tabular-nums sm:px-6">
+              <td className="py-2.5 pl-3 pr-1 font-cond text-lg font-bold tabular-nums sm:px-6">
                 {MEDAL[r.rank] ? (
                   <span className={cn("inline-flex size-8 -skew-x-12 items-center justify-center rounded-sm shadow-[0_0_18px_-4px_currentColor]", MEDAL[r.rank])}>{r.rank}</span>
                 ) : (
@@ -65,14 +66,14 @@ export async function LeaderboardTable({ rows, limit, compact, highlight }: { ro
               <td className="px-2 py-2">
                 <span className="flex items-center gap-2">
                   <Avatar image={r.deleted ? null : r.image} name={r.displayName} />
-                  <span className={cn(r.rank <= 3 && "font-bold")}><PlayerLink displayName={r.displayName} deleted={r.deleted} /></span>
+                  <span className={cn("block max-w-32 truncate sm:max-w-none", r.rank <= 3 && "font-bold")}><PlayerLink displayName={r.displayName} deleted={r.deleted} /></span>
                 </span>
               </td>
               {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.eventsPlayed}</td>}
-              {!compact && <td className="px-2 py-2 text-right tabular-nums">{r.firstPlaces}</td>}
-              {!compact && <td className="whitespace-nowrap px-2 py-2 text-right">{tp(r.bestFinish)}</td>}
+              {!compact && <td className="hidden px-2 py-2 text-right tabular-nums sm:table-cell">{r.firstPlaces}</td>}
+              {!compact && <td className="hidden whitespace-nowrap px-2 py-2 text-right sm:table-cell">{tp(r.bestFinish)}</td>}
               <td className="px-2 py-2 text-right font-cond text-lg font-bold tabular-nums">{r.total.toLocaleString("en-US")}</td>
-              <td className="px-5 py-2 text-right sm:px-6"><Change value={r.rankChange} labels={labels} /></td>
+              <td className="py-2 pl-1 pr-3 text-right sm:px-6"><Change value={r.rankChange} labels={labels} /></td>
             </tr>
           ))}
         </tbody>

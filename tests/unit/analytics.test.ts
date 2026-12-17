@@ -62,6 +62,8 @@ describe("consent cookie", () => {
   it("reads one cookie from a header", () => {
     expect(readCookie(`a=1; km_consent=${encodeURIComponent(formatConsent(c))}; b=2`, "km_consent")).toBe(formatConsent(c));
     expect(readCookie("a=1", "km_consent")).toBeNull();
+    // A malformed escape in the cookie must not crash the beacon or a page.
+    expect(readCookie("km_consent=%E0%A4%A", "km_consent")).toBeNull();
   });
 });
 

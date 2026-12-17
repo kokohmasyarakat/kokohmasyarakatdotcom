@@ -71,7 +71,7 @@ export async function GET() {
     "",
     ...(latest.length
       ? latest.map((t, i) => {
-          const top = (podiums[i] ?? []).map((p) => `${p.place}. ${p.displayName}`).join(", ");
+          const top = (podiums[i] ?? []).filter((p) => !p.deleted).map((p) => `${p.place}. ${p.displayName}`).join(", ");
           return `- [${t.name}](${base}/tournaments/${t.slug}) (${formatDate(t.startsAt, L)}): ${top || "hasil di halaman turnamen"}`;
         })
       : ["- Belum ada hasil yang diumumkan."]),

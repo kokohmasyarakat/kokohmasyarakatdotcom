@@ -34,6 +34,9 @@ export default async function HomePage() {
   const locale = (await getLocale()) as Locale;
   const ts = await getTranslations("series");
   const tj = await getTranslations("join");
+  const former = (await getTranslations("player"))("former");
+  // Anonymised players show as "Former player", never as their placeholder handle.
+  const nameOf = (p: { displayName: string; deleted: boolean }) => (p.deleted ? former : p.displayName);
   const [session, upcoming, open, latest, current, sponsorList] = await Promise.all([
     getSession(),
     listPublicTournaments({ filter: "upcoming", limit: 1 }),
@@ -61,10 +64,10 @@ export default async function HomePage() {
   const stageOrder = [1, 0, 2].map((i) => top3[i]).filter((r) => r !== undefined);
   const placeHeight: Record<number, string> = { 1: "h-28 sm:h-32", 2: "h-20 sm:h-24", 3: "h-14 sm:h-16" };
   const ticker = [
-    board[0] && t("leader", { name: board[0].displayName, points: board[0].total.toLocaleString("en-US") }),
+    board[0] && t("leader", { name: nameOf(board[0]), points: board[0].total.toLocaleString("en-US") }),
     ...latest.map((l, i) => {
       const winner = podiums[i]?.find((p) => p.place === 1);
-      return winner && t("resultLine", { tournament: l.name, name: winner.displayName });
+      return winner && t("resultLine", { tournament: l.name, name: nameOf(winner) });
     }),
     ...open.map((o) => t("openLine", { tournament: o.name })),
   ].filter((x): x is string => Boolean(x));
@@ -147,7 +150,7 @@ export default async function HomePage() {
                         <div className={`stage-card relative mb-2 w-full overflow-hidden rounded-md p-[2px] metal-${r.rank}`} style={{ "--delay": `${r.rank * 0.6}s` } as React.CSSProperties}>
                           <div className="relative flex flex-col items-center gap-1 rounded-[5px] bg-[#0d0f16]/95 px-2 pb-3 pt-3 text-center text-foreground">
                             <Avatar image={r.deleted ? null : r.image} name={r.displayName} size={r.rank === 1 ? 52 : 42} />
-                            <span className="w-full truncate font-cond text-base font-bold uppercase sm:text-lg">{r.displayName}</span>
+                            <span className="w-full truncate font-cond text-base font-bold uppercase sm:text-lg">{nameOf(r)}</span>
                             <span className="font-display text-xl text-white sm:text-2xl">{r.total.toLocaleString("en-US")}</span>
                             <span aria-hidden className="sheen pointer-events-none absolute inset-0" />
                           </div>
@@ -229,7 +232,7 @@ export default async function HomePage() {
                   <ol className="flex items-end gap-2">
                     {byPlace.map((b, j) => (
                       <li key={b.place} className="flex min-w-0 flex-1 flex-col items-center gap-1 text-center">
-                        <span className={`w-full truncate font-cond font-bold uppercase ${b.place === 1 ? "text-lg" : "text-sm"}`}>{b.people.map((p) => p.displayName).join(" / ")}</span>
+                        <span className={`w-full truncate font-cond font-bold uppercase ${b.place === 1 ? "text-lg" : "text-sm"}`}>{b.people.map(nameOf).join(" / ")}</span>
                         {b.people[0]?.points != null && <span className="text-xs tabular-nums text-muted-foreground">{t("pts", { points: b.people[0].points.toLocaleString("en-US") })}</span>}
                         <span aria-hidden className={`podium-bar flex w-full items-start justify-center rounded-t-sm pt-1 font-display text-2xl metal-${b.place} ${b.place === 1 ? "h-20" : b.place === 2 ? "h-14" : "h-10"}`} style={{ "--delay": `${j * 0.12}s` } as React.CSSProperties}>{b.place}</span>
                         <span className="sr-only">{b.place}</span>

@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { AddPlayerForm, AdminNote, BulkEntryBar, CheckInToggle, EntryStatusActions, PaymentSelect, SeedInput, SelectAllEntries } from "@/components/admin/entry-controls";
 import { PageShell } from "@/components/page";
+import { LiveSearch } from "@/components/admin/live-search";
 import { EntryStatusBadge } from "@/components/tournaments/entry-badges";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
@@ -83,7 +84,7 @@ export default async function EntriesPage({ params, searchParams }: PageProps<"/
         </div>
         <form className="flex gap-2" action={`/admin/tournaments/${id}/entries`}>
           <input type="hidden" name="status" value={filter} />
-          <input name="q" defaultValue={q} placeholder={tr("search")} aria-label={tr("search")} className="h-10 w-full max-w-sm rounded-lg border border-border bg-surface px-3 text-sm" />
+          <LiveSearch defaultValue={q} placeholder={tr("search")} />
           <button className={buttonVariants({ variant: "outline", size: "sm" })}>{tr("searchButton")}</button>
         </form>
 

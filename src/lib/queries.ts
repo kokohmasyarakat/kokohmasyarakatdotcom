@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, desc, eq, gte, inArray, isNotNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import { cache } from "react";
 import { createDb, type Db } from "@/db";
 import { registrations, results, series, sponsors, tournaments, users } from "@/db/schema";
@@ -70,7 +70,7 @@ export async function confirmedEntrants(tournamentId: string) {
     .select({ displayName: users.displayName, image: users.image, city: users.city })
     .from(registrations)
     .innerJoin(users, eq(users.id, registrations.userId))
-    .where(and(eq(registrations.tournamentId, tournamentId), eq(registrations.status, "confirmed")))
+    .where(and(eq(registrations.tournamentId, tournamentId), eq(registrations.status, "confirmed"), isNull(users.deletedAt)))
     .orderBy(asc(registrations.createdAt));
 }
 
@@ -136,7 +136,7 @@ export async function latestResultTournaments(limit = 3) {
 export async function podium(tournamentId: string) {
   const db = await getDb();
   return db
-    .select({ place: results.place, displayName: users.displayName, points: results.pointsAwarded })
+    .select({ place: results.place, displayName: users.displayName, points: results.pointsAwarded, deleted: sql<boolean>`${users.deletedAt} is not null` })
     .from(results)
     .innerJoin(users, eq(users.id, results.userId))
     .where(and(eq(results.tournamentId, tournamentId), sql`${results.place} <= 3`))
