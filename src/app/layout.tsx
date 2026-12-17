@@ -73,9 +73,11 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <footer className="border-t border-border bg-surface/60">
             <div className="mx-auto flex max-w-6xl items-center flex-wrap gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
               <span className="font-cond font-semibold uppercase">© {new Date().getFullYear()} Kokoh <span className="text-brand-hover">Masyarakat</span></span>
+              <Link href="/about" className="hover:underline">{t("about")}</Link>
               <Link href="/rules" className="hover:underline">{t("rules")}</Link>
               <Link href="/privacy" className="hover:underline">{t("privacy")}</Link>
               <Link href="/terms" className="hover:underline">{t("terms")}</Link>
+              <a href="mailto:kokoh.masyarakat@gmail.com" className="hover:underline">{t("contact")}</a>
             </div>
           </footer>
         </NextIntlClientProvider>

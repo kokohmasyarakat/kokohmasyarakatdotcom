@@ -29,7 +29,9 @@
   "footer": {
     "rules": "General rules",
     "privacy": "Privacy",
-    "terms": "Terms"
+    "terms": "Terms",
+    "contact": "Contact",
+    "about": "About"
   },
   "home": {
     "heroTitle": "Kokoh Masyarakat tournament series",
@@ -102,7 +104,8 @@
       "haveAccount": "Already have an account?",
       "login": "Log in",
       "doneTitle": "Check your email",
-      "doneBody": "We sent a confirmation link to {email}. You can browse now; confirm your email to join tournaments."
+      "doneBody": "We sent a confirmation link to {email}. You can browse now; confirm your email to join tournaments.",
+      "consent": "I am 18 or older, or my parent or guardian has agreed to this account. I accept the <terms>terms of use</terms> and <privacy>privacy policy</privacy>."
     },
     "verify": {
       "title": "Email confirmation",
@@ -138,7 +141,8 @@
       "captchaPending": "Wait for the security check to finish. If a \"Verify you are human\" box appears, tick it first, then press the button again.",
       "phone": "Enter a valid phone number, for example 0812 3456 7890.",
       "wrongPassword": "Your current password is wrong.",
-      "generic": "Something went wrong. Try again."
+      "generic": "Something went wrong. Try again.",
+      "agree": "Tick this box to create an account."
     }
   },
   "me": {
@@ -631,13 +635,13 @@
   },
   "pages": {
     "aboutTitle": "About",
-    "aboutBody": "Kokoh Masyarakat runs a series of tournaments. The organizer will add more about the community here.",
+    "aboutBody": "Kokoh Masyarakat is a community that runs a trading card game league, Liga Marvel Koko(H), in Indonesia. We organise tournaments at partner venues, publish the results and keep a league leaderboard.\n\nAnyone can see the schedule, results and standings. To play, create a free account and sign up for a tournament.\n\nKokoh Masyarakat is a community league. It is not affiliated with or endorsed by Marvel or any game publisher.\n\nContact: kokoh.masyarakat@gmail.com",
     "rulesTitle": "General rules",
-    "rulesBody": "General rules for every tournament in the series. Each tournament page lists its own format and rules. The organizer will add the full text here.",
+    "rulesBody": "These rules apply to every tournament. Each tournament page lists its own date, venue, format, entry fee and any extra rules. If they differ, the tournament page applies.\n\n1. Taking part\nYou need your own account with a confirmed email. One account per person. If you are under 18, you need permission from a parent or guardian.\n\n2. Registration\nSign up on the tournament page while registration is open. The organizer may need to approve your entry. When a tournament is full you may join the waitlist, and you move up automatically if a place opens. If you cannot come, withdraw before registration closes, or tell the organizer.\n\n3. Entry fees\nIf there is a fee, the tournament page shows the amount and how to pay.\n\n4. Scoring\nMatch score is 5 points per win, 2 per loss and 1 per no-show loss (WO). A bonus for final placement is added. The result is multiplied by the number of participants. Each series page says how many scores count and how ties are decided.\n\n5. Conduct\nPlay fairly and treat other players, staff and venues with respect. Cheating, abuse or harassment can lead to disqualification or a ban.\n\n6. Decisions\nThe organizer decides disputes. If you think a result is wrong, contact us at kokoh.masyarakat@gmail.com.",
     "privacyTitle": "Privacy policy",
-    "privacyBody": "Placeholder text. The organizer will replace it with the full privacy policy. We store your name, email, display name and optional phone and city to run tournaments. Your email and phone are never shown publicly.",
+    "privacyBody": "Last updated: 17 December 2026\n\nKokoh Masyarakat runs this website and decides how your data is used. Contact: kokoh.masyarakat@gmail.com\n\nWhat we store\nFull name, display name, email, password (stored only in hashed form), and, if you add them, phone number, city and profile photo. Also your tournament entries, payment status, notes about entries, results, and technical data such as IP address and browser type. The organizer can add a player who has no account, using a name and, optionally, an email.\n\nWhat is public\nDisplay name, city, profile photo, tournament entries and results. Your full name, email and phone number are not shown.\n\nWhy we use it\nTo run accounts and tournaments, send account, registration, reminder and result emails, keep the leaderboard, and protect the site against abuse.\n\nWho processes it\nCloudflare (hosting, database, files, security check and visit statistics) and Resend (email). They may process data outside Indonesia. We do not sell your data.\n\nHow long\nWhile your account exists. When you delete your account in Settings, your name, email, phone, city, photo and login are removed and you appear as \"Former player\". Past results stay. Some records of organizer changes and notes may still contain your details; ask us if you want them removed.\n\nYour rights\nYou can ask to see, copy, correct or delete your data, or withdraw your consent. Email kokoh.masyarakat@gmail.com.\n\nUnder 18\nPlayers under 18 need permission from a parent or guardian. A parent or guardian can ask us to remove a child's data.\n\nCookies\nWe use cookies needed to keep you logged in and remember your language. We use no advertising cookies.\n\nSecurity\nIf a data breach affects you, we will tell you as the law requires.",
     "termsTitle": "Terms of use",
-    "termsBody": "Placeholder text. The organizer will replace it with the full terms of use."
+    "termsBody": "Last updated: 17 December 2026\n\nBy creating an account or joining a tournament you agree to these terms, the general rules and the privacy policy.\n\nYour account\nGive correct details, keep your password safe and use one account per person. If you are under 18, a parent or guardian must agree first.\n\nDisplay names and photos\nDo not use offensive content or pretend to be someone else. We may change or remove it.\n\nTournaments\nDates, venues, formats and fees may change, and a tournament may be cancelled. We try to tell registered players by email. Venues have their own rules.\n\nResults\nThe organizer publishes results and may correct mistakes, which can change the leaderboard.\n\nSuspension\nWe may suspend or ban accounts that cheat, abuse others or break these terms.\n\nNo affiliation\nThis is a community league, not affiliated with or endorsed by Marvel or any game publisher.\n\nContact: kokoh.masyarakat@gmail.com"
   },
   "errors": {
     "notFoundTitle": "Page not found",
@@ -870,7 +874,7 @@
     "items": {
       "join": {
         "q": "How do I enter a Kokoh Masyarakat tournament?",
-        "a": "Create a free account and verify your email. Open the tournament page while registration is open and press Register. If the organizer approves each entry, your entry stays pending until it is approved."
+        "a": "Create a free account and verify your email. Open the tournament page while registration is open and press Join tournament. If the organizer approves each entry, your entry stays pending until it is approved."
       },
       "full": {
         "q": "What happens when a tournament is full?",
@@ -878,7 +882,7 @@
       },
       "points": {
         "q": "How are leaderboard points counted?",
-        "a": "Each tournament's score is your match score (5 points per win, 2 per loss, 1 per no-show loss) plus a bonus for your final placement, multiplied by the number of participants. In a series, only your best X tournament scores count. Each series page has the details."
+        "a": "Each tournament's score is your match score (5 points per win, 2 per loss, 1 per no-show loss) plus a bonus for your final placement, multiplied by the number of participants. Each series page says how many of your tournament scores count."
       },
       "results": {
         "q": "When are results and the leaderboard updated?",

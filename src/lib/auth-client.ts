@@ -20,6 +20,8 @@ export function authErrorKey(error: { code?: string; status?: number } | null | 
       return "emailTaken";
     case "DISPLAY_NAME_TAKEN":
       return "displayNameTaken";
+    case "CONSENT_REQUIRED":
+      return "agree";
     case "INVALID_DISPLAY_NAME":
       return "displayName";
     case "BANNED_USER":

@@ -21,7 +21,8 @@ describe("forms", () => {
   it("requires 8+ character passwords on sign up", () => {
     const base = { name: "Budi Santoso", displayName: "budi", email: "budi@example.com" };
     expect(registerSchema.safeParse({ ...base, password: "short" }).success).toBe(false);
-    expect(registerSchema.safeParse({ ...base, password: "long enough" }).success).toBe(true);
+    expect(registerSchema.safeParse({ ...base, password: "long enough", agree: true }).success).toBe(true);
+    expect(registerSchema.safeParse({ ...base, password: "long enough", agree: false }).success).toBe(false);
   });
   it("checks the password confirmation", () => {
     expect(resetPasswordSchema.safeParse({ password: "password123", confirm: "password124" }).success).toBe(false);
