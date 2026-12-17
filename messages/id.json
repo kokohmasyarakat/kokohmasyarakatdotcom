@@ -33,6 +33,7 @@
     "about": "Tentang",
     "faq": "Tanya jawab",
     "news": "Berita",
+    "contact": "Kontak",
     "cookies": "Pengaturan cookie"
   },
   "home": {
@@ -92,7 +93,8 @@
       "haveAccount": "Sudah punya akun?",
       "login": "Masuk",
       "doneTitle": "Cek email kamu",
-      "doneBody": "Kami mengirim tautan konfirmasi ke {email}. Kamu sudah bisa melihat-lihat; konfirmasi email untuk ikut turnamen."
+      "doneBody": "Kami mengirim tautan konfirmasi ke {email}. Kamu sudah bisa melihat-lihat; konfirmasi email untuk ikut turnamen.",
+      "consent": "Saya berusia 18 tahun atau lebih, atau orang tua/wali saya menyetujui akun ini. Saya menerima <terms>ketentuan penggunaan</terms> dan <privacy>kebijakan privasi</privacy>."
     },
     "verify": {
       "title": "Konfirmasi email",
@@ -128,7 +130,8 @@
       "captchaPending": "Tunggu pemeriksaan keamanan selesai. Jika muncul kotak \"Verifikasi bahwa Anda adalah manusia\", centang dulu, lalu tekan tombol lagi.",
       "phone": "Masukkan nomor telepon yang valid, misalnya 0812 3456 7890.",
       "wrongPassword": "Kata sandi saat ini salah.",
-      "generic": "Terjadi kesalahan. Coba lagi."
+      "generic": "Terjadi kesalahan. Coba lagi.",
+      "agree": "Centang kotak ini untuk membuat akun."
     }
   },
   "me": {
@@ -925,13 +928,13 @@
   },
   "pages": {
     "aboutTitle": "Tentang",
-    "aboutBody": "Kokoh Masyarakat menyelenggarakan seri turnamen. Penyelenggara akan menambahkan cerita tentang komunitas di sini.",
+    "aboutBody": "Kokoh Masyarakat adalah komunitas yang menyelenggarakan liga trading card game, Liga Marvel Koko(H), di Indonesia. Kami mengadakan turnamen di tempat mitra, memublikasikan hasilnya, dan mengelola klasemen liga.\n\nSiapa pun bisa melihat jadwal, hasil, dan klasemen. Untuk bermain, buat akun gratis lalu daftar turnamen.\n\nKokoh Masyarakat adalah liga komunitas. Kami tidak berafiliasi dengan dan tidak didukung oleh Marvel atau penerbit game mana pun.\n\nKontak: kokoh.masyarakat@gmail.com",
     "rulesTitle": "Peraturan umum",
-    "rulesBody": "Peraturan umum untuk setiap turnamen dalam seri. Setiap halaman turnamen mencantumkan format dan peraturannya sendiri. Penyelenggara akan menambahkan teks lengkapnya di sini.",
+    "rulesBody": "Peraturan ini berlaku untuk setiap turnamen. Halaman setiap turnamen mencantumkan tanggal, tempat, format, biaya, dan peraturan tambahannya. Jika berbeda, yang berlaku adalah halaman turnamen.\n\n1. Peserta\nKamu perlu akun sendiri dengan email yang sudah dikonfirmasi. Satu akun per orang. Jika berusia di bawah 18 tahun, kamu perlu izin orang tua atau wali.\n\n2. Pendaftaran\nDaftar di halaman turnamen saat pendaftaran dibuka. Penyelenggara mungkin perlu menyetujui pendaftaranmu. Jika turnamen penuh, kamu bisa masuk daftar tunggu dan otomatis naik saat ada tempat. Jika tidak bisa hadir, batalkan sebelum pendaftaran ditutup atau beri tahu penyelenggara.\n\n3. Biaya pendaftaran\nJika berbayar, halaman turnamen menampilkan jumlah dan cara bayarnya.\n\n4. Poin\nSkor pertandingan adalah 5 poin per menang, 2 per kalah, dan 1 per kalah WO. Ditambah bonus posisi akhir, lalu dikali jumlah peserta. Halaman setiap seri menjelaskan berapa skor yang dihitung dan penentuan jika seri.\n\n5. Perilaku\nBermainlah dengan jujur dan hormati pemain lain, panitia, serta tempat acara. Curang, kasar, atau melecehkan bisa berakibat diskualifikasi atau pemblokiran.\n\n6. Keputusan\nPenyelenggara memutuskan sengketa. Jika menurutmu ada hasil yang salah, hubungi kami di kokoh.masyarakat@gmail.com.",
     "privacyTitle": "Kebijakan privasi",
-    "privacyBody": "Teks sementara. Penyelenggara akan menggantinya dengan kebijakan privasi lengkap. Kami menyimpan nama, email, nama tampilan, serta telepon dan kota (opsional) untuk menjalankan turnamen. Email dan telepon kamu tidak pernah ditampilkan untuk umum.",
+    "privacyBody": "Terakhir diperbarui: 17 Desember 2026\n\nKokoh Masyarakat mengelola situs ini dan menentukan penggunaan datamu. Kontak: kokoh.masyarakat@gmail.com\n\nData yang kami simpan\nNama lengkap, nama tampilan, email, kata sandi (hanya dalam bentuk hash), serta nomor telepon, kota, dan foto profil jika kamu mengisinya. Juga pendaftaran turnamen, status pembayaran, catatan pendaftaran, hasil, dan data teknis seperti alamat IP dan jenis peramban. Penyelenggara dapat menambahkan pemain tanpa akun, memakai nama dan, jika ada, email.\n\nYang tampil untuk umum\nNama tampilan, kota, foto profil, pendaftaran turnamen, dan hasil. Nama lengkap, email, dan nomor telepon tidak ditampilkan.\n\nTujuan\nMenjalankan akun dan turnamen, mengirim email akun, pendaftaran, pengingat, dan hasil, mengelola klasemen, serta melindungi situs dari penyalahgunaan.\n\nPihak yang memproses\nCloudflare (hosting, basis data, berkas, pemeriksaan keamanan, dan statistik kunjungan) dan Resend (email). Mereka dapat memproses data di luar Indonesia. Kami tidak menjual datamu.\n\nLama penyimpanan\nSelama akunmu ada. Jika kamu menghapus akun di Pengaturan, nama, email, telepon, kota, foto, dan login dihapus dan kamu tampil sebagai \"Former player\". Hasil yang lalu tetap ada. Sebagian catatan perubahan oleh penyelenggara mungkin masih memuat datamu; hubungi kami jika ingin dihapus.\n\nHakmu\nKamu bisa meminta akses, salinan, perbaikan, atau penghapusan data, serta menarik persetujuan. Kirim email ke kokoh.masyarakat@gmail.com.\n\nDi bawah 18 tahun\nPemain di bawah 18 tahun perlu izin orang tua atau wali. Orang tua atau wali bisa meminta kami menghapus data anak.\n\nCookie\nKami memakai cookie yang diperlukan agar kamu tetap masuk dan untuk mengingat bahasa. Kami tidak memakai cookie iklan.\n\nKeamanan\nJika terjadi kebocoran data yang menyangkut kamu, kami akan memberi tahu sesuai ketentuan hukum.",
     "termsTitle": "Ketentuan penggunaan",
-    "termsBody": "Teks sementara. Penyelenggara akan menggantinya dengan ketentuan penggunaan lengkap."
+    "termsBody": "Terakhir diperbarui: 17 Desember 2026\n\nDengan membuat akun atau mengikuti turnamen, kamu menyetujui ketentuan ini, peraturan umum, dan kebijakan privasi.\n\nAkunmu\nIsi data dengan benar, jaga kata sandimu, dan gunakan satu akun per orang. Jika di bawah 18 tahun, orang tua atau wali harus setuju lebih dulu.\n\nNama tampilan dan foto\nJangan memakai konten yang menyinggung atau menyamar sebagai orang lain. Kami dapat mengubah atau menghapusnya.\n\nTurnamen\nTanggal, tempat, format, dan biaya dapat berubah, dan turnamen dapat dibatalkan. Kami berusaha memberi tahu peserta terdaftar lewat email. Tempat acara punya peraturannya sendiri.\n\nHasil\nPenyelenggara memublikasikan hasil dan dapat memperbaiki kesalahan, yang bisa mengubah klasemen.\n\nPenangguhan\nKami dapat menangguhkan atau memblokir akun yang curang, mengganggu orang lain, atau melanggar ketentuan ini.\n\nTanpa afiliasi\nIni liga komunitas, tidak berafiliasi dengan dan tidak didukung oleh Marvel atau penerbit game mana pun.\n\nKontak: kokoh.masyarakat@gmail.com"
   },
   "errors": {
     "notFoundTitle": "Halaman tidak ditemukan",
@@ -1164,7 +1167,7 @@
     "items": {
       "join": {
         "q": "Bagaimana cara ikut turnamen Kokoh Masyarakat?",
-        "a": "Buat akun gratis dan verifikasi email kamu. Buka halaman turnamen saat pendaftaran dibuka, lalu tekan Daftar. Kalau penyelenggara menyetujui setiap pendaftaran, statusmu menunggu sampai disetujui."
+        "a": "Buat akun gratis dan verifikasi email kamu. Buka halaman turnamen saat pendaftaran dibuka, lalu tekan Ikut turnamen. Kalau penyelenggara menyetujui setiap pendaftaran, statusmu menunggu sampai disetujui."
       },
       "full": {
         "q": "Apa yang terjadi kalau turnamen sudah penuh?",
@@ -1172,7 +1175,7 @@
       },
       "points": {
         "q": "Bagaimana poin klasemen dihitung?",
-        "a": "Skor setiap turnamen adalah skor pertandinganmu (5 poin per menang, 2 per kalah, 1 per kalah WO) ditambah bonus posisi akhir, lalu dikali jumlah peserta. Di sebuah seri, hanya X skor turnamen terbaikmu yang dihitung. Detailnya ada di halaman setiap seri."
+        "a": "Skor setiap turnamen adalah skor pertandinganmu (5 poin per menang, 2 per kalah, 1 per kalah WO) ditambah bonus posisi akhir, lalu dikali jumlah peserta. Halaman setiap seri menjelaskan berapa skor turnamenmu yang dihitung."
       },
       "results": {
         "q": "Kapan hasil dan klasemen diperbarui?",

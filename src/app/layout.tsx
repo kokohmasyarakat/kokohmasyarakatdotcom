@@ -58,6 +58,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Link href="/rules" className="hover:underline">{t("rules")}</Link>
               <Link href="/privacy" className="hover:underline">{t("privacy")}</Link>
               <Link href="/terms" className="hover:underline">{t("terms")}</Link>
+              <a href="mailto:kokoh.masyarakat@gmail.com" className="hover:underline">{t("contact")}</a>
               <ConsentSettingsLink label={t("cookies")} />
             </div>
           </footer>

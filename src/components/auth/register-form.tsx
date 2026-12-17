@@ -72,6 +72,18 @@ export function RegisterForm({ siteKey, google }: { siteKey: string; google: boo
         <Field label={t("password")} hint={t("passwordHint")} error={fieldError("password", formState.errors.password)}>
           <Input type="password" autoComplete="new-password" {...register("password")} />
         </Field>
+        <div className="space-y-1">
+          <label className="flex gap-2 text-sm">
+            <input type="checkbox" className="mt-1 size-4 shrink-0" aria-invalid={Boolean(formState.errors.agree)} {...register("agree")} />
+            <span>
+              {t.rich("register.consent", {
+                terms: (c) => <Link href="/terms" target="_blank" className="font-semibold text-brand hover:underline">{c}</Link>,
+                privacy: (c) => <Link href="/privacy" target="_blank" className="font-semibold text-brand hover:underline">{c}</Link>,
+              })}
+            </span>
+          </label>
+          {formState.errors.agree && <p role="alert" className="text-sm text-danger">{t("errors.agree")}</p>}
+        </div>
         <Turnstile key={captchaKey} siteKey={siteKey} onToken={setToken} language={locale} />
         <Button type="submit" size="full" disabled={formState.isSubmitting}>{t("register.submit")}</Button>
       </form>
