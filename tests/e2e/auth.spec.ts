@@ -26,6 +26,7 @@ test("a visitor signs up, confirms their email and logs back in", async ({ page 
   await page.getByLabel(/Nama tampilan|Display name/).fill(`e2e_${id}`);
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(/^(Kata sandi|Password)$/).fill(password);
+  await page.getByRole("checkbox").check();
   await waitForCaptcha(page);
   await page.getByRole("button", { name: /^(Daftar|Sign up)$/ }).last().click();
   await expect(page.getByRole("heading", { name: /Cek email kamu|Check your email/ })).toBeVisible();
@@ -60,6 +61,7 @@ test("a duplicate display name is refused", async ({ page }) => {
   await page.getByLabel(/Nama tampilan|Display name/).fill("ORGANIZER");
   await page.getByLabel("Email").fill(`dup-${unique()}@example.com`);
   await page.getByLabel(/^(Kata sandi|Password)$/).fill("password123");
+  await page.getByRole("checkbox").check();
   await waitForCaptcha(page);
   await page.getByRole("button", { name: /^(Daftar|Sign up)$/ }).last().click();
   await expect(page.getByText(/That display name is taken|Nama tampilan itu sudah dipakai/)).toBeVisible();

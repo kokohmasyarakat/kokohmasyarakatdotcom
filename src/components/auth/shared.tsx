@@ -10,6 +10,7 @@ const FIELD_ERROR_KEY: Record<string, string> = {
   newPassword: "password",
   displayName: "displayName",
   name: "required",
+  agree: "agree",
   confirm: "mismatch",
   phone: "phone",
   currentPassword: "required",
