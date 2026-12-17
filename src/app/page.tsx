@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Avatar } from "@/components/players/player-link";
-import { CountUp, Countdown, Tilt } from "@/components/arena/motion";
+import { CountUp, Countdown, FlipCard, Tilt } from "@/components/arena/motion";
 import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import { SpotsText, TournamentCard } from "@/components/tournaments/tournament-card";
 import { StatusBadge } from "@/components/tournaments/status-badge";
@@ -209,7 +209,9 @@ export default async function HomePage() {
             {latest.map((l, i) => {
               const byPlace = [2, 1, 3].map((place) => ({ place, people: (podiums[i] ?? []).filter((p) => p.place === place) })).filter((b) => b.people.length > 0);
               return (
-                <Card key={l.id} className="group relative flex flex-col gap-4 overflow-hidden transition hover:-translate-y-1 hover:border-brand-hover/60">
+                <FlipCard key={l.id} showLabel={t("details")} hideLabel={t("backToPodium")}
+                  front={
+                <Card className="group relative flex h-full flex-col gap-4 overflow-hidden transition hover:-translate-y-1 hover:border-brand-hover/60">
                   <div>
                     <p className="font-cond text-xs font-semibold uppercase tracking-wider text-muted-foreground">{[formatDate(l.startsAt, locale), l.format].filter(Boolean).join(" · ")}</p>
                     <h3 className="mt-1 font-cond text-2xl font-bold uppercase leading-tight">
@@ -228,6 +230,18 @@ export default async function HomePage() {
                   </ol>
                   <span className="mt-auto font-cond text-sm font-bold uppercase tracking-wider text-brand-hover group-hover:underline">{t("viewResults")} →</span>
                 </Card>
+                  }
+                  back={<Card className="flex h-full flex-col gap-3">
+                      <h3 className="font-cond text-2xl font-bold uppercase leading-tight">{l.name}</h3>
+                      <dl className="grid grid-cols-2 gap-3 text-sm">
+                        <div><dt className="font-cond text-xs uppercase tracking-wider text-muted-foreground">{tt("when")}</dt><dd>{formatDate(l.startsAt, locale)}</dd></div>
+                        <div><dt className="font-cond text-xs uppercase tracking-wider text-muted-foreground">{t("players")}</dt><dd className="font-display text-2xl">{l.confirmed}</dd></div>
+                        <div><dt className="font-cond text-xs uppercase tracking-wider text-muted-foreground">{tt("where")}</dt><dd>{l.isOnline ? tt("online") : (l.venueName ?? tt("venueTba"))}</dd></div>
+                        {l.format && <div><dt className="font-cond text-xs uppercase tracking-wider text-muted-foreground">{tt("format")}</dt><dd>{l.format}</dd></div>}
+                      </dl>
+                      <Link href={`/tournaments/${l.slug}`} className="mt-auto font-cond text-sm font-bold uppercase tracking-wider text-brand-hover hover:underline">{t("viewResults")} →</Link>
+                    </Card>}
+                />
               );
             })}
           </div>

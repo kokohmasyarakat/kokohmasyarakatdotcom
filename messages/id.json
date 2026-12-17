@@ -68,7 +68,10 @@
     "leader": "{name} memimpin dengan {points} poin",
     "resultLine": "{tournament}: {name} juara",
     "openLine": "Pendaftaran dibuka: {tournament}",
-    "stageTitle": "3 besar liga"
+    "stageTitle": "3 besar liga",
+    "details": "Detail",
+    "backToPodium": "Kembali ke podium",
+    "players": "Pemain"
   },
   "verifyBanner": {
     "text": "Konfirmasi email kamu untuk bisa ikut turnamen. Tautan sudah kami kirim ke {email}.",

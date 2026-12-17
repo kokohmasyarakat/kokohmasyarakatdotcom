@@ -71,3 +71,19 @@ export function Tilt({ children, className, max = 10 }: { children: ReactNode; c
   }, [max]);
   return <div ref={ref} className={className}>{children}</div>;
 }
+
+/** Card with a front and back; a real button flips it, so it works by tap, click and keyboard. */
+export function FlipCard({ front, back, showLabel, hideLabel, className }: { front: ReactNode; back: ReactNode; showLabel: string; hideLabel: string; className?: string }) {
+  const [flipped, setFlipped] = useState(false);
+  return (
+    <div className={`[perspective:1200px] ${className ?? ""}`}>
+      <div className={`relative grid h-full transition-transform duration-500 [transform-style:preserve-3d] ${flipped ? "[transform:rotateY(180deg)]" : ""}`}>
+        <div className="[grid-area:1/1] [backface-visibility:hidden]" inert={flipped}>{front}</div>
+        <div className="[grid-area:1/1] [backface-visibility:hidden] [transform:rotateY(180deg)]" inert={!flipped}>{back}</div>
+      </div>
+      <button type="button" aria-expanded={flipped} onClick={() => setFlipped((f) => !f)} className="relative z-10 mt-2 font-cond text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-foreground">
+        ⟲ {flipped ? hideLabel : showLabel}
+      </button>
+    </div>
+  );
+}

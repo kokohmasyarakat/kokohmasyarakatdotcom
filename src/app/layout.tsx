@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Anton, Barlow_Condensed, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { ViewTransition, type ReactNode } from "react";
 import { SiteHeader } from "@/components/site-header";
 import { VerifyBanner } from "@/components/verify-banner";
@@ -11,9 +11,27 @@ import { SITE_ALT_LOCALE, SITE_LOCALE, SITE_NAME } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import "./globals.css";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton", display: "swap" });
-const barlow = Barlow_Condensed({ weight: ["500", "600", "700"], subsets: ["latin"], variable: "--font-barlow", display: "swap" });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+// Self-hosted (Latin subset, SIL Open Font License) so builds never need to reach Google Fonts.
+const anton = localFont({ src: "./fonts/anton-400.woff2", weight: "400", variable: "--font-anton", display: "swap" });
+const barlow = localFont({
+  src: [
+    { path: "./fonts/barlow-condensed-500.woff2", weight: "500" },
+    { path: "./fonts/barlow-condensed-600.woff2", weight: "600" },
+    { path: "./fonts/barlow-condensed-700.woff2", weight: "700" },
+  ],
+  variable: "--font-barlow",
+  display: "swap",
+});
+const inter = localFont({
+  src: [
+    { path: "./fonts/inter-400.woff2", weight: "400" },
+    { path: "./fonts/inter-500.woff2", weight: "500" },
+    { path: "./fonts/inter-600.woff2", weight: "600" },
+    { path: "./fonts/inter-700.woff2", weight: "700" },
+  ],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");

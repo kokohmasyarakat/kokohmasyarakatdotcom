@@ -68,7 +68,10 @@
     "leader": "{name} leads with {points} pts",
     "resultLine": "{tournament}: {name} wins",
     "openLine": "Registration open: {tournament}",
-    "stageTitle": "Top 3 of the league"
+    "stageTitle": "Top 3 of the league",
+    "details": "Details",
+    "backToPodium": "Back to podium",
+    "players": "Players"
   },
   "verifyBanner": {
     "text": "Confirm your email to join tournaments. We sent a link to {email}.",
