@@ -4,6 +4,7 @@ import { cache } from "react";
 import { contentPages } from "@/db/schema";
 import { getDb } from "@/lib/queries";
 import { getSession } from "@/lib/session";
+import { isAdmin } from "@/lib/master-admin";
 
 /**
  * The page for a public route: the published one, or for an admin a draft (shown with a notice),
@@ -15,7 +16,7 @@ export const getContentPage = cache(async (slug: string, kind?: "page" | "post")
     if (!row || (kind && row.kind !== kind)) return null;
     if (row.status === "published") return { page: row, draft: false };
     const session = await getSession();
-    return session?.user.role === "admin" ? { page: row, draft: true } : null;
+    return isAdmin(session?.user) ? { page: row, draft: true } : null;
   } catch (e) {
     console.warn("[content] page unavailable", e);
     return null;

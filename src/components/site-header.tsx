@@ -5,6 +5,7 @@ import { LocaleSwitch } from "@/components/locale-switch";
 import { LogoutButton } from "@/components/logout-button";
 import { buttonVariants } from "@/components/ui/button";
 import { getSession } from "@/lib/session";
+import { isAdmin } from "@/lib/master-admin";
 
 export async function SiteHeader() {
   const t = await getTranslations("nav");
@@ -45,7 +46,7 @@ export async function SiteHeader() {
               <Link href="/me" className="block px-4 py-2 text-sm hover:bg-muted">{t("profile")}</Link>
               <Link href="/me/tournaments" className="block px-4 py-2 text-sm hover:bg-muted">{t("myTournaments")}</Link>
               <Link href="/me/settings" className="block px-4 py-2 text-sm hover:bg-muted">{t("settings")}</Link>
-              {user.role === "admin" && (
+              {isAdmin(user) && (
                 <Link href="/admin" className="block px-4 py-2 text-sm font-semibold hover:bg-muted">{t("admin")}</Link>
               )}
               <LogoutButton label={t("logout")} />

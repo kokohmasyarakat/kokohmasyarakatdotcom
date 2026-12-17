@@ -20,6 +20,7 @@ import { pageMetadata, plainText } from "@/lib/seo";
 import type { tournaments } from "@/db/schema";
 import { placementFromPlace, resultBonus, storedBonus } from "@/lib/leaderboard";
 import { cn } from "@/lib/utils";
+import { isAdmin } from "@/lib/master-admin";
 
 type Tournament = typeof tournaments.$inferSelect;
 
@@ -27,7 +28,7 @@ type Tournament = typeof tournaments.$inferSelect;
 const load = cache(async (slug: string) => {
   const row = await getTournamentBySlug(slug);
   if (!row) return null;
-  if (!isPublicStatus(row.t.status) && (await getSession())?.user.role !== "admin") return null;
+  if (!isPublicStatus(row.t.status) && !isAdmin((await getSession())?.user)) return null;
   return row;
 });
 

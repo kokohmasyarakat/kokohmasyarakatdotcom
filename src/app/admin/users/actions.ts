@@ -12,6 +12,7 @@ import { saveProfile } from "@/lib/profile";
 import { emailSchema } from "@/lib/validation";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
+import { isMasterEmail } from "@/lib/master-admin";
 
 export type UserActionResult = { ok: true } | { ok: false; error: "self" | "invalid" };
 
@@ -28,9 +29,11 @@ export async function userAction(userId: string, raw: unknown): Promise<UserActi
   if (!parsed.success) return { ok: false, error: "invalid" };
   if (userId === me.id) return { ok: false, error: "self" };
   const db = await getDb();
-  const before = await db.select({ role: users.role, banned: users.banned, banReason: users.banReason, deletedAt: users.deletedAt }).from(users).where(eq(users.id, userId)).get();
+  const before = await db.select({ email: users.email, role: users.role, banned: users.banned, banReason: users.banReason, deletedAt: users.deletedAt }).from(users).where(eq(users.id, userId)).get();
   if (!before || before.deletedAt) return { ok: false, error: "invalid" };
   const a = parsed.data;
+  // Only the master emails can hold the admin role (see master-admin.ts).
+  if (a.op === "role" && a.role === "admin" && !isMasterEmail(before.email)) return { ok: false, error: "invalid" };
   const set =
     a.op === "ban" ? { banned: true, banReason: a.reason || null }
     : a.op === "unban" ? { banned: false, banReason: null }

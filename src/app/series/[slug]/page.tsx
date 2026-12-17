@@ -14,11 +14,12 @@ import { pageMetadata, plainText } from "@/lib/seo";
 import { getSession } from "@/lib/session";
 import { activeTiebreakers } from "@/lib/leaderboard";
 import { getLeaderboard } from "@/lib/standings";
+import { isAdmin } from "@/lib/master-admin";
 
 const load = cache(async (slug: string) => {
   const row = await getSeriesBySlug(slug);
   if (!row) return null;
-  if (row.status === "draft" && (await getSession())?.user.role !== "admin") return null;
+  if (row.status === "draft" && !isAdmin((await getSession())?.user)) return null;
   return row;
 });
 

@@ -100,6 +100,9 @@ export function createAuth(env: AuthEnv) {
     hooks: {
       before: createAuthMiddleware(async (ctx) => {
         // Profile edits go through saveProfile, which validates them; this endpoint would skip that.
+        // The admin plugin's own endpoints (set role, ban, impersonate, list users) are unused: the admin
+        // screens write through requireAdmin, which also checks the master emails. Closed so they can't get around it.
+        if (ctx.path.startsWith("/admin/")) throw new APIError("FORBIDDEN", { message: "ADMIN_API_CLOSED", code: "ADMIN_API_CLOSED" });
         if (ctx.path === "/update-user") throw new APIError("FORBIDDEN", { message: "USE_PROFILE_PAGE", code: "USE_PROFILE_PAGE" });
         if (ctx.path !== "/sign-up/email") return;
         if (ctx.body?.agree !== true) throw new APIError("BAD_REQUEST", { message: "CONSENT_REQUIRED", code: "CONSENT_REQUIRED" });

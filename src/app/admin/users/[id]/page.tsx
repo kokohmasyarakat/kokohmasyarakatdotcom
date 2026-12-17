@@ -18,6 +18,7 @@ import { latestConsent } from "@/lib/analytics/store";
 import { getEnv } from "@/lib/env";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
+import { isMasterEmail } from "@/lib/master-admin";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false } };
 
@@ -69,7 +70,7 @@ export default async function UserPage({ params }: PageProps<"/admin/users/[id]"
         </Card>
         <Card className="space-y-3">
           <CardTitle>{t("actions")}</CardTitle>
-          {u.deletedAt ? <p className="text-sm text-muted-foreground">{t("deletedNoActions")}</p> : <UserControls userId={u.id} role={u.role} banned={u.banned} self={u.id === me.id} />}
+          {u.deletedAt ? <p className="text-sm text-muted-foreground">{t("deletedNoActions")}</p> : <UserControls userId={u.id} role={u.role} banned={u.banned} self={u.id === me.id} canBeAdmin={isMasterEmail(u.email)} />}
         </Card>
       </div>
       {invitable && (

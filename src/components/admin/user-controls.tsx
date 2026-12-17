@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { FormMessage } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
-export function UserControls({ userId, role, banned, self }: { userId: string; role: "player" | "admin"; banned: boolean; self: boolean }) {
+export function UserControls({ userId, role, banned, self, canBeAdmin }: { userId: string; role: "player" | "admin"; banned: boolean; self: boolean; canBeAdmin: boolean }) {
   const t = useTranslations("admin.users");
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -28,9 +28,11 @@ export function UserControls({ userId, role, banned, self }: { userId: string; r
     <div className="space-y-3">
       {error && <FormMessage kind="error">{error}</FormMessage>}
       <div className="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "role", role: role === "admin" ? "player" : "admin" })}>
-          {role === "admin" ? t("demote") : t("promote")}
-        </Button>
+        {(role === "admin" || canBeAdmin) && (
+          <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "role", role: role === "admin" ? "player" : "admin" })}>
+            {role === "admin" ? t("demote") : t("promote")}
+          </Button>
+        )}
         {banned ? (
           <Button type="button" variant="outline" size="sm" disabled={pending} onClick={() => run({ op: "unban" })}>{t("unban")}</Button>
         ) : (
