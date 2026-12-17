@@ -6,12 +6,16 @@ import { deliverEmail, type EmailMessage } from "./src/lib/email/send";
 import { cleanupAnalytics } from "./src/lib/analytics/store";
 import { sendDueReminders } from "./src/lib/reminders";
 import { langFromUrl, withLocaleCookie } from "./src/lib/lang-param";
+import { safeDecode } from "./src/lib/utils";
 
 type Env = CloudflareEnv & { RESEND_API_KEY?: string };
 
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext) {
-    const lang = langFromUrl(new URL(request.url));
+    const url = new URL(request.url);
+    // A broken %-escape (/players/abc%2) makes the Next.js server throw a 500 before any page runs.
+    if (safeDecode(url.pathname) === null) return new Response("Bad request", { status: 400 });
+    const lang = langFromUrl(url);
     if (!lang) return nextHandler.fetch(request, env, ctx);
     // `?lang=` URLs (hreflang): render in that language and remember it for the next pages.
     const res = await nextHandler.fetch(withLocaleCookie(request, lang), env, ctx);
