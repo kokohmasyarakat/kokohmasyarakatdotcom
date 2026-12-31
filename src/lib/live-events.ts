@@ -16,6 +16,7 @@ import type { Db } from "@/db";
 import { liveEvents, liveMatches, livePlayers, liveRounds, MAX_SWISS_ROUNDS, registrations, results, type RoundStage, tournaments } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
 import { computeStandings, isValidResult, type BestOf, type Match, type MatchResult, missedRounds, pairRound, sideWins } from "@/lib/tournament/swiss";
+import { resultKey } from "@/lib/tournament/result-options";
 import { firstCutRound, nextCutRound, type TopCut } from "@/lib/tournament/top-cut";
 
 export type LiveEventRow = typeof liveEvents.$inferSelect;
@@ -58,6 +59,12 @@ export async function loadLiveEvent(db: Db, tournamentId: string): Promise<LiveS
     db.select().from(liveMatches).where(eq(liveMatches.tournamentId, tournamentId)).orderBy(asc(liveMatches.round), asc(liveMatches.tableNo)),
   ]);
   return events[0] ? { event: events[0], players, rounds, matches } : null;
+}
+
+/** The event with only what players may see: the published rounds. */
+export function publishedState(s: LiveState): LiveState {
+  const rounds = s.rounds.filter((r) => r.status === "published");
+  return { ...s, rounds, matches: s.matches.filter((m) => rounds.some((r) => r.stage === m.stage && r.round === m.round)) };
 }
 
 /** The event as the rules engine takes it. */
@@ -290,11 +297,6 @@ export const setRoundTimer = (db: Db, a: RoundTarget & { endsAt: Date | null }) 
     return { action: "round.timer", before: { stage: a.stage, round: a.round, endsAt: r.endsAt }, after: { endsAt: a.endsAt }, statements: [db.update(liveRounds).set({ endsAt: a.endsAt }).where(ofRound(a).round)] };
   });
 
-const sameResult = (x: MatchResult | null, y: MatchResult | null) => {
-  const key = (r: MatchResult | null) => (r ? [r.kind, "winner" in r ? r.winner : "", "games" in r ? r.games.join("-") : ""].join() : "");
-  return key(x) === key(y);
-};
-
 /**
  * Enters, corrects or (with null) clears a result. `seen` is the result the TO had on screen, so two
  * TOs cannot silently overwrite each other. Rounds already paired are not paired again.
@@ -313,7 +315,7 @@ export const enterLiveResult = (db: Db, a: Target & { matchId: string; seen: Mat
     if (a.result && !isValidResult({ b: m.playerB }, a.result, s.event.bestOf)) return "invalid";
     // Someone has to advance in the top cut.
     if (a.result && m.stage === "top_cut" && !sideWins(a.result, "a") && !sideWins(a.result, "b")) return "invalid";
-    if (!sameResult(m.result, a.seen)) return "changed";
+    if (resultKey(m.result) !== resultKey(a.seen)) return "changed";
     const match = { stage: m.stage, round: m.round, table: m.tableNo, players: [m.playerA, m.playerB] };
     return {
       action: "result.entered",

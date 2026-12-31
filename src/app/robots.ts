@@ -3,7 +3,7 @@ import { getEnv } from "@/lib/env";
 
 export const dynamic = "force-dynamic";
 
-const PRIVATE = ["/admin", "/me", "/api"];
+const PRIVATE = ["/admin", "/organizer", "/me", "/api"];
 
 /**
  * Search engines and AI answer engines (ChatGPT search, Perplexity, Claude, Google AI, Apple) may

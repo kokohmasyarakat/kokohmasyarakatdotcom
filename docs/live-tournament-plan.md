@@ -231,6 +231,17 @@ event should be run on it before stage 5 and a rehearsal are done.
 - **Risk:** medium. This is the largest stage and opens a new permission. A TO must not see players'
   emails or phone numbers, which the existing entries page shows.
 
+**As built:** `/organizer/[id]`, for master admins and the TOs named on the tournament's admin page. A TO
+also finds it under "My tournaments". Choices made on the way:
+
+- A TO sees display names only: no real names, emails or phone numbers.
+- An admin closes registration; only then can the TO start the event. The event is open to changes only
+  while the tournament is in progress, so cancelling or completing it also closes the TO page.
+- Best of 1 or 3 is fixed at the start, so the form has no default. Rounds and top cut can change during Swiss.
+- A TO can add any account by display name, or a walk-in without an email. They count as checked in.
+- The page shows other people's changes after a reload or an own change; it does not refresh by itself.
+- Until stage 5 the final results are entered by hand on the existing results page.
+
 ### Stage 4: public pages
 
 - **Changes:** the live page with pairings, name search, standings, bracket, match history and automatic
@@ -332,6 +343,8 @@ All settled. "Accepted" means the recommendation was approved as written on 29 D
 
 ## 8. Not checked
 
+- Stage 3: the browser test (`tests/e2e/organizer.spec.ts`) runs in CI; it could not start Chrome in the
+  sandbox. The same event was run by hand on a phone-sized screen on a local copy.
 - Stage 2: the migration ran on local databases only, not yet on the preview or live database.
 - The locking test used a local copy of D1, not Cloudflare's servers.
 - Whether the preview site works was judged from its settings only.
