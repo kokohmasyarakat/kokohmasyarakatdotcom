@@ -168,10 +168,10 @@ Only new tables, so no existing row is rewritten:
 | Table | Holds |
 |---|---|
 | `live_events` | One per live tournament: Bo1 or Bo3, rounds, top cut, third-place match, random seed, stage, version |
-| `live_players` | Who is playing, the round they entered, whether they dropped |
+| `live_players` | Who is playing and whether they dropped (rounds a late player missed are "missed" matches) |
 | `live_rounds` | Swiss or top cut, round number, draft or published, timer end |
 | `live_matches` | Table number, players, game score, and type: normal, bye, WO, double loss or missed round |
-| `live_staff` | Which account may run which tournament (only if question 1 is answered "yes") |
+| `live_staff` | Which account may run which tournament (question 1) |
 
 - Standings are never stored. They are calculated from `live_matches` each time.
 - Live changes must not touch `tournaments.updated_at`. The leaderboard cache depends on it, so every
@@ -332,8 +332,7 @@ All settled. "Accepted" means the recommendation was approved as written on 29 D
 
 ## 8. Not checked
 
-- The unit tests pass (131). The 4 integration test files could not run here because the sandbox blocks a
-  file that wrangler writes in the home folder. They run in CI.
+- Stage 2: the migration ran on local databases only, not yet on the preview or live database.
 - The locking test used a local copy of D1, not Cloudflare's servers.
 - Whether the preview site works was judged from its settings only.
 
