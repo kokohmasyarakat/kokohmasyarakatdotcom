@@ -1391,5 +1391,47 @@
       "emailTaken": "Email itu sudah dipakai.",
       "offline": "Situs tidak menjawab. Periksa koneksi; halaman ini menampilkan yang sudah tersimpan."
     }
+  },
+  "live": {
+    "title": "Live: {name}",
+    "link": "Ronde dan klasemen live",
+    "back": "Halaman turnamen",
+    "notYet": "Ronde pertama belum diterbitkan. Halaman ini diperbarui sendiri.",
+    "auto": "Diperbarui otomatis",
+    "offline": "Tidak ada koneksi. Data ini mungkin sudah lama.",
+    "search": "Cari pemain",
+    "noMatch": "Pemain tidak ditemukan.",
+    "tabs": {
+      "pairings": "Pasangan",
+      "standings": "Klasemen",
+      "bracket": "Bagan"
+    },
+    "of": "Ronde {round} dari {rounds}",
+    "progress": "{done} dari {total} hasil",
+    "table": "Meja {table}",
+    "vs": "vs",
+    "winner": "pemenang",
+    "former": "Mantan pemain",
+    "bye": "Bye",
+    "missed": "Tidak ikut",
+    "wo": "Tidak hadir",
+    "double_loss": "Keduanya kalah",
+    "double_wo": "Keduanya tidak hadir",
+    "open": "Belum dimainkan",
+    "left": "Sisa waktu",
+    "over": "Waktu habis",
+    "points": "Poin",
+    "record": "M-K",
+    "player": "Pemain",
+    "dropped": "Drop",
+    "tiebreak": "Poin sama diurutkan dengan OMW% (kemenangan lawan), lalu GW% (kemenangan game sendiri), lalu OGW% (kemenangan game lawan).",
+    "provisional": "Ronde sedang dimainkan, jadi urutan ini masih bisa berubah.",
+    "follow": "Lihat pertandingan {name}",
+    "close": "Tutup",
+    "rank": "Peringkat {rank} di Swiss · {points} poin · {wins}-{losses}",
+    "won": "Menang",
+    "lost": "Kalah",
+    "places": "Urutan akhir",
+    "third": "Juara 3"
   }
 }

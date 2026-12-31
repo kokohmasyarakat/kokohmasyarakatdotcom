@@ -31,6 +31,12 @@ const roundOf = (cut: readonly Match[], round: number) => cut.filter((m) => m.ro
 const lastRound = (cut: readonly Match[]) => Math.max(...cut.map((m) => m.round));
 const finalRound = (cut: readonly Match[]) => Math.log2(roundOf(cut, 1).length) + 1;
 
+/** How many players are left in a bracket round: 8 for a quarter-final, 4 for a semi-final, 2 for the final. */
+export const playersLeft = (firstRoundTables: number, round: number) => (firstRoundTables * 2) / 2 ** (round - 1);
+
+/** Whether the final, and the third-place match when there is one, have been decided. */
+export const cutFinished = (cut: readonly Match[]) => cut.length > 0 && lastRound(cut) === finalRound(cut) && roundOf(cut, lastRound(cut)).every((m) => m.result);
+
 /** The next bracket round, or null after the final. The final is table 1, a third-place match table 2. */
 export function nextCutRound(cut: readonly Match[], thirdPlaceMatch: boolean): Match[] | null {
   const round = lastRound(cut);

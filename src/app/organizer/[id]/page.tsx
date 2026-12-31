@@ -16,6 +16,7 @@ import { isAdmin } from "@/lib/master-admin";
 import { confirmedEntrants, displayNames, requireOrganizer } from "@/lib/organizer";
 import { getDb } from "@/lib/queries";
 import { computeStandings, suggestedRounds } from "@/lib/tournament/swiss";
+import { playersLeft } from "@/lib/tournament/top-cut";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -128,7 +129,7 @@ async function RoundTab({ id, state, entrants, open, selected }: { id: string; s
   const firstCut = matches.filter((m) => m.stage === "top_cut" && m.round === 1).length;
   /** Swiss round 2, Semi-finals, Final. */
   const roundName = (r: { stage: RoundStage; round: number }) =>
-    r.stage === "swiss" ? tr("round.swiss", { round: r.round }) : tr(`round.cut${(firstCut * 2) / 2 ** (r.round - 1) as 2 | 4 | 8}`);
+    r.stage === "swiss" ? tr("round.swiss", { round: r.round }) : tr(`round.cut${playersLeft(firstCut, r.round) as 2 | 4 | 8}`);
 
   const left = latest ? matchesOf(latest).filter((m) => m.result === null).length : 0;
   const done = !latest || (latest.status === "published" && left === 0);
@@ -136,7 +137,7 @@ async function RoundTab({ id, state, entrants, open, selected }: { id: string; s
     ? null
     : event.stage === "swiss"
       ? swissCount < event.rounds ? { stage: "swiss", round: swissCount + 1 } : event.topCut ? { stage: "top_cut", round: 1 } : null
-      : firstCut / 2 ** (latest!.round - 1) > 1 ? { stage: "top_cut", round: latest!.round + 1 } : null;
+      : playersLeft(firstCut, latest!.round) > 2 ? { stage: "top_cut", round: latest!.round + 1 } : null;
 
   const list = current ? matchesOf(current) : [];
   const tables = list.filter((m) => m.playerB !== null);
@@ -189,7 +190,7 @@ async function RoundTab({ id, state, entrants, open, selected }: { id: string; s
                     <span className="shrink-0 font-cond text-sm font-bold uppercase text-muted-foreground">{tr("round.table", { table: m.tableNo! })}</span>
                     <span className="min-w-0 break-words font-semibold">{name(m.playerA)} <span className="font-normal text-muted-foreground">{tr("round.vs")}</span> {name(m.playerB!)}</span>
                   </p>
-                  {current.stage === "top_cut" && firstCut > 1 && tables.length === 2 && firstCut / 2 ** (current.round - 1) === 1 && <p className="text-xs text-muted-foreground">{tr(m.tableNo === 1 ? "round.final" : "round.third")}</p>}
+                  {current.stage === "top_cut" && firstCut > 1 && tables.length === 2 && playersLeft(firstCut, current.round) === 2 && <p className="text-xs text-muted-foreground">{tr(m.tableNo === 1 ? "round.final" : "round.third")}</p>}
                   {current.status === "published" && (
                     <ResultSelect
                       tournamentId={id}

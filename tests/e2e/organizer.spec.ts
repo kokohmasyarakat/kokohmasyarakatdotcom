@@ -97,6 +97,16 @@ test("a TO runs an event; other players cannot", async ({ browser }) => {
   const chips = to.locator("ol button");
   await expect(chips).toHaveCount(6);
 
+  // A visitor's phone: the draft is not on it.
+  await admin.reload();
+  const slug = await admin.locator("[name=slug]").inputValue();
+  const visitor = await (await browser.newContext()).newPage();
+  await visitor.context().addCookies([{ name: "locale", value: "id", url: BASE_URL }, CONSENT_DECIDED]);
+  await visitor.goto(`/tournaments/${slug}`);
+  await visitor.getByRole("link", { name: "Ronde dan klasemen live" }).click();
+  await expect(visitor.getByText("Ronde pertama belum diterbitkan.", { exact: false })).toBeVisible();
+  await expect(visitor.getByText(`p1_${tag}`)).toHaveCount(0);
+
   // Swap the first player with the third.
   const names = await chips.allInnerTexts();
   let request: Request | undefined;
@@ -116,9 +126,16 @@ test("a TO runs an event; other players cannot", async ({ browser }) => {
   await expect(chips.nth(0)).toHaveText(names[2]!);
 
   await to.getByRole("button", { name: "Publish round" }).click();
+  // The visitor's page follows by itself, without a reload.
+  await expect(visitor.getByText("0 dari 3 hasil")).toBeVisible({ timeout: 30_000 });
+  await visitor.getByLabel("Cari pemain").fill(`P1_${tag}`);
+  await visitor.getByRole("button", { name: `Lihat pertandingan p1_${tag}` }).click();
+  await expect(visitor.getByText("Belum dimainkan")).toBeVisible();
   await to.getByRole("button", { name: "Start timer" }).click();
   await expect(to.getByRole("timer")).toHaveText(/^(50:00|49:\d\d)$/);
   await enterAll(to, "2-1");
+  await expect(visitor.getByText("3 dari 3 hasil")).toBeVisible({ timeout: 30_000 });
+  await expect(visitor.getByText("Belum dimainkan")).toHaveCount(0); // The opened player card followed too.
   // Correct one result: it is saved, not only shown.
   await results(to).first().selectOption({ label: "Both lose" });
   await expect(results(to).first()).toBeEnabled();
@@ -155,6 +172,8 @@ test("a TO runs an event; other players cannot", async ({ browser }) => {
   await enterAll(to, "2-1");
   await expect(to.getByText(/All rounds are finished/)).toBeVisible();
 
+  await visitor.getByRole("button", { name: "Bagan" }).click({ timeout: 30_000 });
+  await expect(visitor.getByText("Urutan akhir")).toBeVisible({ timeout: 30_000 });
   // The admin takes the role away.
   await admin.reload();
   await admin.getByRole("button", { name: /^Remove/ }).click();

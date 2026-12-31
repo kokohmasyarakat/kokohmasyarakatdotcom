@@ -1,8 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { OrganizerInput } from "@/app/organizer/actions";
+import { Countdown } from "@/components/live/countdown";
 import { useOp } from "@/components/organizer/use-op";
 import { Button } from "@/components/ui/button";
 import { Select } from "@/components/ui/controls";
@@ -106,16 +107,6 @@ export function RoundTimer({ tournamentId, stage, round, endsAt, minutes }: { to
   const te = useTranslations("organizer.errors");
   const { pending, error, run } = useOp(tournamentId);
   const [value, setValue] = useState(String(minutes));
-  const [now, setNow] = useState<number | null>(null);
-  useEffect(() => {
-    if (endsAt === null) return;
-    const tick = () => setNow(Date.now());
-    const first = setTimeout(tick, 0);
-    const timer = setInterval(tick, 1000);
-    return () => (clearTimeout(first), clearInterval(timer));
-  }, [endsAt]);
-
-  const left = endsAt === null || now === null ? null : Math.max(0, Math.ceil((endsAt - now) / 1000));
   return (
     <div className="space-y-2 rounded-lg border border-border p-3">
       {endsAt === null ? (
@@ -134,11 +125,7 @@ export function RoundTimer({ tournamentId, stage, round, endsAt, minutes }: { to
         </form>
       ) : (
         <div className="flex flex-wrap items-center justify-between gap-2">
-          {left === 0 ? (
-            <p role="alert" className="font-display text-3xl text-danger">{t("over")}</p>
-          ) : (
-            <p role="timer" aria-label={t("left")} className="font-display text-3xl tabular-nums">{left === null ? "--:--" : `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`}</p>
-          )}
+          <Countdown endsAt={endsAt} label={t("left")} over={t("over")} />
           <Button type="button" variant="ghost" size="sm" disabled={pending} onClick={() => run({ op: "timer", stage, round, minutes: null })}>{t("stop")}</Button>
         </div>
       )}

@@ -250,6 +250,16 @@ also finds it under "My tournaments". Choices made on the way:
   a result; deleted accounts shown as "Former player".
 - **Risk:** low to medium. The main concern is venue load, checked with 200 simulated phones.
 
+**As built:** `/tournaments/[slug]/live`, linked from the tournament page once the event has started.
+Pairings, standings, bracket, search by display name, and a card with one player's matches.
+
+- Drafts of a round never leave the server. The page data holds display names, no account ids, real names or emails.
+- An open page asks `/api/live/[slug]` every 10 to 12 seconds whether the event's version changed, and loads
+  data only then. It rests while the phone is locked and stops once the tournament is completed.
+- Changing the tournament's status does not change the version, so a page that was already open shows the new
+  status after a reload.
+- The page is not in the sitemap and is marked noindex; the tournament page stays the one for search engines.
+
 ### Stage 5: results and league points
 
 - **Changes:** lock and unlock; write draft results through the existing save path. That path is split
@@ -343,6 +353,7 @@ All settled. "Accepted" means the recommendation was approved as written on 29 D
 
 ## 8. Not checked
 
+- Stage 4: speed was only measured on the local development server, not on Cloudflare.
 - Stage 3: the browser test (`tests/e2e/organizer.spec.ts`) runs in CI; it could not start Chrome in the
   sandbox. The same event was run by hand on a phone-sized screen on a local copy.
 - Stage 2: the migration ran on local databases only, not yet on the preview or live database.

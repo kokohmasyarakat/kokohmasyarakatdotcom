@@ -19,12 +19,12 @@ describe("results a TO can choose", () => {
   });
 });
 
-describe("TO page texts", () => {
+describe.each(["organizer", "live"] as const)("texts of the %s pages", (page) => {
   const keys = (o: object, p = ""): string[] => Object.entries(o).flatMap(([k, v]) => (typeof v === "string" ? [`${p}${k}`] : keys(v, `${p}${k}.`)));
   it("exist in both languages, with the same values filled in", () => {
-    expect(keys(id.organizer)).toEqual(keys(en.organizer));
+    expect(keys(id[page])).toEqual(keys(en[page]));
     const vars = (s: string) => [...s.matchAll(/\{(\w+)/g)].map((m) => m[1]).sort();
     const get = (o: object, k: string) => k.split(".").reduce<unknown>((x, y) => (x as Record<string, unknown>)[y], o) as string;
-    for (const k of keys(en.organizer)) expect([k, vars(get(id.organizer, k))]).toEqual([k, vars(get(en.organizer, k))]);
+    for (const k of keys(en[page])) expect([k, vars(get(id[page], k))]).toEqual([k, vars(get(en[page], k))]);
   });
 });

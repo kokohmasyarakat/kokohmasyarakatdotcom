@@ -1391,5 +1391,47 @@
       "emailTaken": "That email is already used.",
       "offline": "No answer from the site. Check your connection; the page shows what was saved."
     }
+  },
+  "live": {
+    "title": "Live: {name}",
+    "link": "Live rounds and standings",
+    "back": "Tournament page",
+    "notYet": "The first round has not been published yet. This page updates by itself.",
+    "auto": "Updates by itself",
+    "offline": "No connection. This may be out of date.",
+    "search": "Find a player",
+    "noMatch": "No player found.",
+    "tabs": {
+      "pairings": "Pairings",
+      "standings": "Standings",
+      "bracket": "Bracket"
+    },
+    "of": "Round {round} of {rounds}",
+    "progress": "{done} of {total} results",
+    "table": "Table {table}",
+    "vs": "vs",
+    "winner": "winner",
+    "former": "Former player",
+    "bye": "Bye",
+    "missed": "Did not play",
+    "wo": "No-show",
+    "double_loss": "Both lost",
+    "double_wo": "Both absent",
+    "open": "Not played yet",
+    "left": "Time left",
+    "over": "Time is up",
+    "points": "Pts",
+    "record": "W-L",
+    "player": "Player",
+    "dropped": "Dropped",
+    "tiebreak": "Ties are broken by OMW% (opponents' match wins), then GW% (own game wins), then OGW% (opponents' game wins).",
+    "provisional": "A round is being played, so this order can still change.",
+    "follow": "Show the matches of {name}",
+    "close": "Close",
+    "rank": "Place {rank} in Swiss · {points} points · {wins}-{losses}",
+    "won": "Won",
+    "lost": "Lost",
+    "places": "Final places",
+    "third": "Third place"
   }
 }
