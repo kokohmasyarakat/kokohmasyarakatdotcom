@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { deleteTournament } from "@/app/admin/tournaments/actions";
 import { CoverUpload } from "@/components/admin/cover-upload";
 import { DeleteWithConfirm } from "@/components/admin/delete-with-confirm";
+import { Organizers } from "@/components/admin/organizers";
 import { TournamentControls } from "@/components/admin/tournament-controls";
 import { TournamentForm } from "@/components/admin/tournament-form";
 import { PageShell } from "@/components/page";
@@ -15,6 +16,7 @@ import { Card, CardTitle } from "@/components/ui/card";
 import { registrations, results, series, tournaments } from "@/db/schema";
 import { tournamentDefaults } from "@/lib/domain/form-defaults";
 import { isPublicStatus, TOURNAMENT_TRANSITIONS } from "@/lib/domain/tournament-status";
+import { organizersOf } from "@/lib/organizer";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 
@@ -25,7 +27,7 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
   const { id } = await params;
   const created = (await searchParams).created === "1";
   const db = await getDb();
-  const [row, options, counts] = await Promise.all([
+  const [row, options, counts, organizers] = await Promise.all([
     db.select().from(tournaments).where(eq(tournaments.id, id)).get(),
     db.select({ id: series.id, name: series.name }).from(series).orderBy(asc(series.name)),
     db
@@ -35,9 +37,11 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
       })
       .from(sql`(select 1)`)
       .get(),
+    organizersOf(db, id),
   ]);
   if (!row) notFound();
   const t = await getTranslations("admin.tournaments");
+  const to = await getTranslations("admin.organizers");
 
   return (
     <PageShell
@@ -47,6 +51,7 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
         <div className="flex flex-wrap gap-2">
           <Link href={`/admin/tournaments/${row.id}/entries`} className={buttonVariants({ size: "sm" })}>{t("entries")}</Link>
           <Link href={`/admin/tournaments/${row.id}/results`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("results")}</Link>
+          {row.status !== "draft" && <Link href={`/organizer/${row.id}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{to("run")}</Link>}
           {isPublicStatus(row.status) && <Link href={`/tournaments/${row.slug}`} className={buttonVariants({ variant: "outline", size: "sm" })}>{t("viewPublic")}</Link>}
         </div>
       }
@@ -60,6 +65,10 @@ export default async function EditTournamentPage({ params, searchParams }: PageP
               <StatusBadge status={row.status} />
             </div>
             <TournamentControls id={row.id} next={[...TOURNAMENT_TRANSITIONS[row.status]]} />
+          </Card>
+          <Card className="space-y-3">
+            <CardTitle>{to("title")}</CardTitle>
+            <Organizers tournamentId={row.id} organizers={organizers} />
           </Card>
           <Card className="space-y-4">
             <CardTitle>{t("cover")}</CardTitle>

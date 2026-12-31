@@ -7,7 +7,8 @@ import { EntryStatusBadge, PaymentBadge } from "@/components/tournaments/entry-b
 import { StatusBadge } from "@/components/tournaments/status-badge";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { formatDateTime, type Locale } from "@/lib/format";
-import { myEntries } from "@/lib/queries";
+import { tournamentsToRun } from "@/lib/organizer";
+import { getDb, myEntries } from "@/lib/queries";
 import { requireUser } from "@/lib/session";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +23,7 @@ export default async function MyTournamentsPage() {
   const tj = await getTranslations("join");
   const tt = await getTranslations("tournament");
   const locale = (await getLocale()) as Locale;
-  const entries = await myEntries(user.id);
+  const [entries, running] = await Promise.all([myEntries(user.id), tournamentsToRun(await getDb(), user.id)]);
   const now = new Date();
   const isUpcoming = (e: Entry) => e.startsAt >= now && e.status !== "completed" && e.status !== "cancelled";
   const upcoming = entries.filter(isUpcoming).reverse();
@@ -52,6 +53,19 @@ export default async function MyTournamentsPage() {
 
   return (
     <PageShell title={t("tournamentsTitle")}>
+      {running.length > 0 && (
+        <Card>
+          <CardTitle className="mb-4">{t("running")}</CardTitle>
+          <ul className="divide-y divide-border">
+            {running.map((r) => (
+              <li key={r.id} className="py-3 first:pt-0 last:pb-0">
+                <Link href={`/organizer/${r.id}`} className="font-semibold hover:underline">{r.name}</Link>
+                <p className="text-sm text-muted-foreground">{formatDateTime(r.startsAt, locale)}</p>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       <Card>
         <CardTitle className="mb-4">{t("upcoming")}</CardTitle>
         {upcoming.length === 0 ? (

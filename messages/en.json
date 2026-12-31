@@ -185,7 +185,8 @@
     "dataTitle": "Your data",
     "dataBody": "Download everything we hold about you (account, entries, results, consent choices and the visits linked to your account), or change your cookie choices. Deleting your account below also deletes your visit history.",
     "dataDownload": "Download my data",
-    "dataCookies": "Cookie settings"
+    "dataCookies": "Cookie settings",
+    "running": "Tournaments you run"
   },
   "admin": {
     "title": "Admin",
@@ -500,7 +501,10 @@
         "button": "Upload spreadsheet",
         "hint": "Excel (.xlsx) or CSV. Columns: player, placement, W, L, WO. A header row is optional.",
         "unreadable": "That file could not be read. Save it as .xlsx or .csv and try again."
-      }
+      },
+      "liveLocked": "These results come from the live event. Check them, then publish.",
+      "liveRunning": "This event is still being run live. Its results appear here once the organizer locks it.",
+      "liveLink": "Open the live event"
     },
     "users": {
       "title": "Users",
@@ -938,6 +942,17 @@
       "empty": "No linked visits. Visits are linked only after the player accepts analytics and logs in.",
       "hint": "Kept 13 months, deleted with the account.",
       "export": "Export data"
+    },
+    "organizers": {
+      "title": "Organizers (TO)",
+      "hint": "A TO can run the live event of this tournament only. They cannot open the admin area, publish league results or see emails and phone numbers.",
+      "none": "No TO yet. Master admins can always run the event.",
+      "search": "Add a TO: search an account",
+      "searchPlaceholder": "Name, display name or email",
+      "add": "Make TO",
+      "remove": "Remove",
+      "failed": "That did not work. Reload and try again.",
+      "run": "Run live"
     }
   },
   "pages": {
@@ -1237,5 +1252,197 @@
     "newsTitle": "News and tournament reports",
     "newsDescription": "Tournament reports, results and news from the Kokoh Masyarakat league.",
     "newsEmpty": "No news yet."
+  },
+  "organizer": {
+    "title": "Run the event",
+    "toAdmin": "Admin page",
+    "closed": "This event is closed. You can look, but not change anything.",
+    "tabs": {
+      "round": "Rounds",
+      "standings": "Standings",
+      "players": "Players",
+      "settings": "Settings"
+    },
+    "checkin": {
+      "title": "Check-in: {here} of {total}",
+      "empty": "No confirmed players yet.",
+      "do": "Check in",
+      "here": "Here",
+      "undo": "undo check-in for {name}"
+    },
+    "add": {
+      "title": "Add a player at the door",
+      "late": "Late players",
+      "lateHint": "Each round a late player missed counts as a loss. They are paired from the next round.",
+      "enter": "Enter now",
+      "account": "Player with an account",
+      "accountPlaceholder": "Type a display name",
+      "none": "No account found that is not already entered.",
+      "submit": "Add",
+      "walkin": "Walk-in without an account",
+      "name": "Full name",
+      "displayName": "Display name",
+      "displayNameHint": "Display name: 3 to 30 letters, numbers, dots or underscores. Everyone can see it.",
+      "walkinSubmit": "Add walk-in",
+      "added": "{name} was added."
+    },
+    "start": {
+      "title": "Start the event",
+      "notYet": "The event can be prepared here once registration is open.",
+      "closeFirst": "An admin must close registration before the event can start.",
+      "tooFew": "Check in at least 4 players to start.",
+      "confirm": "Start with the {players} players who are checked in, best of {bestOf}? Best of cannot be changed later.",
+      "submit": "Start the event"
+    },
+    "format": {
+      "bestOf": "Match format",
+      "bestOfHint": "This cannot be changed after the start.",
+      "choose": "Choose…",
+      "bo1": "Best of 1",
+      "bo3": "Best of 3",
+      "rounds": "Swiss rounds",
+      "roundsHint": "Suggested for {players} players: {rounds}.",
+      "roundsClose": "To end Swiss early, set this to the number of rounds already drawn.",
+      "topCut": "Top cut",
+      "noCut": "No top cut",
+      "third": "Third-place match",
+      "thirdHint": "Decides third and fourth place only. Both keep the Top 4 bonus."
+    },
+    "settings": {
+      "bestOf": "Matches are best of {n}.",
+      "fixed": "{rounds} Swiss rounds, {cut}. This can no longer be changed.",
+      "save": "Save",
+      "saved": "Saved."
+    },
+    "round": {
+      "swiss": "Round {round}",
+      "of": "Round {round} of {rounds}",
+      "cut8": "Quarter-finals",
+      "cut4": "Semi-finals",
+      "cut2": "Final",
+      "final": "Final",
+      "third": "Third-place match",
+      "first": "Everyone is in. Draw the first round when you are ready.",
+      "allIn": "All results are in.",
+      "create": "Create: {name}",
+      "createCut": "Create the Top {size} bracket",
+      "finished": "All rounds are finished. Check the results and standings, then send them to the admin.",
+      "pick": "Choose a round",
+      "draft": "Draft: players cannot see it yet",
+      "progress": "{done} of {total} results",
+      "table": "Table {table}",
+      "vs": "vs",
+      "bye": "{name} has a bye (counts as a win).",
+      "byeShort": "Bye",
+      "missed": "Missed this round: {names}",
+      "publish": "Publish round",
+      "redraw": "Draw again",
+      "redrawFirst": "Make a new random draw for this round?",
+      "redrawLater": "Pair this round again? It only changes if players or results changed, and swaps you made are lost.",
+      "redrawPublished": "Players can already see this round. Pair it again and hide it until you publish it?",
+      "removeCut": "Remove these pairings",
+      "removeCutConfirm": "Remove this bracket round? You can create it again."
+    },
+    "swap": {
+      "first": "To swap two players, tap one and then the other.",
+      "second": "{name} is selected. Tap the player to swap with."
+    },
+    "result": {
+      "label": "Result: {a} vs {b}",
+      "none": "No result yet",
+      "win": "{winner} wins {score}",
+      "wo": "{loser} did not show up, {winner} wins",
+      "double_loss": "Both lose",
+      "double_wo": "Neither player showed up"
+    },
+    "timer": {
+      "minutes": "minutes",
+      "start": "Start timer",
+      "stop": "Stop timer",
+      "left": "Time left",
+      "over": "Time is up"
+    },
+    "standings": {
+      "title": "Swiss standings",
+      "player": "Player",
+      "points": "Pts",
+      "record": "W-L"
+    },
+    "players": {
+      "title": "Players: {active} of {total} still in",
+      "hint": "Dropping a player does not change a round that is already drawn: enter a no-show there, or draw the round again while it has no results.",
+      "filter": "Find a player",
+      "dropped": "Dropped",
+      "drop": "Drop",
+      "return": "Bring back",
+      "dropConfirm": "Drop {name}? They are not paired in later rounds.",
+      "returnConfirm": "Bring {name} back? The rounds they missed count as losses."
+    },
+    "errors": {
+      "notFound": "That is no longer there. The page now shows the latest state.",
+      "changed": "Someone else just changed this. Check the page and try again.",
+      "exists": "That was already done.",
+      "stage": "That is not possible at this point of the event.",
+      "unfinished": "A round still has matches without a result.",
+      "hasResults": "That is not possible: there are already results.",
+      "tooFewPlayers": "There are not enough players for that.",
+      "invalid": "Check the values and try again.",
+      "notRunning": "The tournament is not in progress, so this cannot be changed.",
+      "noUser": "That account cannot be added.",
+      "already": "This player already has an entry. Ask an admin if it is not confirmed yet.",
+      "displayNameTaken": "That display name is taken.",
+      "emailTaken": "That email is already used.",
+      "offline": "No answer from the site. Check your connection; the page shows what was saved.",
+      "published": "The league results are already published. An admin can correct them on the results page."
+    },
+    "lock": {
+      "submit": "Lock and send results",
+      "confirm": "Lock the event? The results go to the admin as a draft, over any draft typed in before. You can still unlock until the admin publishes.",
+      "locked": "The event is locked and its results are with the admin as a draft. Players get league points once an admin publishes them.",
+      "unlock": "Unlock to correct",
+      "unlockConfirm": "Unlock the event? The draft results are removed, with any changes the admin made to them. Lock again when you are done."
+    }
+  },
+  "live": {
+    "title": "Live: {name}",
+    "link": "Live rounds and standings",
+    "back": "Tournament page",
+    "notYet": "The first round has not been published yet. This page updates by itself.",
+    "auto": "Updates by itself",
+    "offline": "No connection. This may be out of date.",
+    "search": "Find a player",
+    "noMatch": "No player found.",
+    "tabs": {
+      "pairings": "Pairings",
+      "standings": "Standings",
+      "bracket": "Bracket"
+    },
+    "of": "Round {round} of {rounds}",
+    "progress": "{done} of {total} results",
+    "table": "Table {table}",
+    "vs": "vs",
+    "winner": "winner",
+    "former": "Former player",
+    "bye": "Bye",
+    "missed": "Did not play",
+    "wo": "No-show",
+    "double_loss": "Both lost",
+    "double_wo": "Both absent",
+    "open": "Not played yet",
+    "left": "Time left",
+    "over": "Time is up",
+    "points": "Pts",
+    "record": "W-L",
+    "player": "Player",
+    "dropped": "Dropped",
+    "tiebreak": "Ties are broken by OMW% (opponents' match wins), then GW% (own game wins), then OGW% (opponents' game wins).",
+    "provisional": "A round is being played, so this order can still change.",
+    "follow": "Show the matches of {name}",
+    "close": "Close",
+    "rank": "Place {rank} in Swiss · {points} points · {wins}-{losses}",
+    "won": "Won",
+    "lost": "Lost",
+    "places": "Final places",
+    "third": "Third place"
   }
 }

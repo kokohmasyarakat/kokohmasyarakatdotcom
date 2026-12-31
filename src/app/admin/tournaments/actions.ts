@@ -13,6 +13,7 @@ import { formValues, parseTournamentForm, toFieldErrors, type FormState } from "
 import { canTransition, type TournamentStatus } from "@/lib/domain/tournament-status";
 import { slugify } from "@/lib/domain/slug";
 import { tournamentRef } from "@/lib/entry-notify";
+import { setOrganizer } from "@/lib/organizer";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
 import { TOURNAMENT_STATUSES } from "@/db/schema";
@@ -124,6 +125,13 @@ export async function duplicateTournament(id: string) {
   ]);
   refresh();
   redirect(`/admin/tournaments/${newId}?created=1`);
+}
+
+/** Names an account TO of this tournament, or takes that away. */
+export async function setTournamentOrganizer(id: string, userId: string, on: boolean): Promise<{ ok: boolean }> {
+  const { user } = await requireAdmin();
+  if (typeof id !== "string" || typeof userId !== "string" || typeof on !== "boolean") return { ok: false };
+  return { ok: await setOrganizer(await getDb(), { tournamentId: id, userId, actorUserId: user.id, on }) };
 }
 
 export type DeleteResult = { ok: false; error: "confirm" | "generic" };

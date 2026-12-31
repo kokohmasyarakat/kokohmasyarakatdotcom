@@ -7,7 +7,7 @@ import { ResultsGrid } from "@/components/admin/results-grid";
 import { PageShell } from "@/components/page";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, EmptyState } from "@/components/ui/card";
-import { registrations, results, tournaments, users } from "@/db/schema";
+import { liveEvents, registrations, results, tournaments, users } from "@/db/schema";
 import { formatDateTime, type Locale } from "@/lib/format";
 import { getDb } from "@/lib/queries";
 import { requireAdmin } from "@/lib/session";
@@ -24,7 +24,8 @@ export default async function ResultsPage({ params }: PageProps<"/admin/tourname
   const tr = await getTranslations("admin.results");
   const locale = (await getLocale()) as Locale;
 
-  const [entrants, existing] = await Promise.all([
+  const [live, entrants, existing] = await Promise.all([
+    db.select({ stage: liveEvents.stage }).from(liveEvents).where(eq(liveEvents.tournamentId, id)).get(),
     db
       .select({ userId: users.id, displayName: users.displayName, name: users.name, checkedInAt: registrations.checkedInAt })
       .from(registrations)
@@ -61,6 +62,11 @@ export default async function ResultsPage({ params }: PageProps<"/admin/tourname
         <p>
           {t.resultsPublishedAt ? tr("statusPublished", { date: formatDateTime(t.resultsPublishedAt, locale) }) : existing.length ? tr("statusDraft") : tr("statusNone")}
         </p>
+        {live && !t.resultsPublishedAt && (
+          <p className="font-semibold">
+            {tr(live.stage === "locked" ? "liveLocked" : "liveRunning")} <Link href={`/organizer/${id}`} className="text-brand hover:underline">{tr("liveLink")}</Link>
+          </p>
+        )}
         {!canEdit && <p className="text-muted-foreground">{tr("notYet")}</p>}
       </Card>
       <Card>

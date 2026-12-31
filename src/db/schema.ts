@@ -1,6 +1,7 @@
 import { sql } from "drizzle-orm";
 import {
   check,
+  foreignKey,
   index,
   integer,
   primaryKey,
@@ -9,6 +10,8 @@ import {
   text,
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import type { TopCut } from "@/lib/tournament/top-cut";
+import type { BestOf, MatchResult } from "@/lib/tournament/swiss";
 
 // Conventions (see BRIEF section 4):
 // - ids are text UUIDs, timestamps are integer Unix milliseconds (UTC), booleans are integers,
@@ -297,6 +300,131 @@ export const results = sqliteTable(
   ],
 );
 
+// ---------------------------------------------------------------------------
+// Live events (docs/live-tournament-plan.md). A tournament has a live_events row only when it is run
+// live. Everything below goes with it, and nothing here is read by the results or the leaderboard.
+// ---------------------------------------------------------------------------
+
+export const LIVE_STAGES = ["swiss", "top_cut", "locked"] as const;
+export const ROUND_STAGES = ["swiss", "top_cut"] as const;
+export type RoundStage = (typeof ROUND_STAGES)[number];
+export const ROUND_STATUSES = ["draft", "published"] as const;
+/** Pairing without rematches is instant up to here (see src/lib/tournament/swiss.ts). */
+export const MAX_SWISS_ROUNDS = 10;
+
+export const liveEvents = sqliteTable(
+  "live_events",
+  {
+    tournamentId: text("tournament_id")
+      .primaryKey()
+      .references(() => tournaments.id, { onDelete: "cascade" }),
+    bestOf: integer("best_of").$type<BestOf>().notNull(),
+    rounds: integer("rounds").notNull(),
+    topCut: integer("top_cut").$type<TopCut>().notNull(),
+    thirdPlaceMatch: integer("third_place_match", { mode: "boolean" }).notNull().default(false),
+    /** The seed of the round 1 draw and of the last tiebreaker. */
+    seed: text("seed").notNull(),
+    stage: text("stage").$type<(typeof LIVE_STAGES)[number]>().notNull().default("swiss"),
+    /** Goes up by one with every change. A change based on an old version sets -1, which the check refuses. */
+    version: integer("version").notNull().default(0),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  () => [
+    check("live_events_version_check", sql`version >= 0`),
+    check("live_events_best_of_check", sql`best_of in (1, 3)`),
+    check("live_events_rounds_check", sql.raw(`rounds between 1 and ${MAX_SWISS_ROUNDS}`)),
+    check("live_events_top_cut_check", sql`top_cut in (0, 2, 4, 8)`),
+    check("live_events_stage_check", inList("stage", LIVE_STAGES)),
+  ],
+);
+
+export const livePlayers = sqliteTable(
+  "live_players",
+  {
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => liveEvents.tournamentId, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    dropped: integer("dropped", { mode: "boolean" }).notNull().default(false),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.tournamentId, t.userId] }), index("live_players_user_id_idx").on(t.userId)],
+);
+
+export const liveRounds = sqliteTable(
+  "live_rounds",
+  {
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => liveEvents.tournamentId, { onDelete: "cascade" }),
+    stage: text("stage").$type<RoundStage>().notNull(),
+    round: integer("round").notNull(),
+    /** Only published rounds are shown to players. */
+    status: text("status").$type<(typeof ROUND_STATUSES)[number]>().notNull().default("draft"),
+    /** Which draw this is; regenerating the round makes the next one. */
+    attempt: integer("attempt").notNull().default(1),
+    /** When the round timer runs out; empty while it is not running. */
+    endsAt: integer("ends_at", { mode: "timestamp_ms" }),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    // Also what makes a second "create round 3" impossible.
+    primaryKey({ columns: [t.tournamentId, t.stage, t.round] }),
+    check("live_rounds_stage_check", inList("stage", ROUND_STAGES)),
+    check("live_rounds_status_check", inList("status", ROUND_STATUSES)),
+  ],
+);
+
+export const liveMatches = sqliteTable(
+  "live_matches",
+  {
+    id: id(),
+    tournamentId: text("tournament_id").notNull(),
+    stage: text("stage").$type<RoundStage>().notNull(),
+    round: integer("round").notNull(),
+    /** Empty for a bye or a missed round, like player_b. */
+    tableNo: integer("table_no"),
+    playerA: text("player_a")
+      .notNull()
+      .references(() => users.id, { onDelete: "restrict" }),
+    playerB: text("player_b").references(() => users.id, { onDelete: "restrict" }),
+    /** Empty until entered; checked with isValidResult before it is written. */
+    result: text("result", { mode: "json" }).$type<MatchResult>(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    foreignKey({
+      name: "live_matches_round_fk",
+      columns: [t.tournamentId, t.stage, t.round],
+      foreignColumns: [liveRounds.tournamentId, liveRounds.stage, liveRounds.round],
+    }).onDelete("cascade"),
+    uniqueIndex("live_matches_player_a_idx").on(t.tournamentId, t.stage, t.round, t.playerA),
+    uniqueIndex("live_matches_player_b_idx").on(t.tournamentId, t.stage, t.round, t.playerB),
+    uniqueIndex("live_matches_table_idx").on(t.tournamentId, t.stage, t.round, t.tableNo),
+    index("live_matches_a_user_idx").on(t.playerA),
+    index("live_matches_b_user_idx").on(t.playerB),
+  ],
+);
+
+/** The accounts a master admin lets run one tournament (its TOs). It gives no access to /admin. */
+export const liveStaff = sqliteTable(
+  "live_staff",
+  {
+    tournamentId: text("tournament_id")
+      .notNull()
+      .references(() => tournaments.id, { onDelete: "cascade" }),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.tournamentId, t.userId] }), index("live_staff_user_id_idx").on(t.userId)],
+);
+
 export const auditLog = sqliteTable(
   "audit_log",
   {
@@ -489,6 +617,11 @@ export const schema = {
   tournaments,
   registrations,
   results,
+  liveEvents,
+  livePlayers,
+  liveRounds,
+  liveMatches,
+  liveStaff,
   auditLog,
   sponsors,
   siteTexts,

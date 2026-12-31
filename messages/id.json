@@ -185,7 +185,8 @@
     "dataTitle": "Data Anda",
     "dataBody": "Unduh semua data kami tentang Anda (akun, pendaftaran, hasil, pilihan persetujuan dan kunjungan yang tertaut ke akun Anda), atau ubah pilihan cookie. Menghapus akun di bawah juga menghapus riwayat kunjungan Anda.",
     "dataDownload": "Unduh data saya",
-    "dataCookies": "Pengaturan cookie"
+    "dataCookies": "Pengaturan cookie",
+    "running": "Turnamen yang kamu jalankan"
   },
   "admin": {
     "title": "Admin",
@@ -500,7 +501,10 @@
         "button": "Unggah spreadsheet",
         "hint": "Excel (.xlsx) atau CSV. Kolom: pemain, peringkat, M, K, WO. Baris judul boleh ada atau tidak.",
         "unreadable": "File itu tidak bisa dibaca. Simpan sebagai .xlsx atau .csv lalu coba lagi."
-      }
+      },
+      "liveLocked": "Hasil ini berasal dari acara live. Periksa, lalu umumkan.",
+      "liveRunning": "Acara ini masih dijalankan live. Hasilnya muncul di sini setelah penyelenggara menguncinya.",
+      "liveLink": "Buka acara live"
     },
     "users": {
       "title": "Pengguna",
@@ -938,6 +942,17 @@
       "empty": "Belum ada kunjungan tertaut. Kunjungan ditautkan hanya setelah pemain menerima analitik dan login.",
       "hint": "Disimpan 13 bulan, dihapus bersama akun.",
       "export": "Ekspor data"
+    },
+    "organizers": {
+      "title": "Penyelenggara (TO)",
+      "hint": "TO hanya bisa menjalankan acara live turnamen ini. TO tidak bisa membuka area admin, menerbitkan hasil liga, atau melihat email dan nomor telepon.",
+      "none": "Belum ada TO. Master admin selalu bisa menjalankan acara.",
+      "search": "Tambah TO: cari akun",
+      "searchPlaceholder": "Nama, nama tampilan atau email",
+      "add": "Jadikan TO",
+      "remove": "Hapus",
+      "failed": "Tidak berhasil. Muat ulang lalu coba lagi.",
+      "run": "Jalankan live"
     }
   },
   "pages": {
@@ -1237,5 +1252,197 @@
     "newsTitle": "Berita dan laporan turnamen",
     "newsDescription": "Laporan turnamen, hasil dan berita dari liga Kokoh Masyarakat.",
     "newsEmpty": "Belum ada berita."
+  },
+  "organizer": {
+    "title": "Jalankan acara",
+    "toAdmin": "Halaman admin",
+    "closed": "Acara ini sudah ditutup. Kamu bisa melihat, tetapi tidak bisa mengubah.",
+    "tabs": {
+      "round": "Ronde",
+      "standings": "Klasemen",
+      "players": "Pemain",
+      "settings": "Pengaturan"
+    },
+    "checkin": {
+      "title": "Check-in: {here} dari {total}",
+      "empty": "Belum ada pemain yang terkonfirmasi.",
+      "do": "Check-in",
+      "here": "Hadir",
+      "undo": "batalkan check-in {name}"
+    },
+    "add": {
+      "title": "Tambah pemain di tempat",
+      "late": "Pemain terlambat",
+      "lateHint": "Setiap ronde yang terlewat dihitung kalah. Pemain ikut mulai ronde berikutnya.",
+      "enter": "Masukkan",
+      "account": "Pemain dengan akun",
+      "accountPlaceholder": "Ketik nama tampilan",
+      "none": "Tidak ada akun yang cocok dan belum terdaftar.",
+      "submit": "Tambah",
+      "walkin": "Walk-in tanpa akun",
+      "name": "Nama lengkap",
+      "displayName": "Nama tampilan",
+      "displayNameHint": "Nama tampilan: 3 sampai 30 huruf, angka, titik atau garis bawah. Semua orang bisa melihatnya.",
+      "walkinSubmit": "Tambah walk-in",
+      "added": "{name} sudah ditambahkan."
+    },
+    "start": {
+      "title": "Mulai acara",
+      "notYet": "Acara bisa disiapkan di sini setelah pendaftaran dibuka.",
+      "closeFirst": "Admin harus menutup pendaftaran sebelum acara bisa dimulai.",
+      "tooFew": "Check-in minimal 4 pemain untuk mulai.",
+      "confirm": "Mulai dengan {players} pemain yang sudah check-in, best of {bestOf}? Best of tidak bisa diubah lagi.",
+      "submit": "Mulai acara"
+    },
+    "format": {
+      "bestOf": "Format pertandingan",
+      "bestOfHint": "Tidak bisa diubah setelah acara dimulai.",
+      "choose": "Pilih…",
+      "bo1": "Best of 1",
+      "bo3": "Best of 3",
+      "rounds": "Ronde Swiss",
+      "roundsHint": "Saran untuk {players} pemain: {rounds}.",
+      "roundsClose": "Untuk mengakhiri Swiss lebih awal, isi dengan jumlah ronde yang sudah dibuat.",
+      "topCut": "Top cut",
+      "noCut": "Tanpa top cut",
+      "third": "Perebutan juara 3",
+      "thirdHint": "Hanya menentukan urutan 3 dan 4. Keduanya tetap mendapat bonus Top 4."
+    },
+    "settings": {
+      "bestOf": "Pertandingan best of {n}.",
+      "fixed": "{rounds} ronde Swiss, {cut}. Tidak bisa diubah lagi.",
+      "save": "Simpan",
+      "saved": "Tersimpan."
+    },
+    "round": {
+      "swiss": "Ronde {round}",
+      "of": "Ronde {round} dari {rounds}",
+      "cut8": "Perempat final",
+      "cut4": "Semifinal",
+      "cut2": "Final",
+      "final": "Final",
+      "third": "Perebutan juara 3",
+      "first": "Semua pemain sudah masuk. Buat ronde pertama kalau sudah siap.",
+      "allIn": "Semua hasil sudah masuk.",
+      "create": "Buat: {name}",
+      "createCut": "Buat bagan Top {size}",
+      "finished": "Semua ronde sudah selesai. Periksa hasil dan klasemen, lalu kirim ke admin.",
+      "pick": "Pilih ronde",
+      "draft": "Draf: belum terlihat oleh pemain",
+      "progress": "{done} dari {total} hasil",
+      "table": "Meja {table}",
+      "vs": "vs",
+      "bye": "{name} mendapat bye (dihitung menang).",
+      "byeShort": "Bye",
+      "missed": "Tidak ikut ronde ini: {names}",
+      "publish": "Terbitkan ronde",
+      "redraw": "Acak ulang",
+      "redrawFirst": "Buat undian acak baru untuk ronde ini?",
+      "redrawLater": "Pasangkan ulang ronde ini? Hanya berubah kalau pemain atau hasil berubah, dan pertukaran yang kamu buat akan hilang.",
+      "redrawPublished": "Pemain sudah bisa melihat ronde ini. Pasangkan ulang dan sembunyikan sampai kamu terbitkan lagi?",
+      "removeCut": "Hapus pasangan ini",
+      "removeCutConfirm": "Hapus ronde bagan ini? Kamu bisa membuatnya lagi."
+    },
+    "swap": {
+      "first": "Untuk menukar dua pemain, ketuk yang satu lalu yang lain.",
+      "second": "{name} dipilih. Ketuk pemain yang ingin ditukar."
+    },
+    "result": {
+      "label": "Hasil: {a} vs {b}",
+      "none": "Belum ada hasil",
+      "win": "{winner} menang {score}",
+      "wo": "{loser} tidak hadir, {winner} menang",
+      "double_loss": "Keduanya kalah",
+      "double_wo": "Keduanya tidak hadir"
+    },
+    "timer": {
+      "minutes": "menit",
+      "start": "Mulai waktu",
+      "stop": "Hentikan waktu",
+      "left": "Sisa waktu",
+      "over": "Waktu habis"
+    },
+    "standings": {
+      "title": "Klasemen Swiss",
+      "player": "Pemain",
+      "points": "Poin",
+      "record": "M-K"
+    },
+    "players": {
+      "title": "Pemain: {active} dari {total} masih ikut",
+      "hint": "Drop tidak mengubah ronde yang sudah dibuat: isi tidak hadir di sana, atau acak ulang ronde itu selama belum ada hasil.",
+      "filter": "Cari pemain",
+      "dropped": "Drop",
+      "drop": "Drop",
+      "return": "Ikutkan lagi",
+      "dropConfirm": "Drop {name}? Pemain ini tidak dipasangkan lagi di ronde berikutnya.",
+      "returnConfirm": "Ikutkan {name} lagi? Ronde yang terlewat dihitung kalah."
+    },
+    "errors": {
+      "notFound": "Data itu sudah tidak ada. Halaman ini menampilkan keadaan terbaru.",
+      "changed": "Orang lain baru saja mengubah ini. Periksa halaman lalu coba lagi.",
+      "exists": "Itu sudah dilakukan.",
+      "stage": "Itu tidak bisa dilakukan pada tahap ini.",
+      "unfinished": "Masih ada pertandingan tanpa hasil.",
+      "hasResults": "Tidak bisa: sudah ada hasil.",
+      "tooFewPlayers": "Pemainnya tidak cukup untuk itu.",
+      "invalid": "Periksa isian lalu coba lagi.",
+      "notRunning": "Turnamen tidak sedang berlangsung, jadi ini tidak bisa diubah.",
+      "noUser": "Akun itu tidak bisa ditambahkan.",
+      "already": "Pemain ini sudah terdaftar. Hubungi admin kalau belum terkonfirmasi.",
+      "displayNameTaken": "Nama tampilan itu sudah dipakai.",
+      "emailTaken": "Email itu sudah dipakai.",
+      "offline": "Situs tidak menjawab. Periksa koneksi; halaman ini menampilkan yang sudah tersimpan.",
+      "published": "Hasil liga sudah diumumkan. Admin bisa mengoreksinya di halaman hasil."
+    },
+    "lock": {
+      "submit": "Kunci dan kirim hasil",
+      "confirm": "Kunci acara ini? Hasilnya dikirim ke admin sebagai draf dan menimpa draf yang sudah diketik. Kamu masih bisa membukanya sampai admin mengumumkan.",
+      "locked": "Acara dikunci dan hasilnya ada di admin sebagai draf. Pemain mendapat poin liga setelah admin mengumumkannya.",
+      "unlock": "Buka untuk koreksi",
+      "unlockConfirm": "Buka kunci acara? Draf hasil dihapus, termasuk perubahan dari admin. Kunci lagi setelah selesai."
+    }
+  },
+  "live": {
+    "title": "Live: {name}",
+    "link": "Ronde dan klasemen live",
+    "back": "Halaman turnamen",
+    "notYet": "Ronde pertama belum diterbitkan. Halaman ini diperbarui sendiri.",
+    "auto": "Diperbarui otomatis",
+    "offline": "Tidak ada koneksi. Data ini mungkin sudah lama.",
+    "search": "Cari pemain",
+    "noMatch": "Pemain tidak ditemukan.",
+    "tabs": {
+      "pairings": "Pasangan",
+      "standings": "Klasemen",
+      "bracket": "Bagan"
+    },
+    "of": "Ronde {round} dari {rounds}",
+    "progress": "{done} dari {total} hasil",
+    "table": "Meja {table}",
+    "vs": "vs",
+    "winner": "pemenang",
+    "former": "Mantan pemain",
+    "bye": "Bye",
+    "missed": "Tidak ikut",
+    "wo": "Tidak hadir",
+    "double_loss": "Keduanya kalah",
+    "double_wo": "Keduanya tidak hadir",
+    "open": "Belum dimainkan",
+    "left": "Sisa waktu",
+    "over": "Waktu habis",
+    "points": "Poin",
+    "record": "M-K",
+    "player": "Pemain",
+    "dropped": "Drop",
+    "tiebreak": "Poin sama diurutkan dengan OMW% (kemenangan lawan), lalu GW% (kemenangan game sendiri), lalu OGW% (kemenangan game lawan).",
+    "provisional": "Ronde sedang dimainkan, jadi urutan ini masih bisa berubah.",
+    "follow": "Lihat pertandingan {name}",
+    "close": "Tutup",
+    "rank": "Peringkat {rank} di Swiss · {points} poin · {wins}-{losses}",
+    "won": "Menang",
+    "lost": "Kalah",
+    "places": "Urutan akhir",
+    "third": "Juara 3"
   }
 }

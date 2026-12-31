@@ -43,6 +43,13 @@
       "when": 1797479021262,
       "tag": "0005_admin_dashboard",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798686981059,
+      "tag": "0006_live_events",
+      "breakpoints": true
     }
   ]
 }

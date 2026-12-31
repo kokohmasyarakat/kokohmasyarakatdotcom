@@ -9,11 +9,13 @@ import { SpotsText } from "@/components/tournaments/tournament-card";
 import { PlayerLink } from "@/components/players/player-link";
 import { JoinPanel } from "@/components/tournaments/join-panel";
 import { StatusBadge } from "@/components/tournaments/status-badge";
+import { buttonVariants } from "@/components/ui/button";
 import { Card, CardTitle, EmptyState } from "@/components/ui/card";
 import { isPublicStatus } from "@/lib/domain/tournament-status";
 import { getEnv } from "@/lib/env";
 import { formatDateTime, formatIdr, type Locale } from "@/lib/format";
-import { confirmedEntrants, getTournamentBySlug, tournamentResults } from "@/lib/queries";
+import { liveVersion } from "@/lib/live-view";
+import { confirmedEntrants, getDb, getTournamentBySlug, tournamentResults } from "@/lib/queries";
 import { getSession } from "@/lib/session";
 import { breadcrumbLd, JsonLd, sportsEventLd } from "@/lib/json-ld";
 import { pageMetadata, plainText } from "@/lib/seo";
@@ -69,9 +71,10 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
   const tp = await getTranslations("placement");
   const locale = (await getLocale()) as Locale;
   const published = Boolean(t.resultsPublishedAt);
-  const [entrants, standings, env] = await Promise.all([
+  const [entrants, standings, live, env] = await Promise.all([
     confirmedEntrants(t.id),
     published ? tournamentResults(t.id) : Promise.resolve([]),
+    liveVersion(await getDb(), t.slug),
     getEnv(),
   ]);
 
@@ -103,6 +106,7 @@ export default async function TournamentPage({ params }: PageProps<"/tournaments
         <h1 className="font-display text-4xl leading-[0.95] sm:text-6xl">{t.name}</h1>
         <p className="text-sm text-muted-foreground">{tr("bonusLine", t.bonusPoints)}</p>
         {t.status === "cancelled" && <p role="status" className="rounded-lg border border-danger/30 bg-danger/5 p-3 text-danger">{tr("cancelledNotice")}</p>}
+        {live !== null && <Link href={`/tournaments/${t.slug}/live`} className={buttonVariants()}>{(await getTranslations("live"))("link")}</Link>}
       </header>
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
