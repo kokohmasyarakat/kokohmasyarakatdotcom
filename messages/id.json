@@ -501,7 +501,10 @@
         "button": "Unggah spreadsheet",
         "hint": "Excel (.xlsx) atau CSV. Kolom: pemain, peringkat, M, K, WO. Baris judul boleh ada atau tidak.",
         "unreadable": "File itu tidak bisa dibaca. Simpan sebagai .xlsx atau .csv lalu coba lagi."
-      }
+      },
+      "liveLocked": "Hasil ini berasal dari acara live. Periksa, lalu umumkan.",
+      "liveRunning": "Acara ini masih dijalankan live. Hasilnya muncul di sini setelah penyelenggara menguncinya.",
+      "liveLink": "Buka acara live"
     },
     "users": {
       "title": "Pengguna",
@@ -1323,7 +1326,7 @@
       "allIn": "Semua hasil sudah masuk.",
       "create": "Buat: {name}",
       "createCut": "Buat bagan Top {size}",
-      "finished": "Semua ronde sudah selesai. Admin mengisi hasil akhir di halaman hasil.",
+      "finished": "Semua ronde sudah selesai. Periksa hasil dan klasemen, lalu kirim ke admin.",
       "pick": "Pilih ronde",
       "draft": "Draf: belum terlihat oleh pemain",
       "progress": "{done} dari {total} hasil",
@@ -1389,7 +1392,15 @@
       "already": "Pemain ini sudah terdaftar. Hubungi admin kalau belum terkonfirmasi.",
       "displayNameTaken": "Nama tampilan itu sudah dipakai.",
       "emailTaken": "Email itu sudah dipakai.",
-      "offline": "Situs tidak menjawab. Periksa koneksi; halaman ini menampilkan yang sudah tersimpan."
+      "offline": "Situs tidak menjawab. Periksa koneksi; halaman ini menampilkan yang sudah tersimpan.",
+      "published": "Hasil liga sudah diumumkan. Admin bisa mengoreksinya di halaman hasil."
+    },
+    "lock": {
+      "submit": "Kunci dan kirim hasil",
+      "confirm": "Kunci acara ini? Hasilnya dikirim ke admin sebagai draf dan menimpa draf yang sudah diketik. Kamu masih bisa membukanya sampai admin mengumumkan.",
+      "locked": "Acara dikunci dan hasilnya ada di admin sebagai draf. Pemain mendapat poin liga setelah admin mengumumkannya.",
+      "unlock": "Buka untuk koreksi",
+      "unlockConfirm": "Buka kunci acara? Draf hasil dihapus, termasuk perubahan dari admin. Kunci lagi setelah selesai."
     }
   },
   "live": {

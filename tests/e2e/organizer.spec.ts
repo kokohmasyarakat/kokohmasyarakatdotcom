@@ -174,8 +174,24 @@ test("a TO runs an event; other players cannot", async ({ browser }) => {
 
   await visitor.getByRole("button", { name: "Bagan" }).click({ timeout: 30_000 });
   await expect(visitor.getByText("Urutan akhir")).toBeVisible({ timeout: 30_000 });
+
+  // The TO locks the event; the admin finds the results filled in and publishes them.
+  to.once("dialog", (d) => d.accept());
+  await to.getByRole("button", { name: "Lock and send results" }).click();
+  await expect(to.getByRole("button", { name: "Unlock to correct" })).toBeVisible();
+  await admin.goto(`/admin/tournaments/${id}/results`);
+  await expect(admin.getByText("These results come from the live event.", { exact: false })).toBeVisible();
+  const champion = admin.locator("tbody tr").first();
+  await expect(champion.getByRole("combobox")).toHaveValue("champion");
+  await expect(champion.getByRole("textbox").first()).toHaveValue(/^[12]$/);
+  await admin.getByRole("button", { name: "Publish results" }).click();
+  await admin.getByRole("button", { name: "Yes, publish" }).click();
+  await expect(admin.getByText(/Results published\./)).toBeVisible();
+  await visitor.goto(`/tournaments/${slug}`);
+  await expect(visitor.getByRole("columnheader", { name: "Skor akhir" })).toBeVisible();
+
   // The admin takes the role away.
-  await admin.reload();
+  await admin.goto(`/admin/tournaments/${id}`);
   await admin.getByRole("button", { name: /^Remove/ }).click();
   await expect(admin.getByText("No TO yet.", { exact: false })).toBeVisible();
   await to.reload();

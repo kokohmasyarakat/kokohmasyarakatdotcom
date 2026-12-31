@@ -273,6 +273,17 @@ Pairings, standings, bracket, search by display name, and a card with one player
 - **Risk:** the highest, because it touches the code that writes league results. The draft step means a
   person sees the numbers before they count.
 
+**As built:** "Lock and send results" on the TO page once every round is played. It is `lockLiveEvent` in
+`src/lib/live-events.ts`, and shares its save code with the results screen through `src/lib/save-results.ts`.
+
+- Locking replaces any draft typed in by hand; the old draft stays in the audit log. Unlocking removes the draft.
+- A lock, an unlock and a publish at the same moment cannot leave published results without points: each
+  checks the other's work in the same write.
+- An admin can still type and publish results by hand if a live event has to be abandoned. The results page
+  warns when the event is not locked yet.
+- The published scores of both existing tournaments (30 and 29 players) were recalculated from their public
+  pages with this code: all 59 are identical.
+
 **Rehearsal.** Before the first real event, run a mock event with 8 or more people on their own phones.
 This needs a test site. The preview settings in `wrangler.jsonc` still have a placeholder address, so
 login there probably does not work yet and must be set up first.

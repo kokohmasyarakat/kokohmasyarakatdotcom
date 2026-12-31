@@ -66,7 +66,14 @@ export default async function OrganizerPage({ params, searchParams }: PageProps<
               </Link>
             ))}
           </nav>
-          {!open && <p role="status" className="rounded-lg border border-border bg-muted p-3 text-sm">{tr("closed")}</p>}
+          {t.status === "in_progress" && !open ? (
+            <Card className="space-y-3">
+              <p role="status" className="text-sm">{tr("lock.locked")}</p>
+              <OpButton tournamentId={id} variant="outline" input={{ op: "unlock" }} confirm={tr("lock.unlockConfirm")}>{tr("lock.unlock")}</OpButton>
+            </Card>
+          ) : (
+            !open && <p role="status" className="rounded-lg border border-border bg-muted p-3 text-sm">{tr("closed")}</p>
+          )}
           {tab === "round" && <RoundTab id={id} state={state} entrants={entrants} open={open} selected={String(sp.r ?? "")} />}
           {tab === "standings" && <StandingsTab state={state} entrants={entrants} />}
           {tab === "players" && <PlayersTab id={id} state={state} entrants={entrants} open={open} />}
@@ -156,7 +163,12 @@ async function RoundTab({ id, state, entrants, open, selected }: { id: string; s
           </OpButton>
         </Card>
       )}
-      {done && !next && <p role="status" className="rounded-lg border border-success/30 bg-success/5 p-3 text-sm text-success">{tr("round.finished")}</p>}
+      {open && done && !next && (
+        <Card className="space-y-3">
+          <p role="status" className="text-sm">{tr("round.finished")}</p>
+          <OpButton tournamentId={id} size="full" input={{ op: "lock" }} confirm={tr("lock.confirm")}>{tr("lock.submit")}</OpButton>
+        </Card>
+      )}
       {ordered.length > 1 && (
         <nav aria-label={tr("round.pick")} className="flex flex-wrap gap-2">
           {ordered.map((r) => (

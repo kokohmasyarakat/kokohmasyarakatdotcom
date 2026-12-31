@@ -6,8 +6,8 @@ import { liveEvents, MAX_SWISS_ROUNDS, ROUND_STAGES, tournaments } from "@/db/sc
 import { addEntry, type AddPlayerError } from "@/lib/add-entry";
 import { getEnv } from "@/lib/env";
 import {
-  addLivePlayer, createLiveRound, enterLiveResult, type LiveError, publishLiveRound, regenerateLiveRound, removeCutRound,
-  setLiveFormat, setLivePlayerDropped, setRoundTimer, startLiveEvent, swapLivePlayers,
+  addLivePlayer, createLiveRound, enterLiveResult, type LiveError, lockLiveEvent, publishLiveRound, regenerateLiveRound, removeCutRound,
+  setLiveFormat, setLivePlayerDropped, setRoundTimer, startLiveEvent, swapLivePlayers, unlockLiveEvent,
 } from "@/lib/live-events";
 import { canBeAdded, findAccounts, requireOrganizer, setCheckedIn } from "@/lib/organizer";
 import { getDb } from "@/lib/queries";
@@ -48,6 +48,8 @@ const liveOp = z.discriminatedUnion("op", [
   z.object({ op: z.literal("result"), matchId: id, seen: result.nullable(), result: result.nullable() }),
   z.object({ op: z.literal("drop"), userId: id, dropped: z.boolean() }),
   z.object({ op: z.literal("late"), userId: id }),
+  z.object({ op: z.literal("lock") }),
+  z.object({ op: z.literal("unlock") }),
 ]);
 const input = z.union([startOp, doorOp, liveOp]);
 export type OrganizerInput = z.input<typeof input>;
@@ -98,6 +100,8 @@ export async function organizerAction(tournamentId: string, raw: OrganizerInput)
     case "timer": return setRoundTimer(db, { ...target, stage: a.stage, round: a.round, endsAt: a.minutes === null ? null : new Date(Date.now() + a.minutes * 60_000) });
     case "result": return enterLiveResult(db, { ...target, ...a });
     case "drop": return setLivePlayerDropped(db, { ...target, ...a });
+    case "lock": return lockLiveEvent(db, target);
+    case "unlock": return unlockLiveEvent(db, target);
   }
 }
 

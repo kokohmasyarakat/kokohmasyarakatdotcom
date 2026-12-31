@@ -1,6 +1,6 @@
 "use server";
 
-import { and, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull, sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { PLACEMENTS, registrations, results, tournaments, users } from "@/db/schema";
@@ -10,8 +10,9 @@ import { resultsPublishedMessage } from "@/lib/email/templates";
 import { sendEmail } from "@/lib/email/send";
 import { tournamentRef } from "@/lib/entry-notify";
 import { getEnv } from "@/lib/env";
-import { placeOfPlacement, placementFromPlace, pointsFor } from "@/lib/leaderboard";
+import { placementFromPlace, pointsFor } from "@/lib/leaderboard";
 import { getDb } from "@/lib/queries";
+import { saveResultsStatements } from "@/lib/save-results";
 import { requireAdmin } from "@/lib/session";
 
 export type ResultsActionResult = { ok: true; emailed?: number } | { ok: false; error: ResultsProblem | { kind: "status" | "noResults" | "invalid" } };
@@ -54,22 +55,8 @@ export async function saveResults(tournamentId: string, input: unknown): Promise
   const problem = checkResults(parsed.data, await allowedPlayers(tournamentId));
   if (problem) return { ok: false, error: problem };
 
-  const published = Boolean(t.resultsPublishedAt);
   const before = await db.select().from(results).where(eq(results.tournamentId, tournamentId));
-  const now = new Date();
-  // D1 allows at most 100 bound values per statement, so removed rows are deleted one by one.
-  const keep = new Set(parsed.data.map((r) => r.userId));
-  const placements = parsed.data.map((r) => r.placement!);
-  const batch = [
-    ...before.filter((r) => !keep.has(r.userId)).map((r) => db.delete(results).where(eq(results.id, r.id))),
-    ...parsed.data.map((r) => {
-      const record = { place: placeOfPlacement(r.placement!, placements), placement: r.placement!, wins: r.wins, losses: r.losses, noShowLosses: r.noShowLosses };
-      const values = { ...record, pointsAwarded: published ? pointsFor(record, t.bonusPoints, parsed.data.length) : null, updatedAt: now };
-      return db.insert(results).values({ id: crypto.randomUUID(), tournamentId, userId: r.userId, ...values }).onConflictDoUpdate({ target: [results.tournamentId, results.userId], set: values });
-    }),
-    db.update(tournaments).set({ updatedAt: now }).where(eq(tournaments.id, tournamentId)),
-    auditEntry(db, { actorUserId: user.id, action: published ? "result.updated" : "result.draft_saved", entityType: "tournament", entityId: tournamentId, before, after: parsed.data }),
-  ];
+  const batch = saveResultsStatements(db, { actorUserId: user.id, tournament: t, before, rows: parsed.data });
   await db.batch(batch as [(typeof batch)[number], ...typeof batch]);
   refresh(tournamentId, t.slug);
   return { ok: true };
@@ -92,13 +79,19 @@ export async function publishResults(tournamentId: string): Promise<ResultsActio
   const points = new Map(rows.map((r) => [r.id, pointsFor(r, t.bonusPoints, rows.length)]));
   // Points first (repeating them is harmless), then the claim, which is conditional on "not yet
   // published" so a double click cannot publish and email twice. A tournament is never marked
-  // published without its points.
+  // published without its points: if the draft was replaced or removed in between, the claim fails.
   const updates = rows.map((r) => db.update(results).set({ pointsAwarded: points.get(r.id)!, updatedAt: now }).where(eq(results.id, r.id)));
   await db.batch(updates as [(typeof updates)[number], ...typeof updates]);
   const claimed = await db
     .update(tournaments)
     .set({ resultsPublishedAt: now, status: "completed", updatedAt: now })
-    .where(and(eq(tournaments.id, tournamentId), isNull(tournaments.resultsPublishedAt)))
+    .where(
+      and(
+        eq(tournaments.id, tournamentId),
+        isNull(tournaments.resultsPublishedAt),
+        sql`(select count(*) = ${rows.length} and count(points_awarded) = ${rows.length} from ${results} where tournament_id = ${tournamentId})`,
+      ),
+    )
     .returning({ id: tournaments.id });
   if (claimed.length === 0) return { ok: false, error: { kind: "status" } };
   await db.batch([

@@ -7,17 +7,20 @@
 // That is why each change names its target (create round 3, not "the next round"): done twice, the
 // second one finds its work already there.
 //
-// Callers check who may run the event. tournaments.updated_at is left alone after the start, because
-// the league leaderboard cache is rebuilt whenever it moves.
+// Callers check who may run the event. tournaments.updated_at is left alone between the start and the
+// lock, because the league leaderboard cache is rebuilt whenever it moves.
 import "server-only";
-import { and, asc, count, eq, isNotNull, sql } from "drizzle-orm";
+import { and, asc, count, eq, isNotNull, type SQL, sql } from "drizzle-orm";
 import type { BatchItem } from "drizzle-orm/batch";
 import type { Db } from "@/db";
 import { liveEvents, liveMatches, livePlayers, liveRounds, MAX_SWISS_ROUNDS, registrations, results, type RoundStage, tournaments } from "@/db/schema";
 import { auditEntry } from "@/lib/audit";
+import { checkResults } from "@/lib/domain/results-input";
+import { saveResultsStatements } from "@/lib/save-results";
+import { leagueResults } from "@/lib/tournament/league-result";
 import { computeStandings, isValidResult, type BestOf, type Match, type MatchResult, missedRounds, pairRound, sideWins } from "@/lib/tournament/swiss";
 import { resultKey } from "@/lib/tournament/result-options";
-import { firstCutRound, nextCutRound, type TopCut } from "@/lib/tournament/top-cut";
+import { cutFinished, firstCutRound, nextCutRound, type TopCut } from "@/lib/tournament/top-cut";
 
 export type LiveEventRow = typeof liveEvents.$inferSelect;
 export type LiveRoundRow = typeof liveRounds.$inferSelect;
@@ -38,6 +41,8 @@ export type LiveError =
   | "stage"
   | "unfinished"
   | "hasResults"
+  /** The league results are published, so the event stays as it is. */
+  | "published"
   | "tooFewPlayers"
   | "invalid";
 export type LiveResult = { ok: true } | { ok: false; error: LiveError };
@@ -81,21 +86,23 @@ type Change = {
   /** Changes to the event row itself. */
   set?: Partial<Pick<LiveEventRow, "stage" | "rounds" | "topCut" | "thirdPlaceMatch">>;
   statements?: BatchItem<"sqlite">[];
+  /** Must still be true when the batch runs, for what is outside the live event. */
+  onlyIf?: SQL;
 };
 
 /** Everything an error says, including the database error Drizzle wraps. */
 const messageOf = (e: unknown): string => (e instanceof Error ? `${e.message} ${messageOf(e.cause)}` : "");
 
-/** Decides a change on the current state and writes it with its audit entry, all or nothing. */
-async function change(db: Db, target: Target, decide: (s: LiveState) => Change | LiveError): Promise<LiveResult> {
+/** Decides a change on the current state and writes it with its audit entry, all or nothing. Only unlocking works on a locked event. */
+async function change(db: Db, target: Target, decide: (s: LiveState) => Change | LiveError | Promise<Change | LiveError>, locked = false): Promise<LiveResult> {
   const { tournamentId, actorUserId } = target;
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     const state = await loadLiveEvent(db, tournamentId);
     if (!state) return fail("notFound");
-    if (state.event.stage === "locked") return fail("stage");
-    const c = decide(state);
+    if ((state.event.stage === "locked") !== locked) return fail("stage");
+    const c = await decide(state);
     if (typeof c === "string") return fail(c);
-    const raiseVersion = sql<number>`case when ${liveEvents.version} = ${state.event.version} then ${liveEvents.version} + 1 else -1 end`;
+    const raiseVersion = sql<number>`case when ${liveEvents.version} = ${state.event.version} and ${c.onlyIf ?? sql`1`} then ${liveEvents.version} + 1 else -1 end`;
     try {
       await db.batch([
         db.update(liveEvents).set({ ...c.set, version: raiseVersion }).where(eq(liveEvents.tournamentId, tournamentId)),
@@ -369,3 +376,49 @@ export async function addLivePlayer(db: Db, a: Target & { userId: string }): Pro
     };
   });
 }
+
+/** Every planned round is played, and with a top cut the final too. */
+const isOver = (s: LiveState) =>
+  s.rounds.every((r) => isFinished(s, r)) && (s.event.topCut ? cutFinished(engineInput(s).cut) : roundsOf(s, "swiss").length === s.event.rounds);
+
+const resultsOf = (db: Db, tournamentId: string) =>
+  db.batch([db.select().from(tournaments).where(eq(tournaments.id, tournamentId)), db.select().from(results).where(eq(results.tournamentId, tournamentId))]);
+/** Published league results are never touched from here, also when an admin publishes at this very moment. */
+const notPublished = (tournamentId: string) => sql`exists (select 1 from ${tournaments} where id = ${tournamentId} and results_published_at is null)`;
+
+/**
+ * Closes a finished event and writes its league results as a draft, over any draft typed in before.
+ * An admin checks and publishes it on the results screen, which is where points are calculated.
+ */
+export const lockLiveEvent = (db: Db, a: Target) =>
+  change(db, a, async (s) => {
+    if (!isOver(s)) return "unfinished";
+    const [[t], before] = await resultsOf(db, a.tournamentId);
+    if (!t) return "notFound";
+    if (t.resultsPublishedAt) return "published";
+    const rows = leagueResults({ ...engineInput(s), bonus: t.bonusPoints });
+    if (checkResults(rows, new Set(s.players.map((p) => p.userId)))) return "invalid";
+    return {
+      action: "locked",
+      after: { participants: rows.length },
+      set: { stage: "locked" },
+      onlyIf: notPublished(a.tournamentId),
+      // The first delete also catches a draft an admin saved after it was read.
+      statements: [db.delete(results).where(eq(results.tournamentId, a.tournamentId)), ...saveResultsStatements(db, { actorUserId: a.actorUserId, tournament: t, before, rows })],
+    };
+  });
+
+/** Opens a locked event again to correct it, until the results are published. Its draft results go, so nobody publishes old ones. */
+export const unlockLiveEvent = (db: Db, a: Target) =>
+  change(db, a, async (s) => {
+    const [[t], before] = await resultsOf(db, a.tournamentId);
+    if (!t) return "notFound";
+    if (t.resultsPublishedAt) return "published";
+    return {
+      action: "unlocked",
+      before: { results: before },
+      set: { stage: roundsOf(s, "top_cut").length ? "top_cut" : "swiss" },
+      onlyIf: notPublished(a.tournamentId),
+      statements: [db.delete(results).where(eq(results.tournamentId, a.tournamentId))],
+    };
+  }, true);

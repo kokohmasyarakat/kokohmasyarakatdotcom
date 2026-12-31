@@ -501,7 +501,10 @@
         "button": "Upload spreadsheet",
         "hint": "Excel (.xlsx) or CSV. Columns: player, placement, W, L, WO. A header row is optional.",
         "unreadable": "That file could not be read. Save it as .xlsx or .csv and try again."
-      }
+      },
+      "liveLocked": "These results come from the live event. Check them, then publish.",
+      "liveRunning": "This event is still being run live. Its results appear here once the organizer locks it.",
+      "liveLink": "Open the live event"
     },
     "users": {
       "title": "Users",
@@ -1323,7 +1326,7 @@
       "allIn": "All results are in.",
       "create": "Create: {name}",
       "createCut": "Create the Top {size} bracket",
-      "finished": "All rounds are finished. An admin enters the final results on the results page.",
+      "finished": "All rounds are finished. Check the results and standings, then send them to the admin.",
       "pick": "Choose a round",
       "draft": "Draft: players cannot see it yet",
       "progress": "{done} of {total} results",
@@ -1389,7 +1392,15 @@
       "already": "This player already has an entry. Ask an admin if it is not confirmed yet.",
       "displayNameTaken": "That display name is taken.",
       "emailTaken": "That email is already used.",
-      "offline": "No answer from the site. Check your connection; the page shows what was saved."
+      "offline": "No answer from the site. Check your connection; the page shows what was saved.",
+      "published": "The league results are already published. An admin can correct them on the results page."
+    },
+    "lock": {
+      "submit": "Lock and send results",
+      "confirm": "Lock the event? The results go to the admin as a draft, over any draft typed in before. You can still unlock until the admin publishes.",
+      "locked": "The event is locked and its results are with the admin as a draft. Players get league points once an admin publishes them.",
+      "unlock": "Unlock to correct",
+      "unlockConfirm": "Unlock the event? The draft results are removed, with any changes the admin made to them. Lock again when you are done."
     }
   },
   "live": {
