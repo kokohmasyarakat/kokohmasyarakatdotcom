@@ -79,6 +79,16 @@ function bilingual(to: string, id: Copy, en: Copy, button: { id: string; en: str
 
 export type TournamentRef = { name: string; when: { id: string; en: string }; url: string };
 
+/** Sent after a password change or reset. Bilingual: whoever made the change chose the cookie language, maybe not the player. */
+export function passwordChangedMessage(to: string, url: string): EmailMessage {
+  return bilingual(
+    to,
+    { title: "Kata sandi kamu diubah", lines: ["Kata sandi akun Kokoh Masyarakat kamu baru saja diubah. Kalau ini kamu, abaikan email ini.", "Kalau bukan kamu, segera atur ulang kata sandi lewat tombol di bawah dan hubungi penyelenggara."] },
+    { title: "Your password was changed", lines: ["The password of your Kokoh Masyarakat account was just changed. If this was you, ignore this email.", "If this was not you, reset your password now with the button below and contact the organizer."] },
+    { id: "Atur ulang kata sandi", en: "Reset password", url },
+  );
+}
+
 /** Sent to every entrant when the organizer cancels a tournament. */
 export function tournamentCancelledMessage(to: string, t: TournamentRef): EmailMessage {
   return bilingual(

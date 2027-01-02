@@ -16,6 +16,7 @@ export default async function ForgotPasswordPage() {
     <PageShell title={t("title")} narrow>
       <Card>
         <ForgotPasswordForm siteKey={siteKey} />
+        <p className="mt-4 text-sm text-muted-foreground">{t("noEmail")}</p>
       </Card>
     </PageShell>
   );

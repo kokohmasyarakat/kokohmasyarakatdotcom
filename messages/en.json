@@ -120,7 +120,8 @@
       "title": "Forgot password",
       "body": "Enter your email and we will send you a link to set a new password.",
       "submit": "Send link",
-      "sent": "If an account exists for that email, a link is on its way. It is valid for 1 hour."
+      "sent": "If an account exists for that email, a link is on its way. It is valid for 1 hour.",
+      "noEmail": "No email? Use the address you signed up with, or ask the organizer which email is on your account."
     },
     "reset": {
       "title": "Set a new password",

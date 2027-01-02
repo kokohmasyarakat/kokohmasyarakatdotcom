@@ -120,7 +120,8 @@
       "title": "Lupa kata sandi",
       "body": "Masukkan email kamu dan kami kirim tautan untuk membuat kata sandi baru.",
       "submit": "Kirim tautan",
-      "sent": "Kalau ada akun dengan email itu, tautannya sedang dikirim. Berlaku 1 jam."
+      "sent": "Kalau ada akun dengan email itu, tautannya sedang dikirim. Berlaku 1 jam.",
+      "noEmail": "Email tidak masuk? Pakai alamat yang kamu gunakan saat mendaftar, atau tanya penyelenggara email mana yang ada di akunmu."
     },
     "reset": {
       "title": "Buat kata sandi baru",
