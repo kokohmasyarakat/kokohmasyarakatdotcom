@@ -2,11 +2,11 @@ import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { admin, captcha } from "better-auth/plugins";
-import { eq, sql } from "drizzle-orm";
+import { and, eq, lt, sql } from "drizzle-orm";
 import { createDb } from "@/db";
-import { schema, users } from "@/db/schema";
+import { accounts, schema, users } from "@/db/schema";
 import { sendEmail } from "@/lib/email/send";
-import { resetPasswordMessage, verifyEmailMessage } from "@/lib/email/templates";
+import { passwordChangedMessage, resetPasswordMessage, verifyEmailMessage } from "@/lib/email/templates";
 import type { Locale } from "@/lib/format";
 import { DISPLAY_NAME_RE } from "@/lib/validation";
 
@@ -34,6 +34,11 @@ export function createAuth(env: AuthEnv) {
     throw new Error("TURNSTILE_SECRET_KEY must be set outside development");
   }
   const db = createDb(env.DB);
+  // The new password is already saved, so a failed send is logged and never fails the request.
+  const notifyPasswordChanged = (email: string) =>
+    sendEmail(env, passwordChangedMessage(email, `${env.AUTH_URL.replace(/\/$/, "")}/forgot-password`)).catch((error) =>
+      console.error("[email] password changed notice not sent", error),
+    );
 
   return betterAuth({
     appName: "Kokoh Masyarakat",
@@ -72,6 +77,13 @@ export function createAuth(env: AuthEnv) {
       // (this is how an invited walk-in player activates their account).
       onPasswordReset: async ({ user }) => {
         await db.update(users).set({ emailVerified: true }).where(eq(users.id, user.id));
+        // A login created seconds ago is an invited player's first password, not a change.
+        const changed = await db
+          .select({ id: accounts.id })
+          .from(accounts)
+          .where(and(eq(accounts.userId, user.id), eq(accounts.providerId, "credential"), lt(accounts.createdAt, new Date(Date.now() - 60_000))))
+          .get();
+        if (changed) await notifyPasswordChanged(user.email);
       },
     },
     emailVerification: {
@@ -119,6 +131,12 @@ export function createAuth(env: AuthEnv) {
         if (taken) {
           throw new APIError("BAD_REQUEST", { message: "DISPLAY_NAME_TAKEN", code: "DISPLAY_NAME_TAKEN" });
         }
+      }),
+      after: createAuthMiddleware(async (ctx) => {
+        if (ctx.path !== "/change-password") return;
+        // Only a successful change returns the user; a refused one returns an error.
+        const { user } = (ctx.context.returned ?? {}) as { user?: { email: string } };
+        if (user) await notifyPasswordChanged(user.email);
       }),
     },
     plugins: [
